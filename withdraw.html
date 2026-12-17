@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Satrang - Withdraw</title>
+  <style>
+    :root {
+      --bg-outer: #060b22;
+      --bg-page: #1c265e;
+      --bg-header: #1e2b68;
+      --bg-card: #243372;
+      --bg-card-deep: #1e2c65;
+      --bg-input: #1a265b;
+      --text-white: #ffffff;
+      --text-soft: #c7d4ff;
+      --text-muted: #8fa2de;
+      --blue-bright: #1ea2ff;
+      --blue-mid: #2f9bff;
+      --orange-gold: #e59b35;
+      --red-rule: #e55353;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-outer);
+      color: var(--text-white);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #1d2863 0%, #1a255c 50%, #182155 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 36px;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.75);
+      overflow-x: hidden;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 54px;
+      background: #1e2b68;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    .header-back-btn {
+      position: absolute;
+      left: 10px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .header-title {
+      font-size: 17.5px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    .header-right-link {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: #d6e2ff;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* ================= VIEWS ================= */
+    .view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* ================= BALANCE CARD ================= */
+    .balance-card-wrap {
+      padding: 12px 12px 0;
+    }
+
+    .balance-card {
+      position: relative;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2746a3 0%, #375ed0 46%, #2d4db4 100%);
+      padding: 14px 16px 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .balance-card::before {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: -50px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(120, 175, 255, 0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .balance-card::after {
+      content: '';
+      position: absolute;
+      right: 22px;
+      top: 12px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 18px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .bal-top-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #e4edff;
+      z-index: 2;
+    }
+
+    .bal-amount-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 4px;
+      z-index: 2;
+    }
+
+    .bal-amount-text {
+      font-size: 27px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    .bal-refresh-btn {
+      background: transparent;
+      border: none;
+      color: #d6e6ff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .bal-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+    }
+
+    /* ================= ARPAY BANNER ================= */
+    .arpay-banner {
+      margin: 12px 12px 0;
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .arpay-logo {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .arpay-texts h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .arpay-texts p {
+      font-size: 12.5px;
+      color: #b8c8f5;
+      line-height: 1.35;
+    }
+
+    /* ================= 3 PAYMENT METHOD TABS ================= */
+    .pay-tabs-row {
+      padding: 12px 12px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .pay-tab-btn {
+      height: 88px;
+      border-radius: 10px;
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #b8c8f5;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.18s;
+    }
+
+    .pay-tab-btn.active {
+      background: linear-gradient(180deg, #1ea2ff 0%, #1184e8 100%);
+      border-color: #7dd0ff;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(30, 162, 255, 0.45);
+    }
+
+    /* ================= BOUND BANK / UPI ROW ================= */
+    .bound-account-card {
+      margin: 12px 12px 0;
+      min-height: 68px;
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .bound-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .bound-bank-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 9px;
+      color: #9fc3ff;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.1;
+      padding: 2px;
+    }
+
+    .bound-divider {
+      width: 1px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+
+    .bound-account-text {
+      font-size: 14.5px;
+      color: #eaf1ff;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bound-chev {
+      width: 18px;
+      height: 18px;
+      color: #8fa6e0;
+      flex-shrink: 0;
+    }
+
+    /* ================= WITHDRAWAL AMOUNT CARD ================= */
+    .amount-card {
+      margin: 12px 12px 0;
+      background: #23316d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 13px 12px 14px;
+    }
+
+    .card-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-sec-head svg {
+      width: 21px;
+      height: 21px;
+      color: #52a8ff;
+      flex-shrink: 0;
+    }
+
+    .card-sec-head h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .amount-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .amt-preset-btn {
+      height: 36px;
+      border-radius: 8px;
+      background: #1e2c65;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #56a9ff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .amt-preset-btn.selected {
+      background: linear-gradient(135deg, #2589f5, #156dd4);
+      border-color: #82c7ff;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 137, 245, 0.45);
+    }
+
+    .custom-amount-bar {
+      margin-top: 12px;
+      height: 48px;
+      border-radius: 999px;
+      background: #19255a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 10px;
+    }
+
+    .custom-amount-bar .rupee-sym {
+      font-size: 20px;
+      font-weight: 800;
+      color: #56a9ff;
+      flex-shrink: 0;
+    }
+
+    .custom-amount-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .custom-amount-input::placeholder {
+      color: #56a9ff;
+      font-weight: 500;
+      opacity: 0.75;
+    }
+
+    .withdrawable-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #b8c8f5;
+    }
+
+    .withdrawable-row b {
+      color: var(--orange-gold);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .all-pill-btn {
+      height: 26px;
+      padding: 0 16px;
+      border-radius: 6px;
+      background: rgba(45, 130, 240, 0.2);
+      border: 1px solid #4aa8ff;
+      color: #58b4ff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= RECEIVED & WITHDRAW BUTTON ================= */
+    .received-block {
+      margin: 12px 12px 0;
+    }
+
+    .received-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: #b8c8f5;
+      margin-bottom: 10px;
+    }
+
+    .received-row b {
+      color: var(--orange-gold);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .big-withdraw-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: none;
+      background: #4e556e;
+      color: #aeb6cc;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .big-withdraw-btn.active {
+      background: linear-gradient(90deg, #2f9bff, #1c7be8);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(47, 155, 255, 0.45);
+    }
+
+    /* ================= RULES CARD ================= */
+    .rules-card {
+      margin: 12px 12px 0;
+      background: #23316d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 14px 12px;
+    }
+
+    .rules-inner {
+      background: #1e2b64;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 13px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.8px;
+      color: #c7d4ff;
+      line-height: 1.42;
+    }
+
+    .rule-diamond {
+      width: 6px;
+      height: 6px;
+      background: #49a8ff;
+      transform: rotate(45deg);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .red-txt {
+      color: var(--red-rule);
+      font-weight: 600;
+    }
+
+    /* ================= WITHDRAWAL HISTORY SECTION ================= */
+    .hist-sec {
+      margin: 14px 12px 0;
+    }
+
+    .hist-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hist-sec-head svg {
+      width: 21px;
+      height: 21px;
+      color: #52a8ff;
+    }
+
+    .hist-sec-head h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .wd-card {
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .wd-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
+    }
+
+    .wd-red-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0 14px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #f05a6a 0%, #d9384b 100%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .wd-status-text {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #35d07f;
+    }
+
+    .wd-status-text.pending {
+      color: #e59b35;
+    }
+
+    .wd-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 13.5px;
+    }
+
+    .wd-detail-label {
+      color: #a9b9e8;
+    }
+
+    .wd-detail-value {
+      color: #e6edff;
+      font-weight: 500;
+      text-align: right;
+      word-break: break-all;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wd-detail-value.orange {
+      color: var(--orange-gold);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .copy-mini-btn {
+      background: none;
+      border: none;
+      color: #aebfef;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+    }
+
+    .empty-hist {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 10px 18px;
+      color: #8b9bd1;
+      font-size: 13.5px;
+      text-align: center;
+      background: #23316d;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+    }
+
+    .empty-hist svg {
+      margin-bottom: 10px;
+    }
+
+    /* ================= ADD BANK / UPI VIEWS ================= */
+    .safety-pill {
+      margin: 14px 12px 0;
+      background: #1f2c68;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      color: #f05a6a;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .form-fields-wrap {
+      padding: 16px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .field-label svg {
+      width: 20px;
+      height: 20px;
+      color: #52a8ff;
+      flex-shrink: 0;
+    }
+
+    .bank-select-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(90deg, #1ea2ff 0%, #2b8ff0 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 600;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(30, 162, 255, 0.35);
+    }
+
+    .bank-select-btn.unselected {
+      color: #eaf4ff;
+    }
+
+    .bank-select-btn.selected {
+      background: #243372;
+      border: 1.5px solid #4aa8ff;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 48px;
+      border-radius: 9px;
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0 14px;
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-input::placeholder {
+      color: #8fa2de;
+    }
+
+    .form-input:focus {
+      border-color: #2f9bff;
+    }
+
+    .save-bind-btn {
+      margin: 8px 12px 20px;
+      height: 46px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #2f9bff, #1c76d8);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(47, 155, 255, 0.45);
+    }
+
+    .save-bind-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= CHOOSE BANK VIEW ================= */
+    .bank-search-bar {
+      margin: 12px 14px 4px;
+      height: 46px;
+      background: #243372;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 8px;
+    }
+
+    .bank-search-bar svg {
+      width: 22px;
+      height: 22px;
+      color: #4aa8ff;
+      flex-shrink: 0;
+    }
+
+    .bank-search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    .bank-search-input::placeholder {
+      color: #8296d4;
+    }
+
+    .bank-list-wrap {
+      padding: 0 14px 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bank-list-row {
+      padding: 14px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 15px;
+      color: #dfe8ff;
+      cursor: pointer;
+    }
+
+    .bank-list-row:active {
+      color: #58b8ff;
+    }
+
+    /* ================= CENTER DARK POPUP ================= */
+    .center-dark-popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 8, 22, 0.3);
+    }
+
+    .center-dark-popup-overlay.open {
+      display: flex;
+    }
+
+    .center-dark-popup-box {
+      width: 166px;
+      min-height: 156px;
+      background: rgba(15, 17, 24, 0.94);
+      border-radius: 12px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      animation: popIn 0.16s ease;
+    }
+
+    .center-dark-excl {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .center-dark-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.28;
+      word-break: break-word;
+    }
+
+    /* ================= DARK CHECKMARK TOAST ================= */
+    .dark-toast-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 420;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 8, 22, 0.4);
+    }
+
+    .dark-toast-overlay.open {
+      display: flex;
+    }
+
+    .dark-toast-box {
+      width: 140px;
+      min-height: 126px;
+      background: rgba(15, 18, 28, 0.94);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .dark-toast-box svg {
+      width: 36px;
+      height: 36px;
+      color: #35d07f;
+    }
+
+    .dark-toast-box span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* Floating support mascot */
+    .support-float {
+      position: fixed;
+      right: max(12px, calc(50% - 212px));
+      bottom: 24px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3ea8ff, #1565c0);
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 85;
+    }
+
+    #satrang-toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 90%;
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- =========================================================
+         VIEW 1: MAIN WITHDRAW PAGE
+         ========================================================= -->
+    <section id="mainWithdrawView" class="view active">
+      <header class="top-header">
+        <button type="button" class="header-back-btn" id="mainBackBtn" aria-label="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="header-title">Withdraw</div>
+        <button type="button" class="header-right-link" id="openHistTopBtn">Withdrawal history</button>
+      </header>
+
+      <!-- Available Balance Card -->
+      <div class="balance-card-wrap">
+        <div class="balance-card">
+          <div class="bal-top-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffca28">
+              <path d="M21 7H5a2 2 0 0 1 0-4h14v2h2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 0 2 2h16v0z"/>
+              <rect x="15" y="11" width="4" height="3" rx="1" fill="#1e3a8a"/>
+            </svg>
+            <span>Available balance</span>
+          </div>
+
+          <div class="bal-amount-row">
+            <div class="bal-amount-text" id="availBalanceText">₹0.00</div>
+            <button type="button" class="bal-refresh-btn" id="refreshBalanceBtn" aria-label="Refresh Balance">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 1-15.5 6.2"></path>
+                <polyline points="3 21 3 15 9 15"></polyline>
+                <path d="M3 12a9 9 0 0 1 15.5-6.2"></path>
+                <polyline points="21 3 21 9 15 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="bal-bottom-row">
+            <svg width="28" height="20" viewBox="0 0 32 22" fill="none">
+              <rect x="1" y="1" width="30" height="20" rx="3" fill="#7ab4ff" fill-opacity="0.65" stroke="#cfe4ff" stroke-width="1.2"/>
+              <line x1="10" y1="1" x2="10" y2="21" stroke="#cfe4ff" stroke-width="1.2"/>
+            </svg>
+            <span>**** &nbsp; ****</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARPay Banner -->
+      <div class="arpay-banner">
+        <div class="arpay-logo">
+          <svg width="40" height="40" viewBox="0 0 48 48">
+            <path d="M24 6 L8 40 H17 L24 23 L31 40 H40 L24 6 Z" fill="#ffca28"/>
+            <path d="M20 30 H28 L24 20 Z" fill="#243372"/>
+          </svg>
+        </div>
+        <div class="arpay-texts">
+          <h4>ARPay</h4>
+          <p>Supports UPI for fast payment, and bonuses for withdrawals</p>
+        </div>
+      </div>
+
+      <!-- 3 Payment Method Tabs -->
+      <div class="pay-tabs-row">
+        <button type="button" class="pay-tab-btn active" id="tabBankCard" data-paytab="bank">
+          <svg width="34" height="28" viewBox="0 0 40 30">
+            <rect x="3" y="4" width="34" height="22" rx="5" fill="#ffca28"/>
+            <rect x="3" y="10" width="34" height="5" fill="#243372" opacity="0.65"/>
+          </svg>
+          <span>BANK CARD</span>
+        </button>
+
+        <button type="button" class="pay-tab-btn" id="tabUpi" data-paytab="upi">
+          <svg width="34" height="30" viewBox="0 0 40 32">
+            <rect x="3" y="3" width="34" height="26" rx="3" fill="#ffffff"/>
+            <text x="20" y="19" text-anchor="middle" font-size="10.5" font-weight="900" font-style="italic" fill="#3b4a7a">UPI</text>
+            <polygon points="29,11 34,8 34,11" fill="#ff9800"/>
+            <polygon points="29,16 34,13 34,16" fill="#4caf50"/>
+          </svg>
+          <span>UPI</span>
+        </button>
+
+        <button type="button" class="pay-tab-btn" id="tabUsdt" data-paytab="usdt">
+          <svg width="34" height="32" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="16" fill="#1b9e77"/>
+            <path d="M10 12 H26 V15 H20.5 V18.5 H24.5 V21.5 H20.5 V27 H15.5 V21.5 H11.5 V18.5 H15.5 V15 H10 V12 Z" fill="#ffffff"/>
+          </svg>
+          <span>USDT</span>
+        </button>
+      </div>
+
+      <!-- Bound Account Row -->
+      <div class="bound-account-card" id="boundAccountRow">
+        <div class="bound-left" id="boundAccountLeft"></div>
+        <svg class="bound-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+
+      <!-- Withdrawal Amount Card -->
+      <div class="amount-card">
+        <div class="card-sec-head">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5l-3-4zm-3.5 2.5h2.3l1.8 2.5h-4.1V10.5z"/>
+          </svg>
+          <h3>Withdrawal Amount</h3>
+        </div>
+
+        <div class="amount-preset-grid" id="amountPresetGrid">
+          <button type="button" class="amt-preset-btn" data-amt="300">300</button>
+          <button type="button" class="amt-preset-btn" data-amt="500">500</button>
+          <button type="button" class="amt-preset-btn" data-amt="1000">1K</button>
+          <button type="button" class="amt-preset-btn" data-amt="2000">2K</button>
+          <button type="button" class="amt-preset-btn" data-amt="3000">3K</button>
+          <button type="button" class="amt-preset-btn" data-amt="5000">5K</button>
+          <button type="button" class="amt-preset-btn" data-amt="10000">10K</button>
+        </div>
+
+        <div class="custom-amount-bar">
+          <span class="rupee-sym">₹</span>
+          <input
+            type="text"
+            id="withdrawAmountInput"
+            class="custom-amount-input"
+            placeholder="Please enter the amount"
+            inputmode="decimal"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="withdrawable-row">
+          <span>Withdrawable balance <b id="withdrawableBalanceText">₹0.00</b></span>
+          <button type="button" class="all-pill-btn" id="allAmountBtn">All</button>
+        </div>
+      </div>
+
+      <!-- Received & Withdraw Button -->
+      <div class="received-block">
+        <div class="received-row">
+          <span>Withdrawal amount received</span>
+          <b id="receivedAmountText">₹0.00</b>
+        </div>
+
+        <button type="button" class="big-withdraw-btn" id="submitWithdrawBtn">Withdraw</button>
+      </div>
+
+      <!-- Rules Card -->
+      <div class="rules-card">
+        <div class="rules-inner">
+          <div class="rule-item">
+            <span class="rule-diamond"></span>
+            <span>Need to bet <span class="red-txt">₹0.00</span> to be able to withdraw</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-diamond"></span>
+            <span>Withdraw time <span class="red-txt">00:00-23:55</span></span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-diamond"></span>
+            <span>Inday Remaining Withdrawal Times<span class="red-txt">3</span></span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-diamond"></span>
+            <span>Withdrawal amount range <span class="red-txt">₹300.00-₹10,000,000.00</span></span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-diamond"></span>
+            <span>Minimum ₹300 deposit is needed before withdrawal.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-diamond"></span>
+            <span>Please check your registered bank information again before making a withdrawal. If your registered bank information is incorrect, our company will not be responsible for any losses you may incur.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-diamond"></span>
+            <span>If your registered bank information is incorrect, please contact customer service.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Withdrawal History Section -->
+      <div class="hist-sec">
+        <div class="hist-sec-head">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          <h3>Withdrawal history</h3>
+        </div>
+
+        <div id="mainWithdrawHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: ADD A BANK ACCOUNT NUMBER
+         ========================================================= -->
+    <section id="addBankView" class="view">
+      <header class="top-header">
+        <button type="button" class="header-back-btn" id="addBankBackBtn" aria-label="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="header-title">Add a bank account number</div>
+      </header>
+
+      <div class="safety-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4aa8ff" stroke-width="2" style="flex-shrink:0;">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="11" x2="12" y2="16"></line>
+          <circle cx="12" cy="8" r="1" fill="#4aa8ff"></circle>
+        </svg>
+        <span>To ensure the safety of your funds, please bind your bank account</span>
+      </div>
+
+      <div class="form-fields-wrap">
+        <div class="field-block">
+          <label class="field-label">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 10h16v9H4v-9zm2 2v5h12v-5H6zM12 3L3 8v2h18V8l-9-5z"/>
+            </svg>
+            Choose a bank
+          </label>
+          <button type="button" class="bank-select-btn unselected" id="chooseBankBtn">
+            <span id="chooseBankBtnText">Please select a bank</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="holderNameInput">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+            </svg>
+            Full recipient's name
+          </label>
+          <input type="text" id="holderNameInput" class="form-input" placeholder="Please enter full recipient's name" autocomplete="off" />
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="accountNumberInput">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="5" width="18" height="14" rx="3"/>
+              <rect x="6" y="11" width="6" height="2.5" rx="1" fill="#182252"/>
+            </svg>
+            Bank account number
+          </label>
+          <input type="text" id="accountNumberInput" class="form-input" placeholder="Please enter your bank account number" inputmode="numeric" autocomplete="off" />
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="bankPhoneInput">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+              <rect x="8" y="4" width="8" height="14" rx="1" fill="#182252"/>
+            </svg>
+            Phone number
+          </label>
+          <input type="tel" id="bankPhoneInput" class="form-input" placeholder="Please enter your phone number" maxlength="10" inputmode="numeric" autocomplete="off" />
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="ifscInput">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 14a4 4 0 1 1 3.8-5.2L14 6l2 2-2 2 1.5 1.5-2 2L12 12l-1.2 2.2A4 4 0 0 1 7 14zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+            </svg>
+            IFSC code
+          </label>
+          <input type="text" id="ifscInput" class="form-input" placeholder="Please enter IFSC code" autocomplete="off" style="text-transform:uppercase;" />
+        </div>
+      </div>
+
+      <button type="button" class="save-bind-btn" id="saveBankBtn">Confirm &amp; Bind Bank Account</button>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: CHOOSE A BANK
+         ========================================================= -->
+    <section id="chooseBankView" class="view">
+      <header class="top-header">
+        <button type="button" class="header-back-btn" id="chooseBankBackBtn" aria-label="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="header-title">Choose a bank</div>
+      </header>
+
+      <div class="bank-search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input type="text" id="bankSearchInput" class="bank-search-input" placeholder="Search bank" autocomplete="off" />
+      </div>
+
+      <div class="bank-list-wrap" id="bankListWrap"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: BIND UPI / USDT VIEW
+         ========================================================= -->
+    <section id="bindAltView" class="view">
+      <header class="top-header">
+        <button type="button" class="header-back-btn" id="bindAltBackBtn" aria-label="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="header-title" id="bindAltTitle">Bind UPI ID</div>
+      </header>
+
+      <div class="safety-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4aa8ff" stroke-width="2" style="flex-shrink:0;">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="11" x2="12" y2="16"></line>
+          <circle cx="12" cy="8" r="1" fill="#4aa8ff"></circle>
+        </svg>
+        <span id="bindAltNotice">To ensure the safety of your funds, please bind your account</span>
+      </div>
+
+      <div class="form-fields-wrap">
+        <div class="field-block">
+          <label class="field-label" id="bindAltLabel" for="altAccountInput">UPI ID</label>
+          <input type="text" id="altAccountInput" class="form-input" placeholder="Please enter your UPI ID (e.g. name@upi)" autocomplete="off" />
+        </div>
+        <div class="field-block">
+          <label class="field-label" for="altNameInput">Full recipient's name</label>
+          <input type="text" id="altNameInput" class="form-input" placeholder="Please enter full recipient's name" autocomplete="off" />
+        </div>
+      </div>
+
+      <button type="button" class="save-bind-btn" id="saveAltBindBtn">Confirm &amp; Save</button>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: FULL WITHDRAWAL HISTORY VIEW
+         ========================================================= -->
+    <section id="fullHistoryView" class="view">
+      <header class="top-header">
+        <button type="button" class="header-back-btn" id="fullHistBackBtn" aria-label="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="header-title">Withdrawal history</div>
+      </header>
+
+      <div class="hist-sec" id="fullHistoryWrap" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- Floating Support Mascot -->
+    <button type="button" class="support-float" id="supportFloatBtn" aria-label="Support">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" fill="#eaf4ff"/>
+        <circle cx="9.5" cy="11" r="1.5" fill="#1565c0"/>
+        <circle cx="14.5" cy="11" r="1.5" fill="#1565c0"/>
+        <path d="M8.5 15c1 1.1 2.2 1.6 3.5 1.6s2.5-.5 3.5-1.6" stroke="#1565c0" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ================= CENTER DARK POPUP ================= -->
+  <div class="center-dark-popup-overlay" id="centerDarkPopupOverlay">
+    <div class="center-dark-popup-box">
+      <div class="center-dark-excl">!</div>
+      <div class="center-dark-text" id="centerDarkPopupText">Minimum ₹300 deposit is needed</div>
+    </div>
+  </div>
+
+  <!-- ================= DARK CHECKMARK TOAST ================= -->
+  <div class="dark-toast-overlay" id="darkToastOverlay">
+    <div class="dark-toast-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="darkToastText">Saved</span>
+    </div>
+  </div>
+
+  <!-- ================= CONNECT.JS + SAFE FALLBACK ================= -->
+  <script src="connect.js"></script>
+  <script>
+    (function (global) {
+      if (global.Connect) return;
+      const KEYS = {
+        USERS: 'satrang_users_v1',
+        SESSION: 'satrang_session_v1',
+        TRANSACTIONS: 'satrang_transactions_v1'
+      };
+      const mem = {};
+      function getRaw(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
+      function setRaw(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = String(v); } }
+      function readJSON(k, fb) { try { const r = getRaw(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function writeJSON(k, v) { try { setRaw(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+      const Auth = {
+        getSession: () => readJSON(KEYS.SESSION, null),
+        getCurrentUser: function () {
+          const s = readJSON(KEYS.SESSION, null);
+          if (!s || !s.userId) return null;
+          const users = readJSON(KEYS.USERS, []);
+          const u = users.find(x => x.id === s.userId);
+          return u ? { id: u.id, phone: u.phone, email: u.email || '', balance: Number(u.balance || 0) } : null;
+        },
+        ensureGuestSession: function () {
+          let u = Auth.getCurrentUser();
+          if (u) return u;
+          const users = readJSON(KEYS.USERS, []);
+          let guest = users.find(x => x.phone === '9999999999');
+          if (!guest) {
+            guest = { id: 'usr_guest', phone: '9999999999', email: '', balance: 0, createdAt: new Date().toISOString() };
+            users.push(guest);
+            writeJSON(KEYS.USERS, users);
+          }
+          writeJSON(KEYS.SESSION, { userId: guest.id, remember: true, loginAt: new Date().toISOString() });
+          return { id: guest.id, phone: guest.phone, email: '', balance: Number(guest.balance || 0) };
+        },
+        isLoggedIn: function () { return !!Auth.getCurrentUser(); },
+        logout: function () { try { localStorage.removeItem(KEYS.SESSION); } catch (e) { delete mem[KEYS.SESSION]; } }
+      };
+
+      const Wallet = {
+        getBalance: function () { const u = Auth.getCurrentUser(); return u ? Number(u.balance || 0) : 0; },
+        updateBalance: function (newBal) {
+          const s = Auth.getSession(); if (!s) return false;
+          const users = readJSON(KEYS.USERS, []);
+          const i = users.findIndex(x => x.id === s.userId);
+          if (i === -1) return false;
+          users[i].balance = Number(newBal);
+          writeJSON(KEYS.USERS, users);
+          return true;
+        },
+        addTransaction: function (tx) {
+          const list = readJSON(KEYS.TRANSACTIONS, []);
+          list.unshift(Object.assign({ id: 'tx_' + Date.now(), createdAt: new Date().toISOString() }, tx));
+          writeJSON(KEYS.TRANSACTIONS, list);
+        }
+      };
+
+      function showToast(message, type) {
+        type = type || 'info';
+        let c = document.getElementById('satrang-toast-container');
+        if (!c) {
+          c = document.createElement('div');
+          c.id = 'satrang-toast-container';
+          document.body.appendChild(c);
+        }
+        const t = document.createElement('div');
+        const bg = type === 'error' ? 'linear-gradient(135deg,#ff4d6d,#c9184a)' : type === 'success' ? 'linear-gradient(135deg,#22c55e,#15803d)' : 'linear-gradient(135deg,#2563eb,#1d4ed8)';
+        t.style.cssText = 'background:' + bg + ';color:#fff;padding:11px 15px;border-radius:11px;font-size:13px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.4);text-align:center;';
+        t.textContent = message;
+        c.appendChild(t);
+        setTimeout(() => t.remove(), 2400);
+      }
+
+      function formatCurrency(a) {
+        if (a === Infinity || a >= 999999999999) return '₹∞';
+        return '₹' + Number(a || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      global.Connect = { Auth, Wallet, showToast, formatCurrency, KEYS };
+    })(window);
+  </script>
+
+  <!-- ================= WITHDRAW PAGE LOGIC ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const C = window.Connect;
+      const $ = id => document.getElementById(id);
+
+      let user = C.Auth.getCurrentUser();
+      if (!user && C.Auth.ensureGuestSession) {
+        user = C.Auth.ensureGuestSession();
+      }
+
+      const INFINITE_VALUE = 999999999999;
+      const BANK_KEY = 'satrang_bound_bank_v1';
+      const UPI_KEY = 'satrang_bound_upi_v1';
+      const USDT_KEY = 'satrang_bound_usdt_v1';
+      const WD_HISTORY_KEY = 'satrang_withdrawal_orders_v1';
+
+      let activePayTab = 'bank';
+      let selectedBankName = '';
+      let altBindMode = 'upi';
+
+      /* ---------- Views ---------- */
+      const mainWithdrawView = $('mainWithdrawView');
+      const addBankView = $('addBankView');
+      const chooseBankView = $('chooseBankView');
+      const bindAltView = $('bindAltView');
+      const fullHistoryView = $('fullHistoryView');
+
+      function showView(viewName) {
+        mainWithdrawView.classList.remove('active');
+        addBankView.classList.remove('active');
+        chooseBankView.classList.remove('active');
+        bindAltView.classList.remove('active');
+        fullHistoryView.classList.remove('active');
+
+        if (viewName === 'main') mainWithdrawView.classList.add('active');
+        else if (viewName === 'addBank') addBankView.classList.add('active');
+        else if (viewName === 'chooseBank') chooseBankView.classList.add('active');
+        else if (viewName === 'bindAlt') bindAltView.classList.add('active');
+        else if (viewName === 'fullHistory') {
+          fullHistoryView.classList.add('active');
+          renderFullHistory();
+        }
+        window.scrollTo(0, 0);
+      }
+
+      /* ---------- Balance & Amount UI ---------- */
+      function getBalanceNum() {
+        return Number(C.Wallet.getBalance() || 0);
+      }
+
+      function isInfiniteBalance() {
+        return getBalanceNum() >= INFINITE_VALUE;
+      }
+
+      function renderBalanceAndAmounts() {
+        const bal = getBalanceNum();
+        const balStr = C.formatCurrency(bal);
+        $('availBalanceText').textContent = balStr;
+        $('withdrawableBalanceText').textContent = balStr;
+
+        const amt = Number($('withdrawAmountInput').value || 0);
+        const recv = isFinite(amt) ? amt : 0;
+        $('receivedAmountText').textContent = C.formatCurrency(recv);
+
+        const btn = $('submitWithdrawBtn');
+        if (recv >= 300) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      }
+
+      /* ---------- Center Dark Popup ---------- */
+      const centerDarkPopupOverlay = $('centerDarkPopupOverlay');
+      const centerDarkPopupText = $('centerDarkPopupText');
+      let popupTimer = null;
+
+      function showCenterDarkPopup(text, duration) {
+        centerDarkPopupText.textContent = text || 'Minimum ₹300 deposit is needed';
+        centerDarkPopupOverlay.classList.add('open');
+        if (popupTimer) clearTimeout(popupTimer);
+        popupTimer = setTimeout(function () {
+          centerDarkPopupOverlay.classList.remove('open');
+        }, duration || 1500);
+      }
+
+      function showDarkToast(text) {
+        $('darkToastText').textContent = text || 'Done';
+        $('darkToastOverlay').classList.add('open');
+        setTimeout(() => $('darkToastOverlay').classList.remove('open'), 1100);
+      }
+
+      /* ---------- Bank / UPI / USDT Storage ---------- */
+      function getBoundBank() {
+        try { return JSON.parse(localStorage.getItem(BANK_KEY) || 'null'); } catch (e) { return null; }
+      }
+      function saveBoundBank(obj) {
+        try { localStorage.setItem(BANK_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function getBoundUpi() {
+        try { return JSON.parse(localStorage.getItem(UPI_KEY) || 'null'); } catch (e) { return null; }
+      }
+      function saveBoundUpi(obj) {
+        try { localStorage.setItem(UPI_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function getBoundUsdt() {
+        try { return JSON.parse(localStorage.getItem(USDT_KEY) || 'null'); } catch (e) { return null; }
+      }
+      function saveBoundUsdt(obj) {
+        try { localStorage.setItem(USDT_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function maskAccount(acc) {
+        const s = String(acc || '').replace(/\s+/g, '');
+        if (s.length <= 4) return s;
+        return '0' + '****' + '****' + s.slice(-4);
+      }
+
+      function renderBoundRow() {
+        const left = $('boundAccountLeft');
+        if (activePayTab === 'bank') {
+          const bank = getBoundBank();
+          if (!bank) {
+            left.innerHTML =
+              '<div class="bound-bank-logo">' +
+                '<svg width="24" height="18" viewBox="0 0 24 18" fill="#7ab4ff"><rect x="2" y="3" width="20" height="14" rx="3"/><rect x="5" y="7" width="8" height="2.4" rx="1" fill="#243372"/></svg>' +
+              '</div>' +
+              '<div class="bound-divider"></div>' +
+              '<div class="bound-account-text" style="color:#8fa2de;">Please bind your bank account</div>';
+          } else {
+            const shortBank = bank.bankName.length > 10 ? bank.bankName.slice(0, 9) + '...' : bank.bankName;
+            left.innerHTML =
+              '<div class="bound-bank-logo">' +
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="#3ea8ff"><path d="M12 3L3 8l9 5 9-5-9-5zm-7 9v5c0 2 3.5 3.5 7 3.5s7-1.5 7-3.5v-5l-7 4-7-4z"/></svg>' +
+                '<span>' + shortBank + '</span>' +
+              '</div>' +
+              '<div class="bound-divider"></div>' +
+              '<div class="bound-account-text">' + maskAccount(bank.accountNumber) + '</div>';
+          }
+        } else if (activePayTab === 'upi') {
+          const upi = getBoundUpi();
+          if (!upi) {
+            left.innerHTML =
+              '<div class="bound-bank-logo" style="background:#2f9bff;color:#fff;font-size:11px;font-weight:900;font-style:italic;">UPI</div>' +
+              '<div class="bound-divider"></div>' +
+              '<div class="bound-account-text" style="color:#8fa2de;">Please bind your UPI ID</div>';
+          } else {
+            left.innerHTML =
+              '<div class="bound-bank-logo" style="background:#2f9bff;color:#fff;font-size:11px;font-weight:900;font-style:italic;">UPI</div>' +
+              '<div class="bound-divider"></div>' +
+              '<div class="bound-account-text">' + upi.upiId + '</div>';
+          }
+        } else {
+          const u = getBoundUsdt();
+          if (!u) {
+            left.innerHTML =
+              '<div class="bound-bank-logo" style="background:#1b9e77;color:#fff;font-size:10px;font-weight:900;">USDT</div>' +
+              '<div class="bound-divider"></div>' +
+              '<div class="bound-account-text" style="color:#8fa2de;">Please bind your USDT address</div>';
+          } else {
+            const addr = u.address || '';
+            const shortAddr = addr.length > 14 ? addr.slice(0, 6) + '...' + addr.slice(-6) : addr;
+            left.innerHTML =
+              '<div class="bound-bank-logo" style="background:#1b9e77;color:#fff;font-size:10px;font-weight:900;">USDT</div>' +
+              '<div class="bound-divider"></div>' +
+              '<div class="bound-account-text">' + shortAddr + '</div>';
+          }
+        }
+      }
+
+      /* ---------- Payment Tabs ---------- */
+      function setPayTab(tab) {
+        activePayTab = tab;
+        $('tabBankCard').classList.toggle('active', tab === 'bank');
+        $('tabUpi').classList.toggle('active', tab === 'upi');
+        $('tabUsdt').classList.toggle('active', tab === 'usdt');
+        renderBoundRow();
+      }
+
+      $('tabBankCard').addEventListener('click', () => setPayTab('bank'));
+      $('tabUpi').addEventListener('click', () => setPayTab('upi'));
+      $('tabUsdt').addEventListener('click', () => setPayTab('usdt'));
+
+      /* ---------- Amount Input & Presets ---------- */
+      const amtInput = $('withdrawAmountInput');
+      const presetBtns = document.querySelectorAll('.amt-preset-btn');
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          presetBtns.forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          const val = btn.getAttribute('data-amt');
+          amtInput.value = val;
+          renderBalanceAndAmounts();
+        });
+      });
+
+      amtInput.addEventListener('input', function () {
+        amtInput.value = amtInput.value.replace(/[^0-9.]/g, '');
+        presetBtns.forEach(b => b.classList.remove('selected'));
+        renderBalanceAndAmounts();
+      });
+
+      $('allAmountBtn').addEventListener('click', function () {
+        const bal = getBalanceNum();
+        if (bal >= INFINITE_VALUE) {
+          amtInput.value = '10000000';
+        } else {
+          amtInput.value = String(Math.floor(bal * 100) / 100);
+        }
+        presetBtns.forEach(b => b.classList.remove('selected'));
+        renderBalanceAndAmounts();
+      });
+
+      $('refreshBalanceBtn').addEventListener('click', function () {
+        renderBalanceAndAmounts();
+        C.showToast('Balance refreshed', 'info');
+      });
+
+      /* ---------- Bound Account Row Click ---------- */
+      $('boundAccountRow').addEventListener('click', function () {
+        if (activePayTab === 'bank') {
+          openAddBankView(true);
+        } else if (activePayTab === 'upi') {
+          openAltBindView('upi');
+        } else {
+          openAltBindView('usdt');
+        }
+      });
+
+      /* ---------- Add Bank View ---------- */
+      function openAddBankView(prefill) {
+        const existing = getBoundBank();
+        if (prefill && existing) {
+          selectedBankName = existing.bankName || '';
+          $('chooseBankBtnText').textContent = selectedBankName || 'Please select a bank';
+          $('chooseBankBtn').classList.toggle('selected', !!selectedBankName);
+          $('chooseBankBtn').classList.toggle('unselected', !selectedBankName);
+          $('holderNameInput').value = existing.holderName || '';
+          $('accountNumberInput').value = existing.accountNumber || '';
+          $('bankPhoneInput').value = existing.phone || '';
+          $('ifscInput').value = existing.ifsc || '';
+        } else {
+          selectedBankName = '';
+          $('chooseBankBtnText').textContent = 'Please select a bank';
+          $('chooseBankBtn').classList.remove('selected');
+          $('chooseBankBtn').classList.add('unselected');
+          $('holderNameInput').value = '';
+          $('accountNumberInput').value = '';
+          $('bankPhoneInput').value = user && user.phone ? String(user.phone) : '';
+          $('ifscInput').value = '';
+        }
+        showView('addBank');
+      }
+
+      $('chooseBankBtn').addEventListener('click', function () {
+        showView('chooseBank');
+        renderBankList('');
+      });
+
+      /* ---------- Choose Bank List + Search ---------- */
+      const BANKS = [
+        'Bank of Baroda',
+        'Union Bank of India',
+        'Central Bank of India',
+        'Yes Bank',
+        'HDFC Bank',
+        'Karnataka Bank',
+        'Standard Chartered Bank',
+        'IDBI Bank',
+        'Bank of India',
+        'Punjab National Bank',
+        'ICICI Bank',
+        'Canara Bank',
+        'Kotak Mahindra Bank',
+        'State Bank of India',
+        'Axis Bank',
+        'IndusInd Bank',
+        'Bank of Maharashtra',
+        'Punjab & Sind Bank',
+        'UCO Bank',
+        'Indian Bank'
+      ];
+
+      const bankListWrap = $('bankListWrap');
+
+      function renderBankList(query) {
+        const q = String(query || '').trim().toLowerCase();
+        bankListWrap.innerHTML = '';
+        const filtered = BANKS.filter(b => b.toLowerCase().includes(q));
+        if (!filtered.length) {
+          bankListWrap.innerHTML = '<div style="padding:18px 0;color:#8fa2de;font-size:14px;">No bank found</div>';
+          return;
+        }
+        filtered.forEach(function (bank) {
+          const row = document.createElement('div');
+          row.className = 'bank-list-row';
+          row.textContent = bank;
+          row.addEventListener('click', function () {
+            selectedBankName = bank;
+            $('chooseBankBtnText').textContent = bank;
+            $('chooseBankBtn').classList.add('selected');
+            $('chooseBankBtn').classList.remove('unselected');
+            showView('addBank');
+          });
+          bankListWrap.appendChild(row);
+        });
+      }
+
+      $('bankSearchInput').addEventListener('input', function () {
+        renderBankList($('bankSearchInput').value);
+      });
+
+      /* ---------- Save Bank Account ---------- */
+      $('saveBankBtn').addEventListener('click', function () {
+        const bankName = selectedBankName;
+        const holderName = $('holderNameInput').value.trim();
+        const accountNumber = $('accountNumberInput').value.trim().replace(/\s+/g, '');
+        const phone = $('bankPhoneInput').value.trim().replace(/\D/g, '');
+        const ifsc = $('ifscInput').value.trim().toUpperCase();
+
+        if (!bankName) {
+          C.showToast('Please select a bank', 'error');
+          return;
+        }
+        if (!holderName) {
+          C.showToast('Please enter full recipient name', 'error');
+          return;
+        }
+        if (accountNumber.length < 8) {
+          C.showToast('Please enter a valid bank account number', 'error');
+          return;
+        }
+        if (phone.length !== 10) {
+          C.showToast('Please enter a valid 10-digit phone number', 'error');
+          return;
+        }
+        if (!ifsc || ifsc.length < 8) {
+          C.showToast('Please enter a valid IFSC code', 'error');
+          return;
+        }
+
+        saveBoundBank({
+          bankName: bankName,
+          holderName: holderName,
+          accountNumber: accountNumber,
+          phone: phone,
+          ifsc: ifsc
+        });
+
+        setPayTab('bank');
+        renderBoundRow();
+        showView('main');
+        showDarkToast('Bank Bound');
+      });
+
+      /* ---------- Bind UPI / USDT View ---------- */
+      function openAltBindView(mode) {
+        altBindMode = mode;
+        if (mode === 'upi') {
+          $('bindAltTitle').textContent = 'Bind UPI ID';
+          $('bindAltNotice').textContent = 'To ensure the safety of your funds, please bind your UPI account';
+          $('bindAltLabel').textContent = 'UPI ID';
+          $('altAccountInput').placeholder = 'Please enter your UPI ID (e.g. name@upi)';
+          const upi = getBoundUpi();
+          $('altAccountInput').value = upi ? upi.upiId : '';
+          $('altNameInput').value = upi ? (upi.holderName || '') : '';
+        } else {
+          $('bindAltTitle').textContent = 'Bind USDT Address';
+          $('bindAltNotice').textContent = 'To ensure the safety of your funds, please bind your USDT wallet address';
+          $('bindAltLabel').textContent = 'USDT (TRC20 / BEP20) Address';
+          $('altAccountInput').placeholder = 'Please enter your USDT address';
+          const u = getBoundUsdt();
+          $('altAccountInput').value = u ? (u.address || '') : '';
+          $('altNameInput').value = u ? (u.holderName || '') : '';
+        }
+        showView('bindAlt');
+      }
+
+      $('saveAltBindBtn').addEventListener('click', function () {
+        const acc = $('altAccountInput').value.trim();
+        const name = $('altNameInput').value.trim();
+        if (acc.length < 4) {
+          C.showToast('Please enter a valid account ID / address', 'error');
+          return;
+        }
+        if (altBindMode === 'upi') {
+          saveBoundUpi({ upiId: acc, holderName: name });
+          setPayTab('upi');
+          showDarkToast('UPI Bound');
+        } else {
+          saveBoundUsdt({ address: acc, holderName: name });
+          setPayTab('usdt');
+          showDarkToast('USDT Bound');
+        }
+        renderBoundRow();
+        showView('main');
+      });
+
+      /* ---------- Withdrawal History Render (Always Empty) ---------- */
+      function buildEmptyHistoryHTML() {
+        return '<div class="empty-hist">' +
+          '<svg width="120" height="96" viewBox="0 0 160 125">' +
+            '<rect x="54" y="18" width="52" height="72" rx="8" fill="#394154" stroke="#58627a" stroke-width="2"/>' +
+            '<path d="M30 46 L56 54 L44 60 Z" fill="#c5d0e6"/>' +
+            '<circle cx="36" cy="82" r="9" fill="#4c566d"/>' +
+            '<circle cx="126" cy="82" r="9" fill="#4c566d"/>' +
+            '<rect x="66" y="90" width="54" height="14" rx="4" fill="#4c566d"/>' +
+          '</svg>' +
+          '<div>No withdrawal history yet</div>' +
+          '</div>';
+      }
+
+      function renderMainHistory() {
+        $('mainWithdrawHistoryList').innerHTML = buildEmptyHistoryHTML();
+      }
+
+      function renderFullHistory() {
+        $('fullHistoryWrap').innerHTML = buildEmptyHistoryHTML();
+      }
+
+      /* ---------- Withdraw Button Click (Always Block + Min ₹300 Deposit Popup + Refresh) ---------- */
+      $('submitWithdrawBtn').addEventListener('click', function () {
+        // 1. Check bound account
+        if (activePayTab === 'bank' && !getBoundBank()) {
+          openAddBankView(false);
+          C.showToast('Please bind your bank account first', 'info');
+          return;
+        }
+        if (activePayTab === 'upi' && !getBoundUpi()) {
+          openAltBindView('upi');
+          C.showToast('Please bind your UPI ID first', 'info');
+          return;
+        }
+        if (activePayTab === 'usdt' && !getBoundUsdt()) {
+          openAltBindView('usdt');
+          C.showToast('Please bind your USDT address first', 'info');
+          return;
+        }
+
+        // 2. Always show the exact minimum deposit message and refresh page
+        showCenterDarkPopup('Minimum ₹300 deposit is needed', 1400);
+        setTimeout(function () {
+          window.location.reload();
+        }, 1500);
+      });
+
+      /* ---------- Navigation & Header ---------- */
+      $('mainBackBtn').addEventListener('click', function () {
+        navigateTo('home.html');
+      });
+      $('openHistTopBtn').addEventListener('click', function () {
+        showView('fullHistory');
+      });
+      $('fullHistBackBtn').addEventListener('click', function () {
+        showView('main');
+      });
+      $('addBankBackBtn').addEventListener('click', function () {
+        showView('main');
+      });
+      $('chooseBankBackBtn').addEventListener('click', function () {
+        showView('addBank');
+      });
+      $('bindAltBackBtn').addEventListener('click', function () {
+        showView('main');
+      });
+
+      $('supportFloatBtn').addEventListener('click', function () {
+        C.showToast('Customer Service: 24/7 Online', 'info');
+      });
+
+      /* ---------- Mobile-Safe Navigation ---------- */
+      function navigateTo(url) {
+        if (!url) return;
+        try { window.location.href = url; } catch (e) {}
+        setTimeout(function () {
+          try {
+            if (window.top && window.top !== window) {
+              window.top.location.href = url;
+            } else {
+              window.location.assign(url);
+            }
+          } catch (e) {
+            try { window.open(url, '_self'); } catch (e2) {}
+          }
+        }, 80);
+      }
+
+      /* ---------- Init ---------- */
+      // Always clear withdrawal history so no completed withdrawal shows
+      try { localStorage.setItem(WD_HISTORY_KEY, '[]'); } catch (e) {}
+      renderBalanceAndAmounts();
+      renderBoundRow();
+      renderMainHistory();
+      renderFullHistory();
+      showView('main');
+
+    })();
+  </script>
+</body>
+</html>

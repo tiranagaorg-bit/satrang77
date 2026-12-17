@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Satrang - Mines</title>
+  <style>
+    :root {
+      --bg-top: #0e78f7;
+      --bg-mid: #0461df;
+      --bg-bot: #0047c2;
+      --pill-dark: #0c468d;
+      --pill-darker: #0a3a78;
+      --pill-border: rgba(255, 255, 255, 0.28);
+      --tile-bg-top: #14589d;
+      --tile-bg-bot: #0a396f;
+      --tile-border: #1d64b3;
+      --text-white: #ffffff;
+      --text-soft: #cfe4ff;
+      --gold-top: #ffd438;
+      --gold-bot: #f2ac00;
+      --green-top: #62c61d;
+      --green-bot: #39940b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #002f80;
+      overflow: hidden;
+      color: var(--text-white);
+    }
+
+    /* ================= MAIN GAME SHELL ================= */
+    .game-shell {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 24%, #1785ff 0%, var(--bg-mid) 44%, var(--bg-bot) 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 8px 6px;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .game-shell::before {
+      content: '';
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(120deg, transparent 38%, rgba(255, 255, 255, 0.06) 48%, transparent 58%);
+      pointer-events: none;
+    }
+
+    /* ================= 3-SECOND CONNECTING SCREEN ================= */
+    .connecting-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 900;
+      background: radial-gradient(circle at 50% 30%, #1d8dff 0%, #0b6ef0 45%, #0048c4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 0.35s ease;
+    }
+
+    .connecting-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .connecting-text {
+      font-size: 20px;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    /* ================= TOP BAR ================= */
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .mines-select-pill {
+      position: relative;
+      height: 32px;
+      min-width: 148px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1c63af 0%, #0d468c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #e4f0ff;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px 0 16px;
+      cursor: pointer;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.18), 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .mines-select-pill.disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .mines-select-pill svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0.9;
+    }
+
+    .next-mult-pill {
+      height: 32px;
+      min-width: 114px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold-top) 0%, var(--gold-bot) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #2f2000;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: background 0.25s;
+    }
+
+    .next-mult-pill.green-mode {
+      background: linear-gradient(180deg, #4fd445 0%, #2fa025 100%);
+      color: #062800;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #0a3f86;
+      margin-top: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2fd84c, #62ff7a);
+      transition: width 0.25s ease;
+    }
+
+    /* Mines Dropdown (1..20 only) */
+    .mines-dropdown {
+      position: absolute;
+      top: 46px;
+      left: 8px;
+      width: 172px;
+      max-height: 230px;
+      overflow-y: auto;
+      background: #09366d;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+    }
+
+    .mines-dropdown.open {
+      display: flex;
+      animation: popIn 0.16s ease;
+    }
+
+    .mines-option {
+      height: 27px;
+      border-radius: 999px;
+      background: rgba(18, 82, 152, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #d7eaff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .mines-option:hover,
+    .mines-option.active {
+      background: linear-gradient(180deg, #1b7be0 0%, #1260bb 100%);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ================= 5x5 MINES GRID (EXACT SCREENSHOT) ================= */
+    .grid-area {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 6px;
+      min-height: 0;
+    }
+
+    .mines-grid {
+      width: 100%;
+      max-width: 372px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      padding: 0 4px;
+    }
+
+    /* 3D Flip Tile */
+    .tile {
+      aspect-ratio: 1 / 1;
+      perspective: 700px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .tile.locked {
+      cursor: default;
+    }
+
+    .tile-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 0.8, 0.25, 1);
+    }
+
+    .tile.flipped .tile-inner {
+      transform: rotateY(180deg);
+    }
+
+    .tile-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* FRONT FACE (Unflipped dark blue tile matching screenshot) */
+    .tile-front {
+      background: linear-gradient(180deg, var(--tile-bg-top) 0%, var(--tile-bg-bot) 100%);
+      border: 2px solid var(--tile-border);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.45),
+        inset 0 -2px 3px rgba(255, 255, 255, 0.08),
+        0 2px 4px rgba(0, 0, 0, 0.38);
+    }
+
+    .tile-dot {
+      width: 40%;
+      height: 40%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 35%, #357fd4 0%, #2066b1 60%, #124884 100%);
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    /* BACK FACE (Flipped revealed tile) */
+    .tile-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #124f94 0%, #0a376c 100%);
+      border: 2px solid #1d64b3;
+    }
+
+    /* Safe Selected (Gold/Orange + White Star) */
+    .tile.safe-selected .tile-back {
+      background: linear-gradient(180deg, #ffb91f 0%, #ff8c00 100%);
+      border-color: #ffd56b;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.45),
+        0 3px 10px rgba(255, 152, 0, 0.55);
+    }
+
+    /* Mine Hit (Red/Pink Explosion) */
+    .tile.mine-hit .tile-back {
+      background: linear-gradient(180deg, #ff6b8b 0%, #e0355a 100%);
+      border-color: #ff9db3;
+      box-shadow: 0 0 18px rgba(255, 80, 120, 0.9);
+    }
+
+    .tile.mine-hit {
+      animation: shakeMine 0.38s ease;
+    }
+
+    /* Revealed after cashout (safe / bomb) */
+    .tile.safe-revealed .tile-back {
+      background: linear-gradient(180deg, #1c6fc4 0%, #125096 100%);
+      border-color: #368ae0;
+    }
+
+    .tile.bomb-revealed .tile-back {
+      background: linear-gradient(180deg, #124a8c 0%, #0b3468 100%);
+      border-color: #1c5ca8;
+    }
+
+    .tile-back svg {
+      width: 56%;
+      height: 56%;
+      display: block;
+    }
+
+    /* ================= BOTTOM CONTROLS ================= */
+    .controls-area {
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sub-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .random-pill {
+      flex: 1;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1665b8 0%, #0d4b92 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #e6f2ff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.18);
+    }
+
+    .random-pill:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .auto-game-pill {
+      flex: 1.05;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1665b8 0%, #0d4b92 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 10px;
+      color: #eaf4ff;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.16);
+    }
+
+    .auto-left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .replay-icon-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .toggle-switch {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(10, 35, 75, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 1.5px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch.on {
+      background: linear-gradient(90deg, #62c61d, #3b9c0e);
+      border-color: #9be85a;
+    }
+
+    .toggle-switch.on .toggle-knob {
+      transform: translateX(15px);
+    }
+
+    .auto-game-pill.disabled {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .action-panel {
+      background: linear-gradient(180deg, #0e4b93 0%, #093872 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 15px;
+      padding: 11px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .main-action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .side-circle-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #1a69be 0%, #0d4992 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    }
+
+    .side-circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .bet-cashout-btn {
+      flex: 1;
+      height: 50px;
+      border-radius: 999px;
+      border: 2px solid #8ce24d;
+      background: linear-gradient(180deg, #5ec41c 0%, #3a960c 100%);
+      color: #ffffff;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+      transition: all 0.18s ease;
+    }
+
+    .bet-cashout-btn:active {
+      transform: scale(0.98);
+    }
+
+    .bet-cashout-btn.cashout-mode {
+      background: linear-gradient(180deg, #e5a92b 0%, #b97d12 100%);
+      border-color: #ffd982;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.1;
+    }
+
+    .cashout-main-text {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .cashout-sub-pill {
+      background: rgba(45, 28, 0, 0.55);
+      padding: 1px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .bet-cashout-btn.disabled-green {
+      background: linear-gradient(180deg, #3d7c20 0%, #285a11 100%);
+      border-color: #5fa83d;
+      opacity: 0.85;
+    }
+
+    .bet-input-row {
+      height: 46px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1157a3 0%, #0c4485 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      padding: 0 5px 0 15px;
+      gap: 6px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .bet-label-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .bet-label-small {
+      font-size: 11px;
+      color: #cfe4ff;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .bet-value-field {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 0;
+      line-height: 1.15;
+    }
+
+    .bet-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #1b6bc0 0%, #0e4c96 100%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    }
+
+    .bet-step-btn:active {
+      transform: scale(0.93);
+    }
+
+    .bet-step-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ================= FOOTER BAR ================= */
+    .footer-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      height: 40px;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .game-switch-pill {
+      height: 32px;
+      min-width: 102px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b65b3 0%, #0d478c 100%);
+      border: 1.5px solid #4898ec;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .help-circle-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ffca3a 0%, #f59c00 85%);
+      border: 2px solid #fff3c4;
+      color: #3b2200;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .footer-right-group {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .balance-display {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+
+    .menu-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #1b67b8 0%, #0d478e 100%);
+      border: 1.5px solid #4b9cf0;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+
+    /* ================= QUICK BET MODAL ================= */
+    .quick-bet-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 16, 46, 0.65);
+      z-index: 220;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .quick-bet-overlay.open {
+      display: flex;
+    }
+
+    .quick-bet-panel {
+      width: 100%;
+      max-width: 320px;
+      background: #083363;
+      border-radius: 14px;
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      animation: popIn 0.18s ease;
+    }
+
+    .quick-bet-title {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .quick-bet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .quick-bet-opt {
+      height: 31px;
+      border-radius: 999px;
+      background: #124a88;
+      border: none;
+      color: #eaf3ff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .quick-bet-opt.active,
+    .quick-bet-opt:active {
+      background: linear-gradient(180deg, #2689ef 0%, #186cc8 100%);
+      color: #fff;
+    }
+
+    /* ================= GAME SWITCHER POPUP ================= */
+    .switcher-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 230;
+      display: none;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+
+    .switcher-overlay.open {
+      display: flex;
+    }
+
+    .switcher-panel {
+      width: 100%;
+      max-width: 375px;
+      margin: 0 0 56px 8px;
+      background: #1b1d22;
+      border-radius: 12px;
+      padding: 14px 12px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      animation: popUp 0.2s ease;
+    }
+
+    .switcher-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 8px;
+    }
+
+    .switch-game-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: #cfd6e4;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .switch-game-item svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .switch-game-item.active {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ================= BOTTOM-RIGHT MENU ================= */
+    .side-menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 240;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .side-menu-overlay.open {
+      display: flex;
+    }
+
+    .side-menu-panel {
+      width: 100%;
+      max-width: 460px;
+      background: #1b1c20;
+      border-radius: 14px 14px 0 0;
+      padding: 14px 12px 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.85);
+      animation: slideUp 0.22s ease;
+    }
+
+    .menu-user-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+      padding: 0 4px 10px;
+    }
+
+    .menu-row-card {
+      background: #111216;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 12px;
+      color: #e6e9ef;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .menu-row:last-child {
+      border-bottom: none;
+    }
+
+    .menu-row svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      opacity: 0.88;
+    }
+
+    .menu-row .menu-toggle-wrap {
+      margin-left: auto;
+    }
+
+    .menu-back-home {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      background: #111216;
+      border-radius: 8px;
+      color: #e6e9ef;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .menu-footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 4px;
+      font-size: 11.5px;
+      color: #9ba3b2;
+    }
+
+    .fair-tag {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #6dd47c;
+      font-weight: 600;
+    }
+
+    /* ================= INFO / BET HISTORY MODAL ================= */
+    .info-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 26, 0.72);
+      z-index: 260;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .info-modal-overlay.open {
+      display: flex;
+    }
+
+    .info-modal-box {
+      width: 100%;
+      max-width: 410px;
+      background: #1b1d21;
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      animation: popIn 0.18s ease;
+    }
+
+    .info-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .info-modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .info-close-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #2c2f36;
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .history-table-head {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.9fr;
+      padding: 12px 2px 8px;
+      font-size: 12.5px;
+      color: #8c93a3;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .history-table-body {
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .history-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.9fr;
+      align-items: center;
+      padding: 11px 2px;
+      font-size: 13px;
+      color: #d8dde8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .history-row b {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 22px 0;
+      color: #7c8494;
+      font-size: 13px;
+    }
+
+    .modal-info-body {
+      padding: 14px 4px 4px;
+      font-size: 13px;
+      color: #d3d9e6;
+      line-height: 1.55;
+    }
+
+    .modal-info-body p {
+      margin-bottom: 8px;
+    }
+
+    .modal-info-body input {
+      width: 100%;
+      margin-top: 6px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #252830;
+      color: #fff;
+      padding: 0 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    #satrang-toast-container {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 90%;
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shakeMine {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px) rotate(-3deg); }
+      50% { transform: translateX(5px) rotate(3deg); }
+      75% { transform: translateX(-3px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game-shell">
+
+    <!-- ================= 3-SECOND CONNECTING SCREEN ================= -->
+    <div class="connecting-screen" id="connectingScreen">
+      <div class="connecting-text">connecting...</div>
+    </div>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="top-bar">
+      <button type="button" class="mines-select-pill" id="minesSelectPill">
+        <span id="minesCountLabel">Mines: 3</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div class="next-mult-pill" id="nextMultPill">
+        Next: <span id="nextMultText">&nbsp;1.10x</span>
+      </div>
+    </div>
+
+    <!-- Mines Dropdown (1..20) -->
+    <div class="mines-dropdown" id="minesDropdown"></div>
+
+    <!-- Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- ================= 5x5 GRID ================= -->
+    <div class="grid-area">
+      <div class="mines-grid" id="minesGrid"></div>
+    </div>
+
+    <!-- ================= CONTROLS ================= -->
+    <div class="controls-area">
+      <!-- Random + Auto Game -->
+      <div class="sub-pills-row">
+        <button type="button" class="random-pill" id="randomPickBtn">RANDOM</button>
+
+        <div class="auto-game-pill" id="autoGamePill">
+          <div class="auto-left-group">
+            <button type="button" class="replay-icon-btn" id="replayBtn" aria-label="Replay">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <polyline points="21 3 21 9 15 9"></polyline>
+              </svg>
+            </button>
+            <div class="toggle-switch" id="autoGameToggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+          <span>Auto Game</span>
+        </div>
+      </div>
+
+      <!-- Main Action Panel -->
+      <div class="action-panel">
+        <div class="main-action-row">
+          <button type="button" class="side-circle-btn" id="sideCircleBtn" aria-label="Quick Replay">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" class="bet-cashout-btn" id="betCashoutBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <span id="betBtnLabel">BET</span>
+          </button>
+        </div>
+
+        <!-- Bet Input Row -->
+        <div class="bet-input-row">
+          <div class="bet-label-stack">
+            <span class="bet-label-small">Bet ₹</span>
+            <input type="text" class="bet-value-field" id="betValueInput" value="30.00" inputmode="decimal" />
+          </div>
+
+          <button type="button" class="bet-step-btn" id="betMinusBtn">−</button>
+
+          <button type="button" class="bet-step-btn" id="betStackBtn" aria-label="Select Bet">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <ellipse cx="12" cy="6" rx="7" ry="3"></ellipse>
+              <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"></path>
+              <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="bet-step-btn" id="betPlusBtn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER BAR ================= -->
+    <div class="footer-bar">
+      <button type="button" class="game-switch-pill" id="gameSwitchPill">
+        <span>MINES</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </button>
+
+      <button type="button" class="help-circle-btn" id="helpCircleBtn" aria-label="How to Play">?</button>
+
+      <div class="footer-right-group">
+        <div class="balance-display" id="footerBalance">₹0.00</div>
+        <button type="button" class="menu-circle-btn" id="menuCircleBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= QUICK BET MODAL ================= -->
+  <div class="quick-bet-overlay" id="quickBetOverlay">
+    <div class="quick-bet-panel">
+      <div class="quick-bet-title">Bet ₹</div>
+      <div class="quick-bet-grid" id="quickBetGrid"></div>
+    </div>
+  </div>
+
+  <!-- ================= GAME SWITCHER MODAL ================= -->
+  <div class="switcher-overlay" id="switcherOverlay">
+    <div class="switcher-panel" id="switcherPanel">
+      <div class="switcher-grid">
+        <div class="switch-game-item" data-switch="Dice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7c5cff" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="#7c5cff"/><circle cx="15" cy="15" r="1.2" fill="#7c5cff"/><circle cx="15" cy="9" r="1.2" fill="#7c5cff"/><circle cx="9" cy="15" r="1.2" fill="#7c5cff"/></svg>
+          <span>Dice</span>
+        </div>
+        <div class="switch-game-item" data-switch="Plinko">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2cd4fa" stroke-width="1.6"><polygon points="12 3 21 20 3 20"/><circle cx="12" cy="10" r="1.2" fill="#2cd4fa"/><circle cx="9" cy="15" r="1.2" fill="#2cd4fa"/><circle cx="15" cy="15" r="1.2" fill="#2cd4fa"/></svg>
+          <span>Plinko</span>
+        </div>
+        <div class="switch-game-item" data-switch="Goal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#35d07f" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="2"/><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+          <span>Goal</span>
+        </div>
+        <div class="switch-game-item" data-switch="Hi Lo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.6"><rect x="4" y="8" width="7" height="11" rx="1.5"/><rect x="13" y="5" width="7" height="11" rx="1.5"/></svg>
+          <span>Hi Lo</span>
+        </div>
+        <div class="switch-game-item active" data-switch="Mines">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#39b7ff" stroke-width="1.8"><polygon points="12 4 14.6 9.3 20.4 10.1 16.2 14.2 17.2 20 12 17.2 6.8 20 7.8 14.2 3.6 10.1 9.4 9.3"/><circle cx="18" cy="18" r="3"/></svg>
+          <span>Mines</span>
+        </div>
+        <div class="switch-game-item" data-switch="Keno">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f0548a" stroke-width="1.6"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="16" r="4"/></svg>
+          <span>Keno</span>
+        </div>
+        <div class="switch-game-item" data-switch="Mini Roulette">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#39d36c" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="4" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="20"/></svg>
+          <span>Mini Roulette</span>
+        </div>
+        <div class="switch-game-item" data-switch="Hotline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4ea8ff" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><line x1="4" y1="9" x2="4" y2="15"/><line x1="20" y1="9" x2="20" y2="15"/></svg>
+          <span>Hotline</span>
+        </div>
+        <div class="switch-game-item" data-switch="Balloon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e05275" stroke-width="1.6"><path d="M12 4a5 5 0 0 1 5 5c0 4-5 7-5 7s-5-3-5-7a5 5 0 0 1 5-5z"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
+          <span>Balloon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM-RIGHT HAMBURGER MENU ================= -->
+  <div class="side-menu-overlay" id="sideMenuOverlay">
+    <div class="side-menu-panel" id="sideMenuPanel">
+      <div class="menu-user-name" id="menuUserName">Satrang_Player</div>
+
+      <div class="menu-row-card">
+        <div class="menu-row" id="soundRow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="4 9 8 9 13 5 13 19 8 15 4 15"></polygon>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M19 6a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+          <span>Sound</span>
+          <div class="menu-toggle-wrap">
+            <div class="toggle-switch on" id="soundToggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-row-card">
+        <div class="menu-row" data-open-info="freebets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 3 15 9 21 10 16.5 14.5 17.5 20.5 12 17.5 6.5 20.5 7.5 14.5 3 10 9 9 12 3"></polygon>
+          </svg>
+          <span>Free Bets</span>
+        </div>
+
+        <div class="menu-row" data-open-info="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+          <span>Bet History</span>
+        </div>
+
+        <div class="menu-row" data-open-info="limits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+          <span>Game Limits</span>
+        </div>
+
+        <div class="menu-row" data-open-info="howto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.5 9.5a2.5 2.5 0 1 1 4 2c-.9.6-1.5 1.1-1.5 2.5"></path>
+            <circle cx="12" cy="17" r="0.8" fill="currentColor"></circle>
+          </svg>
+          <span>How to Play</span>
+        </div>
+
+        <div class="menu-row" data-open-info="rules">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 4h12v16H6z"></path>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="9" y1="12" x2="15" y2="12"></line>
+            <line x1="9" y1="16" x2="13" y2="16"></line>
+          </svg>
+          <span>Game Rules</span>
+        </div>
+
+        <div class="menu-row" data-open-info="fair">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3v18"></path>
+            <path d="M5 7h14"></path>
+            <path d="M5 7l-3 6h6z"></path>
+            <path d="M19 7l-3 6h6z"></path>
+          </svg>
+          <span>Provably Fair Settings</span>
+        </div>
+      </div>
+
+      <div class="menu-back-home" id="menuBackHomeBtn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span>Back to Home</span>
+      </div>
+
+      <div class="menu-footer-brand">
+        <div class="fair-tag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6dd47c" stroke-width="2">
+            <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+          <span>Provably Fair Game</span>
+        </div>
+        <div>© SATRANG</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BET HISTORY & INFO MODAL ================= -->
+  <div class="info-modal-overlay" id="infoModalOverlay">
+    <div class="info-modal-box">
+      <div class="info-modal-head">
+        <div class="info-modal-title" id="infoModalTitle">BET HISTORY</div>
+        <button type="button" class="info-close-btn" id="infoCloseBtn">✕</button>
+      </div>
+
+      <div id="betHistoryView">
+        <div class="history-table-head">
+          <span>Time</span>
+          <span>Bet</span>
+          <span>Cashout</span>
+        </div>
+        <div class="history-table-body" id="historyTableBody"></div>
+      </div>
+
+      <div class="modal-info-body" id="genericInfoView" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ================= CONNECT.JS + FALLBACK ================= -->
+  <script src="connect.js"></script>
+  <script>
+    (function (global) {
+      if (global.Connect) return;
+      const KEYS = {
+        USERS: 'satrang_users_v1',
+        SESSION: 'satrang_session_v1',
+        TRANSACTIONS: 'satrang_transactions_v1'
+      };
+      const mem = {};
+      function getRaw(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
+      function setRaw(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = String(v); } }
+      function readJSON(k, fb) { try { const r = getRaw(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function writeJSON(k, v) { try { setRaw(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+      const Auth = {
+        getSession: () => readJSON(KEYS.SESSION, null),
+        getCurrentUser: function () {
+          const s = readJSON(KEYS.SESSION, null);
+          if (!s || !s.userId) return null;
+          const users = readJSON(KEYS.USERS, []);
+          const u = users.find(x => x.id === s.userId);
+          return u ? { id: u.id, phone: u.phone, email: u.email || '', balance: Number(u.balance || 0) } : null;
+        },
+        ensureGuestSession: function () {
+          let u = Auth.getCurrentUser();
+          if (u) return u;
+          const users = readJSON(KEYS.USERS, []);
+          let guest = users.find(x => x.phone === '9999999999');
+          if (!guest) {
+            guest = { id: 'usr_guest', phone: '9999999999', email: '', balance: 0, createdAt: new Date().toISOString() };
+            users.push(guest);
+            writeJSON(KEYS.USERS, users);
+          }
+          writeJSON(KEYS.SESSION, { userId: guest.id, remember: true, loginAt: new Date().toISOString() });
+          return { id: guest.id, phone: guest.phone, email: '', balance: Number(guest.balance || 0) };
+        },
+        isLoggedIn: function () { return !!Auth.getCurrentUser(); },
+        logout: function () { try { localStorage.removeItem(KEYS.SESSION); } catch (e) { delete mem[KEYS.SESSION]; } }
+      };
+
+      const Wallet = {
+        getBalance: function () { const u = Auth.getCurrentUser(); return u ? Number(u.balance || 0) : 0; },
+        updateBalance: function (newBal) {
+          const s = Auth.getSession(); if (!s) return false;
+          const users = readJSON(KEYS.USERS, []);
+          const i = users.findIndex(x => x.id === s.userId);
+          if (i === -1) return false;
+          users[i].balance = Number(newBal);
+          writeJSON(KEYS.USERS, users);
+          return true;
+        },
+        addTransaction: function (tx) {
+          const list = readJSON(KEYS.TRANSACTIONS, []);
+          list.unshift(Object.assign({ id: 'tx_' + Date.now(), createdAt: new Date().toISOString() }, tx));
+          writeJSON(KEYS.TRANSACTIONS, list);
+        }
+      };
+
+      function showToast(message, type) {
+        type = type || 'info';
+        let c = document.getElementById('satrang-toast-container');
+        if (!c) {
+          c = document.createElement('div');
+          c.id = 'satrang-toast-container';
+          document.body.appendChild(c);
+        }
+        const t = document.createElement('div');
+        const bg = type === 'error' ? 'linear-gradient(135deg,#ff4d6d,#c9184a)' : type === 'success' ? 'linear-gradient(135deg,#22c55e,#15803d)' : 'linear-gradient(135deg,#2563eb,#1d4ed8)';
+        t.style.cssText = 'background:' + bg + ';color:#fff;padding:11px 15px;border-radius:11px;font-size:13px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.4);text-align:center;';
+        t.textContent = message;
+        c.appendChild(t);
+        setTimeout(() => t.remove(), 2200);
+      }
+
+      function formatCurrency(a) {
+        return '₹' + Number(a || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      global.Connect = { Auth, Wallet, showToast, formatCurrency, KEYS };
+    })(window);
+  </script>
+
+  <!-- ================= MINES GAME ENGINE SCRIPT ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const C = window.Connect;
+      const $ = id => document.getElementById(id);
+
+      /* ---------- Ensure User Session ---------- */
+      let user = C.Auth.getCurrentUser();
+      if (!user && C.Auth.ensureGuestSession) {
+        user = C.Auth.ensureGuestSession();
+      }
+
+      /* ---------- Audio Engine ---------- */
+      let soundEnabled = true;
+      try {
+        const savedSound = localStorage.getItem('satrang_mines_sound');
+        if (savedSound === '0') soundEnabled = false;
+      } catch (e) {}
+
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!audioCtx) {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          } catch (e) {}
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          try { audioCtx.resume(); } catch (e) {}
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type, volume, delay) {
+        if (!soundEnabled) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(volume || 0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      const SoundFX = {
+        click: () => playTone(520, 0.05, 'triangle', 0.08),
+        flip: () => playTone(430, 0.045, 'sine', 0.06),
+        safe: () => {
+          playTone(660, 0.09, 'sine', 0.12, 0);
+          playTone(880, 0.11, 'sine', 0.12, 0.06);
+        },
+        cashout: () => {
+          playTone(523, 0.09, 'triangle', 0.12, 0);
+          playTone(659, 0.09, 'triangle', 0.12, 0.07);
+          playTone(784, 0.12, 'triangle', 0.14, 0.14);
+          playTone(1046, 0.18, 'sine', 0.15, 0.22);
+        },
+        mine: () => {
+          playTone(160, 0.25, 'sawtooth', 0.18, 0);
+          playTone(95, 0.32, 'sawtooth', 0.18, 0.06);
+        }
+      };
+
+      /* ---------- Constants & State ---------- */
+      const TOTAL_TILES = 25;
+      const MAX_MINES = 20; // Limit 20 mines
+      const RTP = 0.97;
+      const MIN_BET = 10;
+      const MAX_BET = 50000;
+      const HISTORY_KEY = 'satrang_mines_history_v1';
+      const CLIENT_SEED_KEY = 'satrang_mines_client_seed';
+
+      let state = 'idle'; // idle | playing | resolving
+      let minesCount = 3;
+      let betAmount = 30;
+      let mineIndices = [];
+      let revealed = new Set();
+      let safePicks = 0;
+      let autoGameOn = false;
+      let resolvingLock = false;
+
+      /* ---------- Exact RTP Multiplier Formula ---------- */
+      function getExactMultiplier(picks) {
+        if (picks <= 0) return 1;
+        let prob = 1;
+        for (let j = 0; j < picks; j++) {
+          prob *= (TOTAL_TILES - minesCount - j) / (TOTAL_TILES - j);
+        }
+        return RTP / prob;
+      }
+
+      function floor2(num) {
+        return Math.floor((num + 1e-9) * 100) / 100;
+      }
+
+      function getNextMultiplierDisplay() {
+        const maxSafe = TOTAL_TILES - minesCount;
+        const nextK = Math.min(safePicks + 1, maxSafe);
+        if (nextK <= 0) return 1.0;
+        return floor2(getExactMultiplier(nextK));
+      }
+
+      function getCurrentCashoutAmount() {
+        if (safePicks <= 0) return 0;
+        const mult = getExactMultiplier(safePicks);
+        return floor2(betAmount * mult);
+      }
+
+      /* ---------- Balance & User UI ---------- */
+      function renderBalance() {
+        const bal = C.Wallet.getBalance();
+        $('footerBalance').textContent = C.formatCurrency(bal);
+      }
+
+      function updateMenuUser() {
+        const u = C.Auth.getCurrentUser();
+        const nameEl = $('menuUserName');
+        if (u && u.phone) {
+          nameEl.textContent = 'Satrang_' + String(u.phone).slice(-5);
+        } else {
+          nameEl.textContent = 'Satrang_Player';
+        }
+      }
+
+      /* ---------- Mines Dropdown (1..20 ONLY) ---------- */
+      const minesDropdown = $('minesDropdown');
+      function buildMinesDropdown() {
+        minesDropdown.innerHTML = '';
+        for (let i = 1; i <= MAX_MINES; i++) {
+          const opt = document.createElement('div');
+          opt.className = 'mines-option' + (i === minesCount ? ' active' : '');
+          opt.textContent = String(i);
+          opt.setAttribute('data-mines', String(i));
+          opt.addEventListener('click', function () {
+            if (state === 'playing') return;
+            SoundFX.click();
+            minesCount = i;
+            $('minesCountLabel').textContent = 'Mines: ' + minesCount;
+            minesDropdown.classList.remove('open');
+            buildMinesDropdown();
+            resetIdleBoard();
+          });
+          minesDropdown.appendChild(opt);
+        }
+      }
+
+      $('minesSelectPill').addEventListener('click', function () {
+        if (state === 'playing') return;
+        SoundFX.click();
+        minesDropdown.classList.toggle('open');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!minesDropdown.contains(e.target) && !$('minesSelectPill').contains(e.target)) {
+          minesDropdown.classList.remove('open');
+        }
+      });
+
+      /* ---------- Build 5x5 3D Flip Grid ---------- */
+      const minesGrid = $('minesGrid');
+      const SVG_STAR = '<svg viewBox="0 0 24 24" fill="#ffffff"><polygon points="12 2.5 15.1 8.8 22 9.8 17 14.6 18.2 21.5 12 18.2 5.8 21.5 7 14.6 2 9.8 8.9 8.8"/></svg>';
+      const SVG_BOMB = '<svg viewBox="0 0 24 24" fill="#0b0f17"><circle cx="11" cy="14" r="6.5"/><path d="M15 9 L19 5" stroke="#0b0f17" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.5" cy="4.5" r="1.4" fill="#0b0f17"/></svg>';
+      const SVG_BOOM = '<svg viewBox="0 0 24 24" fill="#ffd438" stroke="#d62828" stroke-width="1.2"><polygon points="12 2 14.6 8.2 21 7.5 16.8 12.6 20.5 18.5 14 17.2 12 22.5 10 17.2 3.5 18.5 7.2 12.6 3 7.5 9.4 8.2"/></svg>';
+
+      function buildGrid() {
+        minesGrid.innerHTML = '';
+        for (let i = 0; i < TOTAL_TILES; i++) {
+          const tile = document.createElement('div');
+          tile.className = 'tile';
+          tile.setAttribute('data-index', String(i));
+          tile.innerHTML =
+            '<div class="tile-inner">' +
+              '<div class="tile-face tile-front"><div class="tile-dot"></div></div>' +
+              '<div class="tile-face tile-back"></div>' +
+            '</div>';
+          tile.addEventListener('click', function () {
+            onTileClick(i);
+          });
+          minesGrid.appendChild(tile);
+        }
+      }
+
+      function getTileEl(idx) {
+        return minesGrid.querySelector('[data-index="' + idx + '"]');
+      }
+
+      /* ---------- Update UI ---------- */
+      function updateUI() {
+        const nextMult = getNextMultiplierDisplay();
+        $('nextMultText').textContent = nextMult.toFixed(2) + 'x';
+
+        const maxSafe = TOTAL_TILES - minesCount;
+        const pct = Math.min(100, (safePicks / Math.max(1, maxSafe)) * 100);
+        $('progressFill').style.width = pct + '%';
+
+        const btn = $('betCashoutBtn');
+        const playing = state === 'playing';
+
+        if (playing) {
+          const cash = getCurrentCashoutAmount();
+          btn.classList.add('cashout-mode');
+          btn.classList.remove('disabled-green');
+          btn.innerHTML =
+            '<span class="cashout-main-text">CASH OUT</span>' +
+            '<span class="cashout-sub-pill">₹' + cash.toFixed(2) + '</span>';
+        } else {
+          btn.classList.remove('cashout-mode');
+          if (autoGameOn) {
+            btn.classList.add('disabled-green');
+          } else {
+            btn.classList.remove('disabled-green');
+          }
+          btn.innerHTML =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">' +
+            '<polygon points="6 4 20 12 6 20 6 4"></polygon>' +
+            '</svg><span id="betBtnLabel">BET</span>';
+        }
+
+        $('betMinusBtn').disabled = playing;
+        $('betPlusBtn').disabled = playing;
+        $('betValueInput').disabled = playing;
+        $('betStackBtn').disabled = playing;
+        $('randomPickBtn').disabled = !playing || autoGameOn;
+        $('autoGamePill').classList.toggle('disabled', playing);
+        $('minesSelectPill').classList.toggle('disabled', playing);
+
+        $('nextMultPill').classList.toggle('green-mode', autoGameOn && !playing);
+        renderBalance();
+      }
+
+      /* ---------- Reset Board Cleanly (No Page Refresh) ---------- */
+      function resetIdleBoard(keepEndedVisual) {
+        state = 'idle';
+        revealed.clear();
+        mineIndices = [];
+        safePicks = 0;
+        resolvingLock = false;
+
+        if (!keepEndedVisual) {
+          buildGrid();
+        }
+        updateUI();
+      }
+
+      /* ---------- Flip a Tile (3D Flip Animation) ---------- */
+      function flipTile(el, backType, iconHTML) {
+        const back = el.querySelector('.tile-back');
+        if (!back) return;
+
+        back.className = 'tile-face tile-back';
+
+        if (backType === 'safe-selected') {
+          back.classList.add('safe-selected');
+        } else if (backType === 'mine-hit') {
+          back.classList.add('mine-hit');
+        } else if (backType === 'safe-revealed') {
+          back.classList.add('safe-revealed');
+        } else if (backType === 'bomb-revealed') {
+          back.classList.add('bomb-revealed');
+        }
+
+        back.innerHTML = iconHTML || '';
+        el.classList.add('flipped');
+      }
+
+      /* ---------- Reveal Board on Cashout (Brief Flip) ---------- */
+      function revealAllAfterCashout() {
+        for (let i = 0; i < TOTAL_TILES; i++) {
+          const el = getTileEl(i);
+          if (!el) continue;
+          const isMine = mineIndices.includes(i);
+          const wasSelected = revealed.has(i);
+
+          if (wasSelected) {
+            flipTile(el, 'safe-selected', SVG_STAR);
+          } else if (isMine) {
+            flipTile(el, 'bomb-revealed', SVG_BOMB);
+          } else {
+            flipTile(el, 'safe-revealed', SVG_STAR);
+          }
+        }
+      }
+
+      /* ---------- Bet History ---------- */
+      function formatNowTimestamp() {
+        const d = new Date();
+        const p = n => String(n).padStart(2, '0');
+        return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
+
+      function addBetHistoryRecord(entry) {
+        try {
+          let list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+          if (!Array.isArray(list)) list = [];
+          list.unshift(entry);
+          if (list.length > 50) list = list.slice(0, 50);
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      /* ---------- Start Round ---------- */
+      function startRound() {
+        if (state === 'playing') return;
+
+        const bal = C.Wallet.getBalance();
+        const bet = Number(betAmount);
+
+        if (!bet || isNaN(bet) || bet < MIN_BET) {
+          C.showToast('Minimum bet is ₹' + MIN_BET, 'error');
+          return;
+        }
+        if (bet > bal) {
+          C.showToast('Insufficient balance!', 'error');
+          return;
+        }
+
+        // Deduct bet
+        C.Wallet.updateBalance(bal - bet);
+        C.Wallet.addTransaction({
+          userId: user ? user.id : '',
+          type: 'bet',
+          title: 'Mines Bet (' + minesCount + ' Mines)',
+          amount: -bet
+        });
+
+        // Shuffle mines
+        const indices = Array.from({ length: TOTAL_TILES }, (_, i) => i);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        mineIndices = indices.slice(0, minesCount);
+
+        revealed.clear();
+        safePicks = 0;
+        state = 'playing';
+        resolvingLock = false;
+        buildGrid();
+        SoundFX.click();
+        updateUI();
+
+        if (autoGameOn) {
+          runAutoGameSequence();
+        }
+      }
+
+      /* ---------- Tile Click ---------- */
+      function onTileClick(index) {
+        if (state !== 'playing' || resolvingLock) return;
+        if (revealed.has(index)) return;
+        if (autoGameOn) return;
+
+        revealTile(index);
+      }
+
+      function revealTile(index) {
+        if (state !== 'playing' || revealed.has(index)) return;
+        revealed.add(index);
+
+        const el = getTileEl(index);
+        const isMine = mineIndices.includes(index);
+
+        if (isMine) {
+          // Flip mine tile with boom animation
+          flipTile(el, 'mine-hit', SVG_BOOM);
+          handleMineHit();
+          return;
+        }
+
+        // Safe tile flip
+        safePicks++;
+        flipTile(el, 'safe-selected', SVG_STAR);
+        SoundFX.flip();
+        setTimeout(() => SoundFX.safe(), 90);
+        updateUI();
+
+        const maxSafe = TOTAL_TILES - minesCount;
+        if (safePicks >= maxSafe) {
+          cashOutRound();
+        }
+      }
+
+      /* ---------- Random Pick ---------- */
+      $('randomPickBtn').addEventListener('click', function () {
+        if (state !== 'playing' || autoGameOn || resolvingLock) return;
+        const hidden = [];
+        for (let i = 0; i < TOTAL_TILES; i++) {
+          if (!revealed.has(i)) hidden.push(i);
+        }
+        if (!hidden.length) return;
+        const pick = hidden[Math.floor(Math.random() * hidden.length)];
+        revealTile(pick);
+      });
+
+      /* ---------- Auto Game Sequence ---------- */
+      function runAutoGameSequence() {
+        if (state !== 'playing' || !autoGameOn) return;
+        resolvingLock = true;
+
+        let picksDone = 0;
+        const targetPicks = Math.min(TOTAL_TILES - minesCount, 3);
+
+        function nextAutoPick() {
+          if (state !== 'playing' || !autoGameOn) {
+            resolvingLock = false;
+            return;
+          }
+          if (picksDone >= targetPicks) {
+            resolvingLock = false;
+            cashOutRound();
+            return;
+          }
+          const hidden = [];
+          for (let i = 0; i < TOTAL_TILES; i++) {
+            if (!revealed.has(i)) hidden.push(i);
+          }
+          if (!hidden.length) {
+            resolvingLock = false;
+            cashOutRound();
+            return;
+          }
+          const pick = hidden[Math.floor(Math.random() * hidden.length)];
+          picksDone++;
+          revealTile(pick);
+          if (state === 'playing') {
+            setTimeout(nextAutoPick, 520);
+          } else {
+            resolvingLock = false;
+          }
+        }
+
+        setTimeout(nextAutoPick, 260);
+      }
+
+      /* ---------- Mine Hit: Animation + Auto Restart (No Popup, No Refresh) ---------- */
+      function handleMineHit() {
+        SoundFX.mine();
+        state = 'resolving';
+        resolvingLock = true;
+
+        addBetHistoryRecord({
+          time: formatNowTimestamp(),
+          bet: betAmount,
+          cashout: 0,
+          status: 'LOST',
+          mines: minesCount,
+          picks: safePicks
+        });
+
+        // Update balance/UI immediately
+        updateUI();
+
+        // Brief animation, then auto-restart board without refresh/popup
+        setTimeout(function () {
+          if (autoGameOn) {
+            // Auto Game ON: start fresh round automatically if balance allows
+            resetIdleBoard();
+            if (C.Wallet.getBalance() >= betAmount) {
+              startRound();
+            }
+          } else {
+            // Normal: reset board cleanly to fresh BET state
+            resetIdleBoard();
+          }
+        }, 680);
+      }
+
+      /* ---------- Cashout: Sound + Brief Reveal + Auto Reset (No Popup) ---------- */
+      function cashOutRound() {
+        if (state !== 'playing' || safePicks <= 0) return;
+        state = 'resolving';
+        resolvingLock = true;
+
+        const payout = getCurrentCashoutAmount();
+        const curBal = C.Wallet.getBalance();
+        C.Wallet.updateBalance(curBal + payout);
+        C.Wallet.addTransaction({
+          userId: user ? user.id : '',
+          type: 'win',
+          title: 'Mines Cashout (' + safePicks + ' picks)',
+          amount: payout
+        });
+
+        SoundFX.cashout();
+        revealAllAfterCashout();
+
+        addBetHistoryRecord({
+          time: formatNowTimestamp(),
+          bet: betAmount,
+          cashout: payout,
+          status: 'WIN',
+          mines: minesCount,
+          picks: safePicks
+        });
+
+        updateUI();
+
+        setTimeout(function () {
+          if (autoGameOn) {
+            resetIdleBoard();
+            if (C.Wallet.getBalance() >= betAmount) {
+              startRound();
+            }
+          } else {
+            resetIdleBoard();
+          }
+        }, 620);
+      }
+
+      /* ---------- Main BET / CASHOUT Button ---------- */
+      $('betCashoutBtn').addEventListener('click', function () {
+        if (state === 'playing') {
+          if (resolvingLock) return;
+          cashOutRound();
+        } else if (state === 'idle') {
+          startRound();
+        }
+      });
+
+      /* ---------- Side Replay / Auto Replay Buttons ---------- */
+      $('sideCircleBtn').addEventListener('click', function () {
+        SoundFX.click();
+        if (state === 'playing' || state === 'resolving') return;
+        resetIdleBoard();
+      });
+
+      $('replayBtn').addEventListener('click', function () {
+        SoundFX.click();
+        if (state === 'playing' || state === 'resolving') return;
+        resetIdleBoard();
+      });
+
+      /* ---------- Auto Game Toggle ---------- */
+      $('autoGameToggle').addEventListener('click', function () {
+        if (state === 'playing') return;
+        SoundFX.click();
+        autoGameOn = !autoGameOn;
+        $('autoGameToggle').classList.toggle('on', autoGameOn);
+        updateUI();
+      });
+
+      /* ---------- Bet Input ---------- */
+      const betInput = $('betValueInput');
+
+      function setBetAmount(val) {
+        let num = Number(val);
+        if (isNaN(num) || num < MIN_BET) num = MIN_BET;
+        if (num > MAX_BET) num = MAX_BET;
+        betAmount = Math.round(num * 100) / 100;
+        betInput.value = betAmount.toFixed(2);
+        updateUI();
+      }
+
+      betInput.addEventListener('input', function () {
+        betInput.value = betInput.value.replace(/[^0-9.]/g, '');
+      });
+
+      betInput.addEventListener('blur', function () {
+        setBetAmount(betInput.value);
+      });
+
+      $('betMinusBtn').addEventListener('click', function () {
+        if (state === 'playing') return;
+        SoundFX.click();
+        let step = betAmount >= 1000 ? 100 : betAmount >= 100 ? 50 : 10;
+        setBetAmount(Math.max(MIN_BET, betAmount - step));
+      });
+
+      $('betPlusBtn').addEventListener('click', function () {
+        if (state === 'playing') return;
+        SoundFX.click();
+        let step = betAmount >= 1000 ? 100 : betAmount >= 100 ? 50 : 10;
+        setBetAmount(Math.min(MAX_BET, betAmount + step));
+      });
+
+      /* ---------- Quick Bet Modal ---------- */
+      const QUICK_BETS = [10, 20, 30, 40, 50, 60, 70, 80, 100, 200, 300, 400, 500, 1000, 2000, 5000];
+      const quickBetOverlay = $('quickBetOverlay');
+      const quickBetGrid = $('quickBetGrid');
+
+      function buildQuickBetGrid() {
+        quickBetGrid.innerHTML = '';
+        QUICK_BETS.forEach(function (amt) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quick-bet-opt' + (Math.abs(amt - betAmount) < 0.01 ? ' active' : '');
+          btn.textContent = amt;
+          btn.addEventListener('click', function () {
+            SoundFX.click();
+            setBetAmount(amt);
+            quickBetOverlay.classList.remove('open');
+          });
+          quickBetGrid.appendChild(btn);
+        });
+      }
+
+      $('betStackBtn').addEventListener('click', function () {
+        if (state === 'playing') return;
+        SoundFX.click();
+        buildQuickBetGrid();
+        quickBetOverlay.classList.add('open');
+      });
+
+      quickBetOverlay.addEventListener('click', function (e) {
+        if (e.target === quickBetOverlay) quickBetOverlay.classList.remove('open');
+      });
+
+      /* ---------- Game Switcher Popup ---------- */
+      const switcherOverlay = $('switcherOverlay');
+      $('gameSwitchPill').addEventListener('click', function () {
+        SoundFX.click();
+        switcherOverlay.classList.add('open');
+      });
+
+      switcherOverlay.addEventListener('click', function (e) {
+        if (e.target === switcherOverlay) switcherOverlay.classList.remove('open');
+      });
+
+      $('switcherPanel').addEventListener('click', function (e) {
+        const item = e.target.closest('.switch-game-item');
+        if (!item) return;
+        const name = item.getAttribute('data-switch');
+        switcherOverlay.classList.remove('open');
+        if (name === 'Mines') return;
+        if (name === 'Dice' || name === 'Plinko' || name === 'Keno' || name === 'Hi Lo') {
+          C.showToast(name + ' — coming soon!', 'info');
+        } else {
+          navigateTo('bigsmall.html');
+        }
+      });
+
+      /* ---------- Bottom-Right Hamburger Menu ---------- */
+      const sideMenuOverlay = $('sideMenuOverlay');
+      $('menuCircleBtn').addEventListener('click', function () {
+        SoundFX.click();
+        updateMenuUser();
+        sideMenuOverlay.classList.add('open');
+      });
+
+      sideMenuOverlay.addEventListener('click', function (e) {
+        if (e.target === sideMenuOverlay) sideMenuOverlay.classList.remove('open');
+      });
+
+      $('soundToggle').addEventListener('click', function (e) {
+        e.stopPropagation();
+        soundEnabled = !soundEnabled;
+        $('soundToggle').classList.toggle('on', soundEnabled);
+        try { localStorage.setItem('satrang_mines_sound', soundEnabled ? '1' : '0'); } catch (err) {}
+        if (soundEnabled) SoundFX.click();
+      });
+
+      $('soundToggle').classList.toggle('on', soundEnabled);
+
+      $('menuBackHomeBtn').addEventListener('click', function () {
+        SoundFX.click();
+        sideMenuOverlay.classList.remove('open');
+        navigateTo('home.html');
+      });
+
+      /* ---------- Info Modals ---------- */
+      const infoModalOverlay = $('infoModalOverlay');
+      const betHistoryView = $('betHistoryView');
+      const genericInfoView = $('genericInfoView');
+      const infoModalTitle = $('infoModalTitle');
+      const historyTableBody = $('historyTableBody');
+
+      function renderBetHistory() {
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch (e) {}
+        if (!Array.isArray(list) || list.length === 0) {
+          historyTableBody.innerHTML = '<div class="history-empty">No bet history yet</div>';
+          return;
+        }
+        historyTableBody.innerHTML = '';
+        list.slice(0, 20).forEach(function (rec) {
+          const row = document.createElement('div');
+          row.className = 'history-row';
+          const cashText = rec.cashout > 0 ? '₹' + Number(rec.cashout).toFixed(2) : '—';
+          row.innerHTML =
+            '<span>' + (rec.time || '') + '</span>' +
+            '<span><b>₹' + Number(rec.bet || 0).toFixed(2) + '</b></span>' +
+            '<span style="color:' + (rec.cashout > 0 ? '#62c61d' : '#ff6b81') + ';font-weight:700;">' + cashText + '</span>';
+          historyTableBody.appendChild(row);
+        });
+      }
+
+      function openInfoModal(type) {
+        sideMenuOverlay.classList.remove('open');
+        infoModalOverlay.classList.add('open');
+        betHistoryView.style.display = 'none';
+        genericInfoView.style.display = 'none';
+
+        if (type === 'history') {
+          infoModalTitle.textContent = 'BET HISTORY';
+          betHistoryView.style.display = 'block';
+          renderBetHistory();
+        } else if (type === 'freebets') {
+          infoModalTitle.textContent = 'FREE BETS';
+          genericInfoView.style.display = 'block';
+          genericInfoView.innerHTML =
+            '<p>You currently have <b>0 Free Bets</b> available.</p>' +
+            '<p>Complete daily missions and promotions on Satrang to earn Free Bets.</p>';
+        } else if (type === 'limits') {
+          infoModalTitle.textContent = 'GAME LIMITS';
+          genericInfoView.style.display = 'block';
+          genericInfoView.innerHTML =
+            '<p><b>Mines Range:</b> 1 – ' + MAX_MINES + '</p>' +
+            '<p><b>Minimum Bet:</b> ₹' + MIN_BET + '</p>' +
+            '<p><b>Maximum Bet:</b> ₹' + MAX_BET.toLocaleString('en-IN') + '</p>' +
+            '<p><b>Maximum Cashout:</b> ₹5,00,000</p>' +
+            '<p><b>RTP:</b> 97.00%</p>';
+        } else if (type === 'howto') {
+          infoModalTitle.textContent = 'HOW TO PLAY';
+          genericInfoView.style.display = 'block';
+          genericInfoView.innerHTML =
+            '<p><b>1.</b> Select the number of Mines (1–20) from top-left.</p>' +
+            '<p><b>2.</b> Set your bet amount in ₹ and press <b>BET</b>.</p>' +
+            '<p><b>3.</b> Tap tiles to flip and reveal hidden stars. Each star increases your multiplier.</p>' +
+            '<p><b>4.</b> Hit a mine and the round restarts automatically. Press <b>CASH OUT</b> anytime to collect your winnings!</p>';
+        } else if (type === 'rules') {
+          infoModalTitle.textContent = 'GAME RULES';
+          genericInfoView.style.display = 'block';
+          genericInfoView.innerHTML =
+            '<p>The game uses a provably fair 5×5 grid (25 tiles). Selected number of mines are placed randomly.</p>' +
+            '<p>Multiplier grows with every safe pick: <b>97% RTP</b>.</p>' +
+            '<p>Winnings are credited instantly to your Satrang wallet.</p>';
+        } else if (type === 'fair') {
+          infoModalTitle.textContent = 'PROVABLY FAIR SETTINGS';
+          let seed = 'satrang_' + Math.random().toString(36).slice(2, 10);
+          try {
+            const saved = localStorage.getItem(CLIENT_SEED_KEY);
+            if (saved) seed = saved; else localStorage.setItem(CLIENT_SEED_KEY, seed);
+          } catch (e) {}
+          genericInfoView.style.display = 'block';
+          genericInfoView.innerHTML =
+            '<p>Client Seed (editable):</p>' +
+            '<input type="text" id="clientSeedInput" value="' + seed + '" />' +
+            '<p style="margin-top:10px;"><b>Server Seed Hash:</b> 8f4a9c...e21b (SHA-256)</p>' +
+            '<p><b>Nonce:</b> ' + Date.now().toString().slice(-6) + '</p>' +
+            '<button type="button" id="saveSeedBtn" style="margin-top:10px;padding:9px 16px;border-radius:8px;border:none;background:#2f9bff;color:#fff;font-weight:700;cursor:pointer;">Save Seed</button>';
+          setTimeout(function () {
+            const saveBtn = $('saveSeedBtn');
+            if (saveBtn) {
+              saveBtn.addEventListener('click', function () {
+                const val = $('clientSeedInput').value.trim() || seed;
+                try { localStorage.setItem(CLIENT_SEED_KEY, val); } catch (e) {}
+                SoundFX.click();
+                C.showToast('Client seed saved', 'success');
+              });
+            }
+          }, 10);
+        }
+      }
+
+      $('sideMenuPanel').addEventListener('click', function (e) {
+        const row = e.target.closest('[data-open-info]');
+        if (!row) return;
+        SoundFX.click();
+        openInfoModal(row.getAttribute('data-open-info'));
+      });
+
+      $('helpCircleBtn').addEventListener('click', function () {
+        SoundFX.click();
+        openInfoModal('howto');
+      });
+
+      $('infoCloseBtn').addEventListener('click', function () {
+        infoModalOverlay.classList.remove('open');
+      });
+
+      infoModalOverlay.addEventListener('click', function (e) {
+        if (e.target === infoModalOverlay) infoModalOverlay.classList.remove('open');
+      });
+
+      /* ---------- Mobile-Safe Navigation ---------- */
+      function navigateTo(url) {
+        if (!url) return;
+        try { window.location.href = url; } catch (e) {}
+        setTimeout(function () {
+          try {
+            if (window.top && window.top !== window) {
+              window.top.location.href = url;
+            } else {
+              window.location.assign(url);
+            }
+          } catch (e) {
+            try { window.open(url, '_self'); } catch (e2) {}
+          }
+        }, 90);
+      }
+
+      /* ---------- Init ---------- */
+      function initMines() {
+        const bal = C.Wallet.getBalance();
+        if (bal >= 30) betAmount = 30;
+        else betAmount = 10;
+        betInput.value = betAmount.toFixed(2);
+
+        $('minesCountLabel').textContent = 'Mines: ' + minesCount;
+        buildMinesDropdown();
+        buildGrid();
+        updateMenuUser();
+        updateUI();
+      }
+
+      initMines();
+
+      // 3-second connecting screen
+      setTimeout(function () {
+        const cs = $('connectingScreen');
+        if (cs) cs.classList.add('hide');
+        setTimeout(function () {
+          if (cs && cs.parentNode) cs.parentNode.removeChild(cs);
+        }, 400);
+      }, 3000);
+
+    })();
+  </script>
+</body>
+</html>

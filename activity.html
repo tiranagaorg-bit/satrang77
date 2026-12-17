@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Satrang - Activity</title>
+  <style>
+    :root {
+      --bg-outer: #060a1e;
+      --bg-page: #1e2863;
+      --bg-header: #1f2b66;
+      --bg-card: #263775;
+      --text-white: #ffffff;
+      --text-soft: #c7d4ff;
+      --text-muted: #98aae0;
+      --accent: #2f9bff;
+      --nav-bg: #101942;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-outer);
+      color: var(--text-white);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #212c6b 0%, #1d2761 45%, #1a2358 100%);
+      position: relative;
+      padding-bottom: 96px;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.72);
+      overflow-x: hidden;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-header {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, #22306b 0%, #1c2860 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 28px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-logo .logo-s {
+      background: linear-gradient(135deg, #5ee7ff 0%, #2f9bff 55%, #ffffff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 32px;
+      font-weight: 900;
+      padding-right: 2px;
+    }
+
+    .brand-logo .logo-rest {
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(47, 155, 255, 0.35);
+    }
+
+    .brand-logo .sparkle {
+      color: #ffd166;
+      font-size: 14px;
+      margin-left: -1px;
+      transform: translateY(-8px);
+      font-style: normal;
+    }
+
+    /* ================= BONUS SUMMARY BLOCK ================= */
+    .bonus-summary-block {
+      padding: 18px 20px 18px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      text-align: center;
+    }
+
+    .summary-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 2px 8px;
+    }
+
+    .summary-col:first-child {
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .summary-label {
+      font-size: 14px;
+      color: #d6e1ff;
+      font-weight: 500;
+    }
+
+    .summary-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    /* ₹300 Welcome Bonus Claimed Badge */
+    .welcome300-notice {
+      display: none;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .welcome300-notice.show {
+      display: flex;
+    }
+
+    .welcome300-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      color: #ffe082;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* ================= 5 SHORTCUT ICONS GRID ================= */
+    .shortcuts-grid {
+      padding: 18px 14px 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 8px;
+    }
+
+    .shortcut-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .shortcut-item:active {
+      transform: scale(0.95);
+    }
+
+    .shortcut-icon-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .shortcut-icon-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    .ic-award { background: linear-gradient(145deg, #ff9a8b 0%, #ff6a88 100%); }
+    .ic-rebate { background: linear-gradient(145deg, #ffd54f 0%, #ff9800 100%); }
+    .ic-jackpot { background: linear-gradient(145deg, #7be7c4 0%, #26a69a 100%); }
+    .ic-gift { background: linear-gradient(145deg, #b388ff 0%, #7c4dff 100%); }
+    .ic-wheel { background: linear-gradient(145deg, #ff9a8b 0%, #ff6a88 100%); }
+
+    .shortcut-red-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff3b5c;
+      box-shadow: 0 0 6px #ff3b5c;
+      z-index: 2;
+    }
+
+    .shortcut-red-dot.hide-dot {
+      display: none;
+    }
+
+    .shortcut-label {
+      font-size: 12px;
+      color: #d6e1ff;
+      font-weight: 500;
+      line-height: 1.2;
+      max-width: 84px;
+    }
+
+    /* ================= 2-COL GIFTS & ATTENDANCE CARDS ================= */
+    .two-card-row {
+      padding: 12px 12px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-promo-card {
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.14s;
+    }
+
+    .mini-promo-card:active {
+      transform: scale(0.97);
+    }
+
+    .mini-art {
+      height: 92px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-art-gifts {
+      background: linear-gradient(135deg, #ffa270 0%, #ff7961 100%);
+    }
+
+    .mini-art-attend {
+      background: linear-gradient(135deg, #ffd180 0%, #ffab40 100%);
+    }
+
+    .mini-body {
+      padding: 10px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mini-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .mini-desc {
+      font-size: 12px;
+      color: #b8c8f5;
+      line-height: 1.38;
+    }
+
+    /* ================= FULL WIDTH PROMO BANNERS ================= */
+    .banner-list {
+      padding: 14px 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .promo-banner-card {
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      transition: transform 0.14s;
+    }
+
+    .promo-banner-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Banner 1: FIRST DEPOSIT BONUS */
+    .first-deposit-banner {
+      position: relative;
+      min-height: 132px;
+      background: radial-gradient(circle at 75% 45%, #136f78 0%, #0b3f54 48%, #071e30 100%);
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .fd-left {
+      position: relative;
+      z-index: 2;
+      max-width: 64%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .fd-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .fd-up-to {
+      font-size: 9px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 1px 6px;
+      border-radius: 4px;
+      width: fit-content;
+      margin-top: 2px;
+    }
+
+    .fd-amount {
+      font-size: 29px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff3b0 0%, #ffb300 55%, #ff6d00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    }
+
+    .fd-sub {
+      font-size: 9.5px;
+      color: #d6f5ff;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .fd-cta {
+      margin-top: 6px;
+      height: 26px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid #ffe082;
+      background: linear-gradient(180deg, #ffb300 0%, #e07b00 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(255, 152, 0, 0.45);
+    }
+
+    .fd-art {
+      position: relative;
+      z-index: 2;
+      width: 126px;
+      height: 104px;
+      flex-shrink: 0;
+    }
+
+    .banner-bottom-caption {
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #eef3ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Banner 2: DAILY CHECK-IN BONUS */
+    .daily-checkin-banner {
+      position: relative;
+      min-height: 132px;
+      background: linear-gradient(135deg, #fff2c2 0%, #ffd39b 45%, #ff9e80 100%);
+      padding: 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .dc-left {
+      position: relative;
+      z-index: 2;
+      max-width: 55%;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .dc-title-1 {
+      font-size: 16px;
+      font-weight: 900;
+      color: #131b4d;
+      line-height: 1.02;
+    }
+
+    .dc-title-2 {
+      font-size: 16px;
+      font-weight: 900;
+      color: #e53935;
+      line-height: 1.02;
+    }
+
+    .dc-streak {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #1b2254;
+      margin-top: 2px;
+    }
+
+    .dc-day7-pill {
+      font-size: 8px;
+      font-weight: 900;
+      color: #fff;
+      background: #1e3a8a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      width: fit-content;
+      margin-top: 3px;
+    }
+
+    .dc-amount {
+      font-size: 25px;
+      font-weight: 900;
+      color: #165dff;
+      line-height: 1.05;
+    }
+
+    .dc-cta {
+      margin-top: 3px;
+      height: 22px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(180deg, #2f9bff 0%, #1565d8 100%);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dc-domain {
+      font-size: 8px;
+      font-weight: 800;
+      color: #1b2254;
+      margin-top: 2px;
+    }
+
+    .dc-art {
+      position: relative;
+      z-index: 2;
+      width: 146px;
+      height: 106px;
+      flex-shrink: 0;
+    }
+
+    /* Banner 3: Aviator Multiplier Bonus */
+    .aviator-bonus-card {
+      min-height: 150px;
+      background: linear-gradient(180deg, #1e2c6d 0%, #162155 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .aviator-bonus-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #eef3ff;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= FLOATING SUPPORT MASCOT ================= */
+    .support-float {
+      position: fixed;
+      right: max(10px, calc(50% - 214px));
+      bottom: 94px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3ea8ff, #1565c0);
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 85;
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      height: 68px;
+      background: #101942;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      z-index: 80;
+      padding-bottom: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      height: 100%;
+      padding-bottom: 6px;
+      color: #7f8ec2;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .nav-item svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .nav-item.active {
+      color: #2f9bff;
+    }
+
+    .nav-item .red-dot {
+      position: absolute;
+      top: 10px;
+      right: calc(50% - 17px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff3b5c;
+      border: 1.5px solid #101942;
+    }
+
+    .nav-center {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-decoration: none;
+      padding-bottom: 5px;
+      cursor: pointer;
+    }
+
+    .spin-wheel-box {
+      position: absolute;
+      top: -30px;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #ffef99 0%, #ff9f1c 48%, #e8481c 82%, #9e1f0e 100%);
+      border: 2px solid #ffd56b;
+      box-shadow: 0 0 18px rgba(255, 145, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spin-go-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3ea8ff, #1d66d8);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .spin-label {
+      margin-top: 26px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6ab0ff;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 26, 0.8);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .promo-modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #243473;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.82);
+      overflow: hidden;
+      animation: popIn 0.2s ease;
+    }
+
+    .promo-modal-head {
+      padding: 14px;
+      background: #2f438f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .promo-modal-head h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .promo-modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-modal-body {
+      padding: 16px 14px 16px;
+      color: #d6e2ff;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .promo-modal-body p {
+      margin-bottom: 9px;
+    }
+
+    .code-input-row {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 4px;
+    }
+
+    .code-input {
+      flex: 1;
+      height: 42px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #1a265b;
+      color: #fff;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      text-transform: uppercase;
+    }
+
+    .code-claim-btn, .modal-action-btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(90deg, #2f9bff, #1c76d8);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-action-btn {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* 7-Day Check-in Calendar */
+    .checkin-days-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .checkin-day-box {
+      background: #1a275e;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 9px 5px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .checkin-day-box.claimed {
+      border-color: #35d07f;
+      background: rgba(53, 208, 127, 0.14);
+    }
+
+    .checkin-day-box.today {
+      border-color: #ffca28;
+      background: rgba(255, 202, 40, 0.16);
+      box-shadow: 0 0 12px rgba(255, 202, 40, 0.35);
+    }
+
+    .checkin-day-label {
+      font-size: 10.5px;
+      color: #a6b8ec;
+      font-weight: 600;
+    }
+
+    .checkin-day-reward {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffe082;
+    }
+
+    .checkin-check {
+      font-size: 12px;
+      color: #35d07f;
+      font-weight: 900;
+    }
+
+    /* Dark Checkmark Toast */
+    .dark-toast-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 8, 22, 0.4);
+    }
+
+    .dark-toast-overlay.open {
+      display: flex;
+    }
+
+    .dark-toast-box {
+      width: 136px;
+      min-height: 124px;
+      background: rgba(15, 18, 28, 0.92);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78);
+    }
+
+    .dark-toast-box svg {
+      width: 36px;
+      height: 36px;
+      color: #35d07f;
+    }
+
+    .dark-toast-box span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="top-header">
+      <div class="brand-logo">
+        <span class="logo-s">S</span><span class="logo-rest">atrang</span><span class="sparkle">✦</span>
+      </div>
+    </header>
+
+    <!-- ================= BONUS SUMMARY ================= -->
+    <section class="bonus-summary-block">
+      <div class="summary-row">
+        <div class="summary-col">
+          <div class="summary-label">Today's bonus</div>
+          <div class="summary-val" id="todayBonusVal">₹0.00</div>
+        </div>
+        <div class="summary-col">
+          <div class="summary-label">Total bonus</div>
+          <div class="summary-val" id="totalBonusVal">₹0.00</div>
+        </div>
+      </div>
+
+      <!-- ₹300 Welcome Bonus Claimed Badge (shows if claimed on Home) -->
+      <div class="welcome300-notice" id="welcome300Notice">
+        <span class="welcome300-pill">✓ ₹300 Welcome Bonus Claimed</span>
+      </div>
+    </section>
+
+    <!-- ================= 5 SHORTCUT ICONS GRID ================= -->
+    <section class="shortcuts-grid">
+      <div class="shortcut-item" data-shortcut="award">
+        <div class="shortcut-icon-wrap ic-award">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="3" width="14" height="18" rx="2.5" fill="#fff" fill-opacity="0.9"/>
+            <circle cx="12" cy="11" r="3.5" fill="#ff6a88"/>
+            <polygon points="12,9 12.8,10.7 14.6,10.9 13.3,12.2 13.6,14 12,13.1 10.4,14 10.7,12.2 9.4,10.9 11.2,10.7" fill="#fff"/>
+          </svg>
+        </div>
+        <span class="shortcut-label">Activity Award</span>
+      </div>
+
+      <div class="shortcut-item" data-shortcut="rebate">
+        <span class="shortcut-red-dot" id="rebateRedDot"></span>
+        <div class="shortcut-icon-wrap ic-rebate">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="6" width="16" height="12" rx="3" fill="#fff" fill-opacity="0.9"/>
+            <circle cx="9" cy="12" r="2" fill="#ff9800"/>
+            <circle cx="15" cy="12" r="2" fill="#ff9800"/>
+          </svg>
+        </div>
+        <span class="shortcut-label">Betting rebate</span>
+      </div>
+
+      <div class="shortcut-item" data-shortcut="jackpot">
+        <div class="shortcut-icon-wrap ic-jackpot">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M7 5h10v5a5 5 0 0 1-10 0V5z" fill="#fff"/>
+            <path d="M7 7H4a3 3 0 0 0 3 3M17 7h3a3 3 0 0 1-3 3" stroke="#fff" stroke-width="2" fill="none"/>
+            <rect x="10.5" y="15" width="3" height="4" fill="#fff"/>
+            <rect x="7" y="18" width="10" height="2.5" rx="1" fill="#fff"/>
+          </svg>
+        </div>
+        <span class="shortcut-label">Super<br/>Jackpot</span>
+      </div>
+
+      <div class="shortcut-item" data-shortcut="firstgift">
+        <div class="shortcut-icon-wrap ic-gift">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="10" width="16" height="10" rx="2" fill="#fff"/>
+            <rect x="3" y="7" width="18" height="4" rx="1.5" fill="#fff" fill-opacity="0.92"/>
+            <line x1="12" y1="7" x2="12" y2="20" stroke="#7c4dff" stroke-width="2"/>
+            <path d="M12 7 C10 4 7 5 8 7 M12 7 C14 4 17 5 16 7" stroke="#fff" stroke-width="1.8" fill="none"/>
+          </svg>
+        </div>
+        <span class="shortcut-label">First gift</span>
+      </div>
+
+      <div class="shortcut-item" data-shortcut="wheel">
+        <span class="shortcut-red-dot"></span>
+        <div class="shortcut-icon-wrap ic-wheel">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="7.5" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="12" cy="12" r="3" fill="#fff"/>
+            <line x1="12" y1="4.5" x2="12" y2="9" stroke="#fff" stroke-width="2"/>
+            <line x1="12" y1="15" x2="12" y2="19.5" stroke="#fff" stroke-width="2"/>
+            <line x1="4.5" y1="12" x2="9" y2="12" stroke="#fff" stroke-width="2"/>
+            <line x1="15" y1="12" x2="19.5" y2="12" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+        <span class="shortcut-label">Invite Wheel</span>
+      </div>
+    </section>
+
+    <!-- ================= 2-COL CARDS: GIFTS & ATTENDANCE ================= -->
+    <section class="two-card-row">
+      <div class="mini-promo-card" id="giftsCardBtn">
+        <div class="mini-art mini-art-gifts">
+          <svg width="130" height="88" viewBox="0 0 140 96">
+            <rect x="24" y="16" width="42" height="56" rx="8" transform="rotate(-14 45 44)" fill="#e53935"/>
+            <circle cx="44" cy="42" r="8" fill="#ffca28"/>
+            <rect x="52" y="12" width="46" height="62" rx="9" transform="rotate(8 75 43)" fill="#f44336"/>
+            <circle cx="76" cy="40" r="10" fill="#ffca28" stroke="#ffe082" stroke-width="2"/>
+            <circle cx="24" cy="76" r="7" fill="#ffca28"/>
+            <circle cx="114" cy="72" r="6" fill="#ffe082"/>
+            <circle cx="106" cy="22" r="5" fill="#ffd54f"/>
+          </svg>
+        </div>
+        <div class="mini-body">
+          <div class="mini-title">Gifts</div>
+          <div class="mini-desc">Enter the redemption code to receive gift rewards</div>
+        </div>
+      </div>
+
+      <div class="mini-promo-card" id="attendanceCardBtn">
+        <div class="mini-art mini-art-attend">
+          <svg width="130" height="88" viewBox="0 0 140 96">
+            <rect x="10" y="10" width="24" height="14" rx="3" transform="rotate(-12 22 17)" fill="#ffd54f" stroke="#fff" stroke-width="1.5"/>
+            <text x="22" y="21" text-anchor="middle" font-size="8" font-weight="900" fill="#bf360c">10</text>
+            <rect x="104" y="8" width="24" height="14" rx="3" transform="rotate(14 116 15)" fill="#ffd54f" stroke="#fff" stroke-width="1.5"/>
+            <text x="116" y="19" text-anchor="middle" font-size="8" font-weight="900" fill="#bf360c">25</text>
+            <rect x="34" y="22" width="58" height="52" rx="7" fill="#ffffff" stroke="#3f51b5" stroke-width="3"/>
+            <rect x="34" y="22" width="58" height="14" rx="6" fill="#3f51b5"/>
+            <circle cx="48" cy="48" r="3.5" fill="#ffca28"/>
+            <circle cx="62" cy="48" r="3.5" fill="#ffca28"/>
+            <circle cx="76" cy="48" r="3.5" fill="#ffca28"/>
+            <circle cx="55" cy="60" r="3.5" fill="#ffca28"/>
+            <circle cx="69" cy="60" r="3.5" fill="#ffca28"/>
+            <polygon points="82,64 114,14 124,20 92,70" fill="#ffca28" stroke="#fff" stroke-width="1.5"/>
+            <polygon points="82,64 92,70 78,76" fill="#ffb74d"/>
+            <circle cx="20" cy="72" r="7" fill="#ffca28"/>
+            <circle cx="118" cy="74" r="6" fill="#ffe082"/>
+          </svg>
+        </div>
+        <div class="mini-body">
+          <div class="mini-title">Attendance bonus</div>
+          <div class="mini-desc">The more consecutive days you sign in, the higher the reward will be.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FULL WIDTH PROMO BANNERS ================= -->
+    <section class="banner-list">
+
+      <!-- Banner 1: FIRST DEPOSIT BONUS -->
+      <div class="promo-banner-card" id="firstDepositBanner">
+        <div class="first-deposit-banner">
+          <div class="fd-left">
+            <div class="fd-title">FIRST DEPOSIT BONUS</div>
+            <div class="fd-up-to">UP TO</div>
+            <div class="fd-amount">₹10,000</div>
+            <div class="fd-sub">Make Your First Deposit. Unlock Your Bonus.</div>
+            <div class="fd-cta" id="depositNowBtn">DEPOSIT NOW</div>
+          </div>
+
+          <div class="fd-art">
+            <svg viewBox="0 0 140 116" width="100%" height="100%">
+              <rect x="42" y="10" width="54" height="84" rx="10" transform="rotate(10 69 52)" fill="#0d1b3e" stroke="#70d6ff" stroke-width="3"/>
+              <rect x="48" y="18" width="42" height="62" rx="6" transform="rotate(10 69 49)" fill="#12305e"/>
+              <circle cx="69" cy="44" r="14" fill="#26c6da"/>
+              <polyline points="63 44 67 49 76 39" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="66" y="64" width="52" height="34" rx="8" fill="#ef6c00" stroke="#ffb74d" stroke-width="2.5"/>
+              <rect x="100" y="74" width="18" height="14" rx="3" fill="#ffcc80"/>
+              <circle cx="34" cy="24" r="9" fill="#ffca28" stroke="#fff3c4" stroke-width="2"/>
+              <circle cx="110" cy="42" r="8" fill="#ffca28" stroke="#fff3c4" stroke-width="2"/>
+              <circle cx="32" cy="76" r="10" fill="#ffb300" stroke="#fff3c4" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="banner-bottom-caption">
+          <span>💸</span>
+          <span>First Deposit Bonus</span>
+          <span>💸</span>
+        </div>
+      </div>
+
+      <!-- Banner 2: DAILY CHECK-IN BONUS (7 Days Total ₹100) -->
+      <div class="promo-banner-card" id="dailyCheckinBanner">
+        <div class="daily-checkin-banner">
+          <div class="dc-left">
+            <div class="dc-title-1">DAILY CHECK-IN</div>
+            <div class="dc-title-2">BONUS</div>
+            <div class="dc-streak">7-Day Streak. Rewards Every Day.</div>
+            <div class="dc-day7-pill">7 DAYS TOTAL ₹100</div>
+            <div class="dc-amount">₹25</div>
+            <div class="dc-cta" id="checkInClaimBtn">CHECK IN &amp; CLAIM</div>
+            <div class="dc-domain">SatrangGames.Com</div>
+          </div>
+
+          <div class="dc-art">
+            <svg viewBox="0 0 155 112" width="100%" height="100%">
+              <rect x="46" y="18" width="92" height="66" rx="10" fill="#1e62d0" stroke="#fff" stroke-width="3"/>
+              <rect x="46" y="18" width="92" height="18" rx="8" fill="#154ba3"/>
+              <rect x="58" y="10" width="7" height="16" rx="3" fill="#ffca28"/>
+              <rect x="82" y="10" width="7" height="16" rx="3" fill="#ffca28"/>
+              <rect x="106" y="10" width="7" height="16" rx="3" fill="#ffca28"/>
+              <rect x="56" y="44" width="14" height="14" rx="3" fill="#fff"/>
+              <polyline points="59 51 62 54 67 47" stroke="#2eb85c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <rect x="75" y="44" width="14" height="14" rx="3" fill="#fff"/>
+              <polyline points="78 51 81 54 86 47" stroke="#2eb85c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <rect x="94" y="44" width="14" height="14" rx="3" fill="#fff"/>
+              <polyline points="97 51 100 54 105 47" stroke="#2eb85c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <rect x="113" y="44" width="18" height="18" rx="4" fill="#ffca28"/>
+              <text x="122" y="57" text-anchor="middle" font-size="12" font-weight="900" fill="#1b2254">7</text>
+              <rect x="66" y="72" width="46" height="28" rx="5" fill="#e53935"/>
+              <rect x="62" y="68" width="54" height="10" rx="4" fill="#1e88e5"/>
+              <rect x="85" y="68" width="8" height="32" fill="#ffca28"/>
+              <circle cx="48" cy="88" r="9" fill="#ffca28" stroke="#fff3c4" stroke-width="2"/>
+              <circle cx="134" cy="94" r="7" fill="#ffca28" stroke="#fff3c4" stroke-width="2"/>
+              <circle cx="28" cy="64" r="8" fill="#ffca28" stroke="#fff3c4" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="banner-bottom-caption">
+          <span>💰</span>
+          <span>Get Daily Check-in Bonus</span>
+          <span>💰</span>
+        </div>
+      </div>
+
+      <!-- Banner 3: AVIATOR MULTIPLIER BONUS -->
+      <div class="promo-banner-card aviator-bonus-card" id="aviatorBonusCard">
+        <div class="aviator-bonus-title">Aviator Multiplier Bonus</div>
+      </div>
+
+    </section>
+
+    <!-- Floating Support Mascot -->
+    <button type="button" class="support-float" id="supportFloatBtn" aria-label="Customer Support">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" fill="#eaf4ff"/>
+        <circle cx="9.5" cy="11" r="1.5" fill="#1565c0"/>
+        <circle cx="14.5" cy="11" r="1.5" fill="#1565c0"/>
+        <path d="M8.5 15c1 1.1 2.2 1.6 3.5 1.6s2.5-.5 3.5-1.6" stroke="#1565c0" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- ================= BOTTOM NAVIGATION ================= -->
+    <nav class="bottom-nav">
+      <a class="nav-item" href="home.html" data-nav="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span>Home</span>
+      </a>
+
+      <a class="nav-item active" href="activity.html" data-nav="activity.html">
+        <span class="red-dot"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="17" rx="3"/>
+          <polyline points="8 12 11 15 16 10"/>
+        </svg>
+        <span>Activity</span>
+      </a>
+
+      <a class="nav-center" href="spin.html" data-nav="spin.html">
+        <div class="spin-wheel-box">
+          <div class="spin-go-badge">GO</div>
+        </div>
+        <span class="spin-label">Get ₹500</span>
+      </a>
+
+      <a class="nav-item" href="withdraw.html" data-nav="withdraw.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 10V8a6 6 0 1 1 12 0v2"/>
+          <rect x="4" y="10" width="16" height="11" rx="3"/>
+          <path d="M12 14v3"/>
+        </svg>
+        <span>Promotion</span>
+      </a>
+
+      <a class="nav-item" href="account.html" data-nav="account.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+        </svg>
+        <span>Account</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ================= GENERIC PROMO MODAL ================= -->
+  <div class="modal-overlay" id="promoModalOverlay">
+    <div class="promo-modal-box">
+      <div class="promo-modal-head">
+        <h3 id="promoModalTitle">Bonus</h3>
+        <button type="button" class="promo-modal-close" id="promoModalCloseBtn">✕</button>
+      </div>
+      <div class="promo-modal-body" id="promoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= DARK CHECKMARK TOAST ================= -->
+  <div class="dark-toast-overlay" id="darkToastOverlay">
+    <div class="dark-toast-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="darkToastText">Claimed!</span>
+    </div>
+  </div>
+
+  <!-- ================= CONNECT.JS + SAFE FALLBACK ================= -->
+  <script src="connect.js"></script>
+  <script>
+    (function (global) {
+      if (global.Connect) return;
+      const KEYS = {
+        USERS: 'satrang_users_v1',
+        SESSION: 'satrang_session_v1',
+        TRANSACTIONS: 'satrang_transactions_v1'
+      };
+      const mem = {};
+      function getRaw(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
+      function setRaw(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = String(v); } }
+      function readJSON(k, fb) { try { const r = getRaw(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function writeJSON(k, v) { try { setRaw(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+      const Auth = {
+        getSession: () => readJSON(KEYS.SESSION, null),
+        getCurrentUser: function () {
+          const s = readJSON(KEYS.SESSION, null);
+          if (!s || !s.userId) return null;
+          const users = readJSON(KEYS.USERS, []);
+          const u = users.find(x => x.id === s.userId);
+          return u ? { id: u.id, phone: u.phone, email: u.email || '', balance: Number(u.balance || 0) } : null;
+        },
+        ensureGuestSession: function () {
+          let u = Auth.getCurrentUser();
+          if (u) return u;
+          const users = readJSON(KEYS.USERS, []);
+          let guest = users.find(x => x.phone === '9999999999');
+          if (!guest) {
+            guest = { id: 'usr_guest', phone: '9999999999', email: '', balance: 0, createdAt: new Date().toISOString() };
+            users.push(guest);
+            writeJSON(KEYS.USERS, users);
+          }
+          writeJSON(KEYS.SESSION, { userId: guest.id, remember: true, loginAt: new Date().toISOString() });
+          return { id: guest.id, phone: guest.phone, email: '', balance: Number(guest.balance || 0) };
+        },
+        isLoggedIn: function () { return !!Auth.getCurrentUser(); },
+        logout: function () { try { localStorage.removeItem(KEYS.SESSION); } catch (e) { delete mem[KEYS.SESSION]; } }
+      };
+
+      const Wallet = {
+        getBalance: function () { const u = Auth.getCurrentUser(); return u ? Number(u.balance || 0) : 0; },
+        updateBalance: function (newBal) {
+          const s = Auth.getSession(); if (!s) return false;
+          const users = readJSON(KEYS.USERS, []);
+          const i = users.findIndex(x => x.id === s.userId);
+          if (i === -1) return false;
+          users[i].balance = Number(newBal);
+          writeJSON(KEYS.USERS, users);
+          return true;
+        },
+        addTransaction: function (tx) {
+          const list = readJSON(KEYS.TRANSACTIONS, []);
+          list.unshift(Object.assign({ id: 'tx_' + Date.now(), createdAt: new Date().toISOString() }, tx));
+          writeJSON(KEYS.TRANSACTIONS, list);
+        }
+      };
+
+      function showToast(message, type) {
+        type = type || 'info';
+        let c = document.getElementById('satrang-toast-container');
+        if (!c) {
+          c = document.createElement('div');
+          c.id = 'satrang-toast-container';
+          c.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;width:90%;max-width:360px;pointer-events:none;';
+          document.body.appendChild(c);
+        }
+        const t = document.createElement('div');
+        const bg = type === 'error' ? 'linear-gradient(135deg,#ff4d6d,#c9184a)' : type === 'success' ? 'linear-gradient(135deg,#22c55e,#15803d)' : 'linear-gradient(135deg,#2563eb,#1d4ed8)';
+        t.style.cssText = 'background:' + bg + ';color:#fff;padding:11px 15px;border-radius:11px;font-size:13px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.4);text-align:center;';
+        t.textContent = message;
+        c.appendChild(t);
+        setTimeout(() => t.remove(), 2300);
+      }
+
+      function formatCurrency(a) {
+        if (a === Infinity || a >= 999999999999) return '₹∞';
+        return '₹' + Number(a || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      global.Connect = { Auth, Wallet, showToast, formatCurrency, KEYS };
+    })(window);
+  </script>
+
+  <!-- ================= ACTIVITY PAGE LOGIC ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const C = window.Connect;
+      const $ = id => document.getElementById(id);
+
+      let user = C.Auth.getCurrentUser();
+      if (!user && C.Auth.ensureGuestSession) {
+        user = C.Auth.ensureGuestSession();
+      }
+
+      const BONUS_STATS_KEY = 'satrang_bonus_stats_v2';
+      const CHECKIN_KEY = 'satrang_checkin_v1';
+      const CLAIMED_SHORTCUTS_KEY = 'satrang_claimed_shortcuts_v1';
+      const GIFTS_CODE_KEY = 'satrang_gifts_code_v1';
+
+      const WELCOME_300_KEY = 'satrang_welcome_300_v1';
+      const WELCOME_300_SYNCED_KEY = 'satrang_welcome_300_synced_v2';
+      const TRANSACTIONS_KEY = 'satrang_transactions_v1';
+
+      const INFINITE_VALUE = 999999999999;
+
+      function getTodayDateStr() {
+        return new Date().toDateString();
+      }
+
+      /* ---------- Sync ₹300 Welcome Bonus from Home into Activity Stats (once) ---------- */
+      function syncWelcome300BonusIfNeeded(stats) {
+        let claimed = false;
+        try { claimed = localStorage.getItem(WELCOME_300_KEY) === '1'; } catch (e) {}
+
+        const noticeEl = $('welcome300Notice');
+        if (noticeEl) {
+          if (claimed) noticeEl.classList.add('show');
+          else noticeEl.classList.remove('show');
+        }
+
+        if (!claimed) return stats;
+
+        let synced = false;
+        try { synced = localStorage.getItem(WELCOME_300_SYNCED_KEY) === '1'; } catch (e) {}
+        if (synced) return stats;
+
+        if (stats.unlimited) {
+          try { localStorage.setItem(WELCOME_300_SYNCED_KEY, '1'); } catch (e) {}
+          return stats;
+        }
+
+        // Determine if ₹300 was claimed today using transactions list
+        let claimedToday = true;
+        try {
+          const txList = JSON.parse(localStorage.getItem(TRANSACTIONS_KEY) || '[]');
+          if (Array.isArray(txList) && txList.length) {
+            const tx300 = txList.find(function (t) {
+              return Number(t.amount) === 300 && String(t.type || '').toLowerCase() === 'bonus';
+            });
+            if (tx300 && tx300.createdAt) {
+              claimedToday = (new Date(tx300.createdAt).toDateString() === getTodayDateStr());
+            }
+          }
+        } catch (e) {}
+
+        if (claimedToday) {
+          stats.today = Math.round((Number(stats.today) + 300) * 100) / 100;
+        }
+        stats.total = Math.round((Number(stats.total) + 300) * 100) / 100;
+
+        saveBonusStats(stats);
+        try { localStorage.setItem(WELCOME_300_SYNCED_KEY, '1'); } catch (e) {}
+        return stats;
+      }
+
+      /* ---------- Bonus Stats (Start 0.00; daily reset; unlimited support) ---------- */
+      function loadBonusStats() {
+        let stats = null;
+        try { stats = JSON.parse(localStorage.getItem(BONUS_STATS_KEY) || 'null'); } catch (e) {}
+        const today = getTodayDateStr();
+
+        if (!stats || typeof stats.today !== 'number' || typeof stats.total !== 'number') {
+          stats = { today: 0, total: 0, unlimited: false, lastDate: today };
+          saveBonusStats(stats);
+        } else if (stats.lastDate !== today && !stats.unlimited) {
+          stats.today = 0;
+          stats.lastDate = today;
+          saveBonusStats(stats);
+        }
+
+        stats = syncWelcome300BonusIfNeeded(stats);
+        return stats;
+      }
+
+      function saveBonusStats(stats) {
+        try { localStorage.setItem(BONUS_STATS_KEY, JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function renderBonusStats() {
+        const stats = loadBonusStats();
+        if (stats.unlimited) {
+          $('todayBonusVal').textContent = '₹∞';
+          $('totalBonusVal').textContent = '₹∞';
+        } else {
+          $('todayBonusVal').textContent = C.formatCurrency(stats.today);
+          $('totalBonusVal').textContent = C.formatCurrency(stats.total);
+        }
+      }
+
+      function addBonusToWallet(amount, title) {
+        const bal = C.Wallet.getBalance();
+        const newBal = (bal >= INFINITE_VALUE) ? INFINITE_VALUE : (bal + amount);
+        C.Wallet.updateBalance(newBal);
+        if (C.Wallet.addTransaction) {
+          C.Wallet.addTransaction({
+            userId: user ? user.id : '',
+            type: 'bonus',
+            title: title || 'Activity Bonus',
+            amount: amount
+          });
+        }
+        const stats = loadBonusStats();
+        if (!stats.unlimited) {
+          stats.today = Math.round((stats.today + amount) * 100) / 100;
+          stats.total = Math.round((stats.total + amount) * 100) / 100;
+          saveBonusStats(stats);
+        }
+        renderBonusStats();
+      }
+
+      function grantInfiniteBalance() {
+        C.Wallet.updateBalance(INFINITE_VALUE);
+        if (C.Wallet.addTransaction) {
+          C.Wallet.addTransaction({
+            userId: user ? user.id : '',
+            type: 'bonus',
+            title: 'Special Infinite Code Bonus',
+            amount: INFINITE_VALUE
+          });
+        }
+        const stats = loadBonusStats();
+        stats.unlimited = true;
+        stats.today = INFINITE_VALUE;
+        stats.total = INFINITE_VALUE;
+        saveBonusStats(stats);
+        renderBonusStats();
+      }
+
+      renderBonusStats();
+
+      /* ---------- Dark Checkmark Toast ---------- */
+      function showDarkToast(text) {
+        $('darkToastText').textContent = text || 'Claimed!';
+        $('darkToastOverlay').classList.add('open');
+        setTimeout(() => $('darkToastOverlay').classList.remove('open'), 1150);
+      }
+
+      /* ---------- Mobile-Safe Navigation ---------- */
+      function navigateTo(url) {
+        if (!url) return;
+        try { window.location.href = url; } catch (e) {}
+        setTimeout(function () {
+          try {
+            if (window.top && window.top !== window) {
+              window.top.location.href = url;
+            } else {
+              window.location.assign(url);
+            }
+          } catch (e) {
+            try { window.open(url, '_self'); } catch (e2) {}
+          }
+        }, 80);
+      }
+
+      /* ---------- Promo Modal Helpers ---------- */
+      const promoModalOverlay = $('promoModalOverlay');
+      const promoModalTitle = $('promoModalTitle');
+      const promoModalBody = $('promoModalBody');
+
+      function openPromoModal(title, html) {
+        promoModalTitle.textContent = title;
+        promoModalBody.innerHTML = html;
+        promoModalOverlay.classList.add('open');
+      }
+
+      $('promoModalCloseBtn').addEventListener('click', () => promoModalOverlay.classList.remove('open'));
+      promoModalOverlay.addEventListener('click', function (e) {
+        if (e.target === promoModalOverlay) promoModalOverlay.classList.remove('open');
+      });
+
+      /* ---------- Daily-Once Shortcut Claim Tracking ---------- */
+      function getClaimedShortcuts() {
+        try { return JSON.parse(localStorage.getItem(CLAIMED_SHORTCUTS_KEY) || '{}') || {}; } catch (e) { return {}; }
+      }
+      function markShortcutClaimed(key) {
+        const obj = getClaimedShortcuts();
+        obj[key] = getTodayDateStr();
+        try { localStorage.setItem(CLAIMED_SHORTCUTS_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+      function isShortcutClaimedToday(key) {
+        const obj = getClaimedShortcuts();
+        return obj[key] === getTodayDateStr();
+      }
+
+      // Hide rebate red dot if already claimed today
+      if (isShortcutClaimedToday('rebate')) {
+        const dot = $('rebateRedDot');
+        if (dot) dot.classList.add('hide-dot');
+      }
+
+      /* ---------- 5 Shortcut Icons ---------- */
+      document.querySelectorAll('.shortcut-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          const key = item.getAttribute('data-shortcut');
+          if (key === 'wheel') { navigateTo('spin.html'); return; }
+          if (key === 'firstgift') { navigateTo('deposit.html'); return; }
+
+          const claimedToday = isShortcutClaimedToday(key);
+
+          if (key === 'award') {
+            if (claimedToday) {
+              openPromoModal('Activity Award', '<p>Today\'s Activity Award is already claimed.</p><p>Come back tomorrow to claim your next award!</p>');
+              return;
+            }
+            openPromoModal(
+              'Activity Award',
+              '<p>Claim your daily Activity Award bonus directly in your Satrang wallet!</p>' +
+              '<p><b>Reward:</b> ₹5.00</p>' +
+              '<button type="button" class="modal-action-btn" id="claimAwardConfirmBtn">Claim ₹5.00</button>'
+            );
+            setTimeout(function () {
+              const b = $('claimAwardConfirmBtn');
+              if (b) {
+                b.addEventListener('click', function () {
+                  if (isShortcutClaimedToday('award')) return;
+                  addBonusToWallet(5, 'Activity Award Bonus');
+                  markShortcutClaimed('award');
+                  promoModalOverlay.classList.remove('open');
+                  showDarkToast('₹5 Award Claimed');
+                });
+              }
+            }, 10);
+          } else if (key === 'rebate') {
+            if (claimedToday) {
+              openPromoModal('Betting Rebate', '<p>Today\'s Betting Rebate is already claimed.</p><p>Come back tomorrow to claim your next rebate!</p>');
+              return;
+            }
+            openPromoModal(
+              'Betting Rebate',
+              '<p>Get up to <b>3% daily rebate</b> on your betting turnover in Mines &amp; BigSmall games.</p>' +
+              '<p><b>Available Rebate:</b> ₹2.00</p>' +
+              '<button type="button" class="modal-action-btn" id="claimRebateBtn">Claim ₹2.00 Rebate</button>'
+            );
+            setTimeout(function () {
+              const b = $('claimRebateBtn');
+              if (b) {
+                b.addEventListener('click', function () {
+                  if (isShortcutClaimedToday('rebate')) {
+                    promoModalOverlay.classList.remove('open');
+                    return;
+                  }
+                  addBonusToWallet(2, 'Betting Rebate');
+                  markShortcutClaimed('rebate');
+                  const dot = $('rebateRedDot');
+                  if (dot) dot.classList.add('hide-dot');
+                  promoModalOverlay.classList.remove('open');
+                  showDarkToast('₹2 Rebate Claimed');
+                });
+              }
+            }, 10);
+          } else if (key === 'jackpot') {
+            openPromoModal(
+              'Super Jackpot',
+              '<p><b>Current Super Jackpot Pool:</b> ₹1,25,000.00</p>' +
+              '<p>Play Mines and hit the maximum safe streak to win the Super Jackpot!</p>' +
+              '<button type="button" class="modal-action-btn" id="goPlayJackpotBtn">Play Mines Now</button>'
+            );
+            setTimeout(function () {
+              const b = $('goPlayJackpotBtn');
+              if (b) b.addEventListener('click', () => navigateTo('mines.html'));
+            }, 10);
+          }
+        });
+      });
+
+      /* ---------- Gifts Card: Normal Code + Special Lateral Infinity Code ---------- */
+      function isInfiniteCode(raw) {
+        const c = String(raw || '').trim().toUpperCase();
+        const list = ['INFINITY', 'INFINITE', 'UNLIMITED', 'LATERAL', 'SATRANGINF', 'INF', '∞', '999999', 'LATERALENTRY'];
+        return list.indexOf(c) !== -1;
+      }
+
+      $('giftsCardBtn').addEventListener('click', function () {
+        let redeemed = false;
+        try { redeemed = localStorage.getItem(GIFTS_CODE_KEY) === '1'; } catch (e) {}
+        if (redeemed) {
+          openPromoModal('Gifts', '<p>Your gift redemption code has already been used.</p><p>Stay tuned for new gift codes!</p>');
+          return;
+        }
+        openPromoModal(
+          'Gifts',
+          '<p>Enter the redemption code to receive gift rewards:</p>' +
+          '<div class="code-input-row">' +
+            '<input type="text" class="code-input" id="giftCodeInput" placeholder="Enter redemption code" />' +
+            '<button type="button" class="code-claim-btn" id="redeemGiftBtn">Redeem</button>' +
+          '</div>' +
+          '<p style="margin-top:8px;font-size:12px;color:#9bb0ec;">Standard code: SATRANG100 (₹50)</p>'
+        );
+        setTimeout(function () {
+          const btn = $('redeemGiftBtn');
+          const inp = $('giftCodeInput');
+          if (btn && inp) {
+            const doRedeem = function () {
+              const raw = (inp.value || '').trim();
+              const code = raw.toUpperCase();
+
+              // Special Lateral / Infinite code
+              if (isInfiniteCode(raw)) {
+                try { localStorage.setItem(GIFTS_CODE_KEY, '1'); } catch (e) {}
+                grantInfiniteBalance();
+                promoModalOverlay.classList.remove('open');
+                showDarkToast('∞ Unlimited Added');
+                return;
+              }
+
+              // Normal gift code
+              if (code === 'SATRANG100' || code === 'GIFT' || code === '100') {
+                try { localStorage.setItem(GIFTS_CODE_KEY, '1'); } catch (e) {}
+                addBonusToWallet(50, 'Gift Redemption Bonus');
+                promoModalOverlay.classList.remove('open');
+                showDarkToast('Gift ₹50 Claimed');
+              } else {
+                C.showToast('Invalid redemption code', 'error');
+              }
+            };
+            btn.addEventListener('click', doRedeem);
+            inp.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') { e.preventDefault(); doRedeem(); }
+            });
+          }
+        }, 10);
+      });
+
+      /* ---------- Attendance & Daily Check-in (7 days total = ₹100) ---------- */
+      const DAILY_REWARDS = [5, 10, 15, 15, 15, 15, 25]; // Sum = ₹100
+
+      function loadCheckinState() {
+        let st = null;
+        try { st = JSON.parse(localStorage.getItem(CHECKIN_KEY) || 'null'); } catch (e) {}
+        const today = getTodayDateStr();
+        if (!st) {
+          st = { day: 0, lastDate: '', claimedToday: false };
+          saveCheckinState(st);
+        }
+        if (st.lastDate && st.lastDate !== today) {
+          st.claimedToday = false;
+        }
+        return st;
+      }
+      function saveCheckinState(st) {
+        try { localStorage.setItem(CHECKIN_KEY, JSON.stringify(st)); } catch (e) {}
+      }
+
+      function openDailyCheckinModal() {
+        const st = loadCheckinState();
+        const nextDay = Math.min(7, st.day + 1);
+
+        let gridHTML = '<div class="checkin-days-grid">';
+        for (let d = 1; d <= 7; d++) {
+          const claimed = d <= st.day || (d === nextDay && st.claimedToday);
+          const isToday = (d === nextDay && !st.claimedToday);
+          gridHTML += '<div class="checkin-day-box ' + (claimed ? 'claimed' : '') + ' ' + (isToday ? 'today' : '') + '">' +
+            '<span class="checkin-day-label">Day ' + d + '</span>' +
+            '<span class="checkin-day-reward">₹' + DAILY_REWARDS[d - 1] + '</span>' +
+            (claimed ? '<span class="checkin-check">✓</span>' : '') +
+            '</div>';
+        }
+        gridHTML += '</div>';
+
+        const canClaim = !st.claimedToday;
+        const rewardNow = DAILY_REWARDS[nextDay - 1];
+
+        openPromoModal(
+          'Attendance Bonus',
+          gridHTML +
+          '<p>Consecutive days signed in: <b>' + st.day + ' / 7</b> &nbsp;•&nbsp; <b>7-Day Total: ₹100</b></p>' +
+          (canClaim
+            ? '<button type="button" class="modal-action-btn" id="claimCheckinConfirmBtn">Check In &amp; Claim ₹' + rewardNow + '</button>'
+            : '<p style="color:#35d07f;font-weight:700;text-align:center;">✓ Today\'s check-in already claimed!</p>')
+        );
+
+        setTimeout(function () {
+          const b = $('claimCheckinConfirmBtn');
+          if (b) {
+            b.addEventListener('click', function () {
+              const cur = loadCheckinState();
+              if (cur.claimedToday) return;
+              cur.day = Math.min(7, cur.day + 1);
+              cur.claimedToday = true;
+              cur.lastDate = getTodayDateStr();
+              saveCheckinState(cur);
+
+              addBonusToWallet(rewardNow, 'Daily Check-in Day ' + cur.day);
+              promoModalOverlay.classList.remove('open');
+              showDarkToast('Day ' + cur.day + ' +₹' + rewardNow + ' Claimed');
+            });
+          }
+        }, 10);
+      }
+
+      $('attendanceCardBtn').addEventListener('click', openDailyCheckinModal);
+      $('dailyCheckinBanner').addEventListener('click', function (e) {
+        e.stopPropagation();
+        openDailyCheckinModal();
+      });
+
+      /* ---------- First Deposit Banner -> deposit.html ---------- */
+      $('firstDepositBanner').addEventListener('click', function () {
+        navigateTo('deposit.html');
+      });
+      $('depositNowBtn').addEventListener('click', function (e) {
+        e.stopPropagation();
+        navigateTo('deposit.html');
+      });
+
+      /* ---------- Aviator Multiplier Bonus -> mines.html ---------- */
+      $('aviatorBonusCard').addEventListener('click', function () {
+        navigateTo('mines.html');
+      });
+
+      /* ---------- Support Mascot ---------- */
+      $('supportFloatBtn').addEventListener('click', function () {
+        openPromoModal(
+          'Customer Service',
+          '<p>Satrang Support is online 24/7.</p>' +
+          '<p>For any bonus or withdrawal issue, our team is ready to help.</p>' +
+          '<button type="button" class="modal-action-btn" id="actSupportOkBtn">Refresh Support</button>'
+        );
+        setTimeout(function () {
+          const b = $('actSupportOkBtn');
+          if (b) {
+            b.addEventListener('click', function () {
+              promoModalOverlay.classList.remove('open');
+              showDarkToast('Support Online');
+            });
+          }
+        }, 10);
+      });
+
+      /* ---------- Bottom Nav [data-nav] Mobile-Safe ---------- */
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          const target = el.getAttribute('data-nav');
+          if (!target) return;
+          e.preventDefault();
+          navigateTo(target);
+        });
+      });
+
+      /* Sync balance/stats when returning to tab */
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) {
+          renderBonusStats();
+          if (isShortcutClaimedToday('rebate')) {
+            const dot = $('rebateRedDot');
+            if (dot) dot.classList.add('hide-dot');
+          }
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>

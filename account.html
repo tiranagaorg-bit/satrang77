@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Satrang - Account</title>
+  <style>
+    :root {
+      --bg-outer: #060a1e;
+      --bg-page: #1b2458;
+      --bg-header: #1e2a63;
+      --bg-card: #253473;
+      --text-white: #ffffff;
+      --text-muted: #9fb0e6;
+      --accent: #2f9bff;
+      --nav-bg: #101942;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-outer);
+      color: var(--text-white);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #1e2964 0%, #1a245a 48%, #182153 100%);
+      position: relative;
+      padding-bottom: 96px;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.72);
+      overflow-x: hidden;
+    }
+
+    /* ================= PROFILE HEADER ================= */
+    .profile-top {
+      padding: 18px 14px 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .name-vip-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .vip-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(90deg, #ff5c7a, #e91e63);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      padding: 2px 8px 2px 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(233, 30, 99, 0.45);
+    }
+
+    .vip-badge-pill .diamond-ic {
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      color: #e91e63;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .uid-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(90deg, #d68b1c 0%, #e7a932 55%, #d68b1c 100%);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      width: fit-content;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .uid-pill .uid-sep {
+      opacity: 0.75;
+      font-weight: 400;
+    }
+
+    .last-login-text {
+      font-size: 12.5px;
+      color: #d4e0ff;
+      font-weight: 400;
+    }
+
+    /* ================= TOTAL BALANCE CARD ================= */
+    .balance-card {
+      margin: 8px 12px 0;
+      background: linear-gradient(135deg, #2c428f 0%, #24377c 55%, #273b84 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 16px 14px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .bal-top-flex {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bal-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bal-title {
+      font-size: 14px;
+      color: #c7d6ff;
+      font-weight: 500;
+    }
+
+    .bal-value-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bal-value-text {
+      font-size: 23px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .bal-refresh-btn {
+      background: transparent;
+      border: none;
+      color: #b9d1ff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+    }
+
+    .enter-wallet-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #4cb6ff 0%, #2d8bf0 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(45, 139, 240, 0.45);
+      flex-shrink: 0;
+    }
+
+    .bal-quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .quick-act-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .quick-act-item:active {
+      transform: scale(0.95);
+    }
+
+    .quick-act-icon {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-act-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #eaf1ff;
+    }
+
+    /* ================= SAFE CARD ================= */
+    .safe-card {
+      margin: 12px 12px 0;
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 13px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .safe-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .safe-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #ffd54f 0%, #ff9800 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(255, 152, 0, 0.35);
+    }
+
+    .safe-texts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .safe-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .safe-desc {
+      font-size: 12px;
+      color: #bfd0ff;
+      line-height: 1.35;
+    }
+
+    .safe-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .safe-amt-pill {
+      background: linear-gradient(90deg, #f5a623, #e08e0b);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(224, 142, 11, 0.4);
+    }
+
+    /* ================= 2x2 HISTORY GRID ================= */
+    .history-grid-2 {
+      padding: 12px 12px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hist-card {
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.14s;
+    }
+
+    .hist-card:active {
+      transform: scale(0.97);
+    }
+
+    .hist-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hist-texts {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .hist-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hist-sub {
+      font-size: 11.5px;
+      color: #a6b8ec;
+      line-height: 1.25;
+    }
+
+    /* ================= MENU LIST CARD ================= */
+    .menu-list-card {
+      margin: 12px 12px 0;
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .menu-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+    }
+
+    .menu-list-row:last-child {
+      border-bottom: none;
+    }
+
+    .menu-list-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-list-icon {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .menu-list-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #eef3ff;
+    }
+
+    .menu-list-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #dce6ff;
+    }
+
+    .chev-right {
+      width: 16px;
+      height: 16px;
+      color: #7c90cb;
+    }
+
+    /* ================= SERVICE CENTER CARD ================= */
+    .service-card {
+      margin: 14px 12px 0;
+      background: #243372;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 15px 12px 12px;
+    }
+
+    .service-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 16px;
+      padding-left: 2px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 8px;
+    }
+
+    .service-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .service-item:active {
+      transform: scale(0.95);
+    }
+
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-label {
+      font-size: 12.5px;
+      color: #c9d8ff;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* ================= LOG OUT BUTTON ================= */
+    .logout-wrap {
+      padding: 18px 14px 8px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      background: rgba(28, 40, 94, 0.7);
+      border: 1.4px solid rgba(112, 157, 255, 0.42);
+      color: #56a9ff;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .logout-btn:active {
+      background: rgba(47, 155, 255, 0.18);
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      height: 68px;
+      background: #101942;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      z-index: 80;
+      padding-bottom: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      height: 100%;
+      padding-bottom: 6px;
+      color: #7f8ec2;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .nav-item svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .nav-item.active {
+      color: #2f9bff;
+    }
+
+    .nav-item .red-dot {
+      position: absolute;
+      top: 10px;
+      right: calc(50% - 17px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff3b5c;
+      border: 1.5px solid #101942;
+    }
+
+    .nav-center {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-decoration: none;
+      padding-bottom: 5px;
+      cursor: pointer;
+    }
+
+    .spin-wheel-box {
+      position: absolute;
+      top: -30px;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #ffef99 0%, #ff9f1c 48%, #e8481c 82%, #9e1f0e 100%);
+      border: 2px solid #ffd56b;
+      box-shadow: 0 0 18px rgba(255, 145, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spin-go-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3ea8ff, #1d66d8);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .spin-label {
+      margin-top: 26px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6ab0ff;
+    }
+
+    /* Floating Support Mascot */
+    .support-float {
+      position: fixed;
+      right: max(10px, calc(50% - 214px));
+      bottom: 86px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3ea8ff, #1565c0);
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 85;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 26, 0.8);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .info-modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #243372;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      animation: popIn 0.2s ease;
+    }
+
+    .info-modal-head {
+      padding: 14px;
+      background: #2f428f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .info-modal-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .info-modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-modal-body {
+      padding: 15px 14px 16px;
+      color: #d6e2ff;
+      font-size: 13.5px;
+      line-height: 1.55;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .info-modal-body p {
+      margin-bottom: 8px;
+    }
+
+    .tx-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+    }
+
+    .tx-row:last-child {
+      border-bottom: none;
+    }
+
+    .modal-action-btn {
+      margin-top: 12px;
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #2f9bff, #1c76d8);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Dark toast checkmark */
+    .dark-toast-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 8, 22, 0.45);
+    }
+
+    .dark-toast-overlay.open {
+      display: flex;
+    }
+
+    .dark-toast-box {
+      width: 136px;
+      min-height: 126px;
+      background: rgba(15, 18, 28, 0.92);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    }
+
+    .dark-toast-box svg {
+      width: 38px;
+      height: 38px;
+      color: #ffffff;
+    }
+
+    .dark-toast-box span {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ================= PROFILE TOP ================= -->
+    <div class="profile-top">
+      <div class="avatar-circle">
+        <img
+          id="avatarImg"
+          src="avatar.png"
+          alt="Profile"
+          style="display:none;"
+          onload="this.style.display='block'; document.getElementById('avatarFallbackSvg').style.display='none';"
+          onerror="this.style.display='none'; document.getElementById('avatarFallbackSvg').style.display='block';"
+        />
+        <svg id="avatarFallbackSvg" viewBox="0 0 100 100" width="100%" height="100%">
+          <defs>
+            <linearGradient id="avBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f5d6c6"/>
+              <stop offset="100%" stop-color="#c99e87"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#avBg)"/>
+          <path d="M18 46 C18 16 82 16 82 46 C84 64 78 82 72 92 L28 92 C22 82 16 64 18 46 Z" fill="#2b211f"/>
+          <ellipse cx="50" cy="50" rx="21" ry="24" fill="#ffe1d0"/>
+          <path d="M37 44 Q41 41 45 44" stroke="#3a2823" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M55 44 Q59 41 63 44" stroke="#3a2823" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="41" cy="49" r="2.2" fill="#221715"/>
+          <circle cx="59" cy="49" r="2.2" fill="#221715"/>
+          <path d="M50 52 L49 58 L52 58" stroke="#d5a38b" stroke-width="1.4" fill="none"/>
+          <path d="M45 63 Q50 66 55 63" stroke="#d84b5c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <rect x="44" y="72" width="12" height="10" fill="#f5cdb9"/>
+        </svg>
+      </div>
+
+      <div class="profile-info-col">
+        <div class="name-vip-row">
+          <div class="profile-name" id="profileNameText">PROFIT</div>
+          <div class="vip-badge-pill" id="topVipBadge">
+            <span class="diamond-ic">✦</span>
+            <span>VIP1</span>
+          </div>
+        </div>
+
+        <div class="uid-pill" id="uidCopyPill" title="Tap to copy UID">
+          <span>UID</span>
+          <span class="uid-sep">|</span>
+          <span id="uidNumberText">24970785</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </div>
+
+        <div class="last-login-text" id="lastLoginText">Last login: 2026-12-17 16:12:49</div>
+      </div>
+    </div>
+
+    <!-- ================= TOTAL BALANCE CARD ================= -->
+    <div class="balance-card">
+      <div class="bal-top-flex">
+        <div class="bal-left-col">
+          <div class="bal-title">Total balance</div>
+          <div class="bal-value-row">
+            <div class="bal-value-text" id="accountBalanceText">₹0.00</div>
+            <button type="button" class="bal-refresh-btn" id="refreshBalanceBtn" aria-label="Refresh Balance">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 1-15.5 6.2"></path>
+                <polyline points="3 21 3 15 9 15"></polyline>
+                <path d="M3 12a9 9 0 0 1 15.5-6.2"></path>
+                <polyline points="21 3 21 9 15 9"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="enter-wallet-btn" id="enterWalletBtn">Enter wallet</button>
+      </div>
+
+      <!-- 4 Quick Action Icons: ARWallet, Deposit, Withdraw, VIP -->
+      <div class="bal-quick-actions">
+        <div class="quick-act-item" id="arWalletBtn" data-nav="withdraw.html">
+          <div class="quick-act-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="6" width="18" height="14" rx="3" fill="#e85d75"/>
+              <path d="M3 10h18" stroke="#ffb3c1" stroke-width="1.6"/>
+              <rect x="14" y="12" width="6" height="4" rx="1.2" fill="#7a1f31"/>
+            </svg>
+          </div>
+          <span class="quick-act-label">ARWallet</span>
+        </div>
+
+        <div class="quick-act-item" id="depositQuickBtn" data-nav="deposit.html">
+          <div class="quick-act-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M4 9a3 3 0 0 1 3-3h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V9z" fill="#d97724"/>
+              <circle cx="16" cy="13" r="1.6" fill="#ffe082"/>
+            </svg>
+          </div>
+          <span class="quick-act-label">Deposit</span>
+        </div>
+
+        <div class="quick-act-item" id="withdrawQuickBtn" data-nav="withdraw.html">
+          <div class="quick-act-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="14" rx="3" fill="#5ea2ef"/>
+              <rect x="7" y="11" width="6" height="2.4" rx="1" fill="#ffffff"/>
+            </svg>
+          </div>
+          <span class="quick-act-label">Withdraw</span>
+        </div>
+
+        <div class="quick-act-item" id="vipQuickBtn" data-nav="activity.html">
+          <div class="quick-act-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <polygon points="12,3 21,9 17,20 7,20 3,9" fill="#27ae60"/>
+              <path d="M8 9l4 7 4-7" stroke="#d4ffe4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="quick-act-label">VIP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SAFE CARD ================= -->
+    <div class="safe-card" id="safeCardBtn">
+      <div class="safe-left">
+        <div class="safe-icon-box">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="#ffca28" stroke="#fff8d6" stroke-width="1.6"/>
+            <circle cx="12" cy="12" r="4" fill="#ff9800"/>
+            <circle cx="12" cy="12" r="1.4" fill="#ffe082"/>
+          </svg>
+        </div>
+        <div class="safe-texts">
+          <div class="safe-title">Safe</div>
+          <div class="safe-desc">The daily interest rate is 0.1%, and the income is calculated once every 1 minutes.</div>
+        </div>
+      </div>
+
+      <div class="safe-right">
+        <span class="safe-amt-pill" id="safeIncomeText">₹0.00</span>
+        <svg class="chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ================= 2x2 HISTORY GRID ================= -->
+    <div class="history-grid-2">
+      <div class="hist-card" id="gameHistoryCard" data-nav="activity.html">
+        <div class="hist-icon-box" style="background:rgba(77,163,255,0.16);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="3" width="16" height="18" rx="3" fill="#4da3ff"/>
+            <line x1="8" y1="8" x2="16" y2="8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="8" y1="12" x2="14" y2="12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="4" fill="#1565c0"/>
+            <text x="16" y="18" text-anchor="middle" font-size="6.5" font-weight="900" fill="#fff">$</text>
+          </svg>
+        </div>
+        <div class="hist-texts">
+          <div class="hist-title">Game History</div>
+          <div class="hist-sub">My game history</div>
+        </div>
+      </div>
+
+      <div class="hist-card" id="transactionCard">
+        <div class="hist-icon-box" style="background:rgba(61,220,151,0.16);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="3" width="16" height="18" rx="3" fill="#3ddc97"/>
+            <line x1="8" y1="8" x2="16" y2="8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="8" y1="12" x2="14" y2="12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="4" fill="#0f6b44"/>
+            <path d="M14.5 16h3M16 14.5v3" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hist-texts">
+          <div class="hist-title">Transaction</div>
+          <div class="hist-sub">My transaction history</div>
+        </div>
+      </div>
+
+      <div class="hist-card" id="depositHistCard" data-nav="deposit.html">
+        <div class="hist-icon-box" style="background:rgba(240,90,106,0.16);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="3" width="16" height="18" rx="3" fill="#f05a6a"/>
+            <path d="M8 7h8v4H8z" fill="#ffd4d9"/>
+            <line x1="8" y1="14" x2="16" y2="14" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hist-texts">
+          <div class="hist-title">Deposit</div>
+          <div class="hist-sub">My deposit history</div>
+        </div>
+      </div>
+
+      <div class="hist-card" id="withdrawHistCard" data-nav="withdraw.html">
+        <div class="hist-icon-box" style="background:rgba(217,130,43,0.18);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 9a3 3 0 0 1 3-3h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V9z" fill="#d9822b"/>
+            <circle cx="15" cy="13" r="4" fill="#2e1c08"/>
+            <polyline points="13.2 13 14.7 14.5 17 11.8" stroke="#ffb74d" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="hist-texts">
+          <div class="hist-title">Withdraw</div>
+          <div class="hist-sub">My withdraw history</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MENU LIST CARD ================= -->
+    <div class="menu-list-card">
+      <div class="menu-list-row" id="notificationRow">
+        <div class="menu-list-left">
+          <div class="menu-list-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="16" rx="4" fill="#4a86e8"/>
+              <polyline points="7 10 12 14 17 10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="menu-list-label">Notification</span>
+        </div>
+        <div class="menu-list-right">
+          <svg class="chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+      </div>
+
+      <div class="menu-list-row" data-open-modal="gifts">
+        <div class="menu-list-left">
+          <div class="menu-list-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="9" width="16" height="11" rx="2" fill="#4f8ff7"/>
+              <rect x="3" y="6" width="18" height="4" rx="1.5" fill="#74a9ff"/>
+              <line x1="12" y1="6" x2="12" y2="20" stroke="#1a2c6b" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="menu-list-label">Gifts</span>
+        </div>
+        <div class="menu-list-right">
+          <svg class="chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+      </div>
+
+      <div class="menu-list-row" data-open-modal="coupons">
+        <div class="menu-list-left">
+          <div class="menu-list-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z" fill="#5ca4ff"/>
+              <line x1="9" y1="8" x2="9" y2="16" stroke="#18306d" stroke-width="2" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+          <span class="menu-list-label">My Top-Up Coupons</span>
+        </div>
+        <div class="menu-list-right">
+          <svg class="chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+      </div>
+
+      <div class="menu-list-row" data-open-modal="stats">
+        <div class="menu-list-left">
+          <div class="menu-list-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="12" width="4" height="8" rx="1" fill="#5ca4ff"/>
+              <rect x="10" y="8" width="4" height="12" rx="1" fill="#7ab8ff"/>
+              <rect x="16" y="4" width="4" height="16" rx="1" fill="#a6d1ff"/>
+            </svg>
+          </div>
+          <span class="menu-list-label">Game statistics</span>
+        </div>
+        <div class="menu-list-right">
+          <svg class="chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+      </div>
+
+      <div class="menu-list-row" id="languageRow">
+        <div class="menu-list-left">
+          <div class="menu-list-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" fill="#4f8ff7"/>
+              <ellipse cx="12" cy="12" rx="4.2" ry="9" stroke="#1a2f6e" stroke-width="1.5"/>
+              <line x1="3.5" y1="12" x2="20.5" y2="12" stroke="#1a2f6e" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="menu-list-label">Language</span>
+        </div>
+        <div class="menu-list-right">
+          <span id="currentLangLabel" style="font-weight:600;color:#fff;">English</span>
+          <svg class="chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SERVICE CENTER CARD ================= -->
+    <div class="service-card">
+      <div class="service-title">Service center</div>
+
+      <div class="service-grid">
+        <div class="service-item" data-service="Settings">
+          <div class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.5-2-3.4-2.3.9a7.5 7.5 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.3.9 2-3.4-2-1.5z" fill="#4f8ff7"/>
+              <circle cx="13" cy="12" r="2.6" fill="#233472"/>
+            </svg>
+          </div>
+          <span class="service-label">Settings</span>
+        </div>
+
+        <div class="service-item" data-service="Feedback">
+          <div class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="3" width="14" height="18" rx="3" fill="#4f8ff7"/>
+              <line x1="9" y1="9" x2="15" y2="9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="9" y1="13" x2="15" y2="13" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="9" y1="17" x2="12" y2="17" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="service-label">Feedback</span>
+        </div>
+
+        <div class="service-item" data-service="Announcement">
+          <div class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#4f8ff7"/>
+              <path d="M15 9.5a4 4 0 0 1 0 5" stroke="#7ab8ff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="service-label">Announcement</span>
+        </div>
+
+        <div class="service-item" data-service="Customer Service">
+          <div class="service-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" fill="#4fa8ff"/>
+              <path d="M7 13c0-3.5 2.2-6 5-6s5 2.5 5 6v3H7v-3z" fill="#d9ecff"/>
+              <circle cx="10" cy="12" r="1.3" fill="#1565c0"/>
+              <circle cx="14" cy="12" r="1.3" fill="#1565c0"/>
+            </svg>
+          </div>
+          <span class="service-label">Customer Service</span>
+        </div>
+
+        <div class="service-item" data-service="Beginner's Guide">
+          <div class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <path d="M3 6c3-1.5 6-1.5 9 0v13c-3-1.5-6-1.5-9 0V6z" fill="#3c8df0"/>
+              <path d="M21 6c-3-1.5-6-1.5-9 0v13c3-1.5 6-1.5 9 0V6z" fill="#63abff"/>
+            </svg>
+          </div>
+          <span class="service-label">Beginner's Guide</span>
+        </div>
+
+        <div class="service-item" data-service="About us">
+          <div class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <polygon points="12,3 21,8 12,13 3,8" fill="#63abff"/>
+              <polygon points="12,11 21,16 12,21 3,16" fill="#3c8df0"/>
+            </svg>
+          </div>
+          <span class="service-label">About us</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LOG OUT ================= -->
+    <div class="logout-wrap">
+      <button type="button" class="logout-btn" id="logoutBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v10"></path>
+          <path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path>
+        </svg>
+        <span>Log out</span>
+      </button>
+    </div>
+
+    <!-- Floating Support Mascot -->
+    <button type="button" class="support-float" id="supportFloatBtn" aria-label="Customer Support">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" fill="#eaf4ff"/>
+        <circle cx="9.5" cy="11" r="1.5" fill="#1565c0"/>
+        <circle cx="14.5" cy="11" r="1.5" fill="#1565c0"/>
+        <path d="M8.5 15c1 1.1 2.2 1.6 3.5 1.6s2.5-.5 3.5-1.6" stroke="#1565c0" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- ================= BOTTOM NAVIGATION ================= -->
+    <nav class="bottom-nav">
+      <a class="nav-item" href="home.html" data-nav="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span>Home</span>
+      </a>
+
+      <a class="nav-item" href="activity.html" data-nav="activity.html">
+        <span class="red-dot"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="17" rx="3"/>
+          <polyline points="8 12 11 15 16 10"/>
+        </svg>
+        <span>Activity</span>
+      </a>
+
+      <a class="nav-center" href="spin.html" data-nav="spin.html">
+        <div class="spin-wheel-box">
+          <div class="spin-go-badge">GO</div>
+        </div>
+        <span class="spin-label">Get ₹500</span>
+      </a>
+
+      <a class="nav-item" href="withdraw.html" data-nav="withdraw.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 10V8a6 6 0 1 1 12 0v2"/>
+          <rect x="4" y="10" width="16" height="11" rx="3"/>
+          <path d="M12 14v3"/>
+        </svg>
+        <span>Withdraw</span>
+      </a>
+
+      <a class="nav-item active" href="account.html" data-nav="account.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+        </svg>
+        <span>Account</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ================= GENERIC INFO MODAL ================= -->
+  <div class="modal-overlay" id="infoModalOverlay">
+    <div class="info-modal-box">
+      <div class="info-modal-head">
+        <h3 id="infoModalTitle">Info</h3>
+        <button type="button" class="info-modal-close" id="infoModalCloseBtn">✕</button>
+      </div>
+      <div class="info-modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= DARK CHECKMARK TOAST ================= -->
+  <div class="dark-toast-overlay" id="darkToastOverlay">
+    <div class="dark-toast-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="darkToastText">Done</span>
+    </div>
+  </div>
+
+  <!-- ================= CONNECT.JS + SAFE FALLBACK ================= -->
+  <script src="connect.js"></script>
+  <script>
+    (function (global) {
+      if (global.Connect) return;
+      const KEYS = {
+        USERS: 'satrang_users_v1',
+        SESSION: 'satrang_session_v1',
+        TRANSACTIONS: 'satrang_transactions_v1'
+      };
+      const mem = {};
+      function getRaw(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
+      function setRaw(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = String(v); } }
+      function readJSON(k, fb) { try { const r = getRaw(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function writeJSON(k, v) { try { setRaw(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+      const Auth = {
+        getSession: () => readJSON(KEYS.SESSION, null),
+        getCurrentUser: function () {
+          const s = readJSON(KEYS.SESSION, null);
+          if (!s || !s.userId) return null;
+          const users = readJSON(KEYS.USERS, []);
+          const u = users.find(x => x.id === s.userId);
+          return u ? { id: u.id, phone: u.phone, email: u.email || '', balance: Number(u.balance || 0) } : null;
+        },
+        ensureGuestSession: function () {
+          let u = Auth.getCurrentUser();
+          if (u) return u;
+          const users = readJSON(KEYS.USERS, []);
+          let guest = users.find(x => x.phone === '9999999999');
+          if (!guest) {
+            guest = { id: 'usr_guest', phone: '9999999999', email: '', balance: 0, createdAt: new Date().toISOString() };
+            users.push(guest);
+            writeJSON(KEYS.USERS, users);
+          }
+          writeJSON(KEYS.SESSION, { userId: guest.id, remember: true, loginAt: new Date().toISOString() });
+          return { id: guest.id, phone: guest.phone, email: '', balance: Number(guest.balance || 0) };
+        },
+        isLoggedIn: function () { return !!Auth.getCurrentUser(); },
+        logout: function () { try { localStorage.removeItem(KEYS.SESSION); } catch (e) { delete mem[KEYS.SESSION]; } }
+      };
+
+      const Wallet = {
+        getBalance: function () { const u = Auth.getCurrentUser(); return u ? Number(u.balance || 0) : 0; },
+        updateBalance: function (newBal) {
+          const s = Auth.getSession(); if (!s) return false;
+          const users = readJSON(KEYS.USERS, []);
+          const i = users.findIndex(x => x.id === s.userId);
+          if (i === -1) return false;
+          users[i].balance = Number(newBal);
+          writeJSON(KEYS.USERS, users);
+          return true;
+        },
+        addTransaction: function (tx) {
+          const list = readJSON(KEYS.TRANSACTIONS, []);
+          list.unshift(Object.assign({ id: 'tx_' + Date.now(), createdAt: new Date().toISOString() }, tx));
+          writeJSON(KEYS.TRANSACTIONS, list);
+        },
+        getTransactions: function () {
+          const u = Auth.getCurrentUser();
+          if (!u) return [];
+          return readJSON(KEYS.TRANSACTIONS, []).filter(t => !t.userId || t.userId === u.id);
+        }
+      };
+
+      function showToast(message, type) {
+        type = type || 'info';
+        let c = document.getElementById('satrang-toast-container');
+        if (!c) {
+          c = document.createElement('div');
+          c.id = 'satrang-toast-container';
+          c.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;width:90%;max-width:360px;pointer-events:none;';
+          document.body.appendChild(c);
+        }
+        const t = document.createElement('div');
+        const bg = type === 'error' ? 'linear-gradient(135deg,#ff4d6d,#c9184a)' : type === 'success' ? 'linear-gradient(135deg,#22c55e,#15803d)' : 'linear-gradient(135deg,#2563eb,#1d4ed8)';
+        t.style.cssText = 'background:' + bg + ';color:#fff;padding:11px 15px;border-radius:11px;font-size:13px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.4);text-align:center;';
+        t.textContent = message;
+        c.appendChild(t);
+        setTimeout(() => t.remove(), 2300);
+      }
+
+      function formatCurrency(a) {
+        return '₹' + Number(a || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      global.Connect = { Auth, Wallet, showToast, formatCurrency, KEYS };
+    })(window);
+  </script>
+
+  <!-- ================= ACCOUNT PAGE SCRIPT ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const C = window.Connect;
+      const $ = id => document.getElementById(id);
+
+      /* Ensure session/guest */
+      let user = C.Auth.getCurrentUser();
+      if (!user && C.Auth.ensureGuestSession) {
+        user = C.Auth.ensureGuestSession();
+      }
+
+      /* ---------- Multi-Fallback Mobile-Safe Redirect ---------- */
+      function navigateTo(url) {
+        if (!url) return;
+        var startTime = Date.now();
+
+        function tryAnchorClick() {
+          try {
+            var a = document.createElement('a');
+            a.href = url;
+            a.target = '_self';
+            a.rel = 'noopener';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () {
+              if (a.parentNode) a.parentNode.removeChild(a);
+            }, 500);
+          } catch (e) {}
+        }
+
+        try {
+          window.location.href = url;
+        } catch (e) {
+          tryAnchorClick();
+          return;
+        }
+
+        setTimeout(function () {
+          if (Date.now() - startTime < 1800) {
+            try { window.location.assign(url); } catch (e) {}
+          }
+        }, 180);
+
+        setTimeout(function () {
+          if (Date.now() - startTime < 2200) {
+            try { window.location.replace(url); } catch (e) {}
+          }
+        }, 420);
+
+        setTimeout(function () {
+          if (Date.now() - startTime < 2600) {
+            tryAnchorClick();
+          }
+        }, 700);
+      }
+
+      /* ---------- Balance Render ---------- */
+      function renderBalance() {
+        const bal = C.Wallet.getBalance();
+        $('accountBalanceText').textContent = C.formatCurrency(bal);
+
+        const safeKey = 'satrang_safe_balance_v1';
+        let safeAmt = 0;
+        try {
+          safeAmt = Number(localStorage.getItem(safeKey) || '0');
+        } catch (e) {}
+        $('safeIncomeText').textContent = C.formatCurrency(safeAmt);
+      }
+      renderBalance();
+
+      $('refreshBalanceBtn').addEventListener('click', function () {
+        renderBalance();
+        C.showToast('Balance refreshed', 'info');
+      });
+
+      /* ---------- Random UID + Last Login ---------- */
+      function formatDateTimeNow() {
+        const d = new Date();
+        const p = n => String(n).padStart(2, '0');
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
+          p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+      }
+
+      function initUidAndLogin() {
+        const UID_KEY = 'satrang_uid_v1';
+        let uid = null;
+        try { uid = localStorage.getItem(UID_KEY); } catch (e) {}
+        if (!uid) {
+          uid = String(Math.floor(10000000 + Math.random() * 89999999));
+          try { localStorage.setItem(UID_KEY, uid); } catch (e) {}
+        }
+        $('uidNumberText').textContent = uid;
+
+        const loginStr = formatDateTimeNow();
+        $('lastLoginText').textContent = 'Last login: ' + loginStr;
+        try { localStorage.setItem('satrang_last_login_v1', loginStr); } catch (e) {}
+      }
+      initUidAndLogin();
+
+      /* Copy UID on tap */
+      $('uidCopyPill').addEventListener('click', function () {
+        const uid = $('uidNumberText').textContent;
+        try {
+          if (navigator.clipboard) navigator.clipboard.writeText(uid);
+        } catch (e) {}
+        C.showToast('UID copied: ' + uid, 'success');
+      });
+
+      /* ---------- All [data-nav] Redirects ---------- */
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          const target = el.getAttribute('data-nav');
+          if (!target) return;
+          e.preventDefault();
+          e.stopPropagation();
+          navigateTo(target);
+        });
+      });
+
+      /* Enter wallet -> deposit.html */
+      $('enterWalletBtn').addEventListener('click', function () {
+        navigateTo('deposit.html');
+      });
+
+      /* ---------- Dark Toast Helper ---------- */
+      function showDarkToast(text, duration) {
+        $('darkToastText').textContent = text || 'Done';
+        $('darkToastOverlay').classList.add('open');
+        setTimeout(function () {
+          $('darkToastOverlay').classList.remove('open');
+        }, duration || 1100);
+      }
+
+      /* ---------- Generic Info Modal ---------- */
+      const infoModalOverlay = $('infoModalOverlay');
+      const infoModalTitle = $('infoModalTitle');
+      const infoModalBody = $('infoModalBody');
+
+      function openInfoModal(title, htmlContent) {
+        infoModalTitle.textContent = title;
+        infoModalBody.innerHTML = htmlContent;
+        infoModalOverlay.classList.add('open');
+      }
+
+      $('infoModalCloseBtn').addEventListener('click', function () {
+        infoModalOverlay.classList.remove('open');
+      });
+      infoModalOverlay.addEventListener('click', function (e) {
+        if (e.target === infoModalOverlay) infoModalOverlay.classList.remove('open');
+      });
+
+      /* ---------- Safe Card Click ---------- */
+      $('safeCardBtn').addEventListener('click', function () {
+        openInfoModal(
+          'Safe Wallet',
+          '<p><b>Daily Interest Rate:</b> 0.1%</p>' +
+          '<p><b>Calculation Cycle:</b> Income is calculated once every 1 minute.</p>' +
+          '<p><b>Current Safe Income:</b> ' + $('safeIncomeText').textContent + '</p>' +
+          '<button type="button" class="modal-action-btn" id="syncSafeBtn">Calculate Now</button>'
+        );
+        setTimeout(function () {
+          const b = $('syncSafeBtn');
+          if (b) {
+            b.addEventListener('click', function () {
+              const bal = C.Wallet.getBalance();
+              const income = Math.floor(bal * 0.0001 * 100) / 100;
+              const safeKey = 'satrang_safe_balance_v1';
+              let prev = 0;
+              try { prev = Number(localStorage.getItem(safeKey) || '0'); } catch (e) {}
+              const next = Math.round((prev + (income > 0 ? income : 0.01)) * 100) / 100;
+              try { localStorage.setItem(safeKey, String(next)); } catch (e) {}
+              renderBalance();
+              infoModalOverlay.classList.remove('open');
+              showDarkToast('Safe Updated');
+            });
+          }
+        }, 10);
+      });
+
+      /* ---------- Transaction Card Modal (Live Transactions) ---------- */
+      $('transactionCard').addEventListener('click', function () {
+        const list = C.Wallet.getTransactions ? C.Wallet.getTransactions() : [];
+        let html = '';
+        if (!list || list.length === 0) {
+          html = '<p style="text-align:center;color:#9ab0ec;padding:14px 0;">No transaction history yet</p>';
+        } else {
+          list.slice(0, 20).forEach(function (tx) {
+            const amt = Number(tx.amount || 0);
+            const sign = amt >= 0 ? '+' : '';
+            const color = amt >= 0 ? '#3ddc97' : '#ff6b81';
+            html += '<div class="tx-row">' +
+              '<div><b>' + (tx.title || tx.type || 'Transaction') + '</b><br/>' +
+              '<small style="color:#9ab0ec;">' + String(tx.createdAt || '').replace('T', ' ').slice(0, 19) + '</small></div>' +
+              '<div style="color:' + color + ';font-weight:700;">' + sign + '₹' + Math.abs(amt).toFixed(2) + '</div>' +
+              '</div>';
+          });
+        }
+        openInfoModal('Transaction History', html);
+      });
+
+      /* ---------- Notification Row ---------- */
+      $('notificationRow').addEventListener('click', function () {
+        openInfoModal(
+          'Information',
+          '<p><b>Welcome To Satrang Games!</b><br/>Play top games, claim bonuses and enjoy instant deposits/withdrawals.</p>' +
+          '<p><b>Avoid Scammer And Phishing Link</b><br/>Always use only the official Satrang website link to protect your wallet.</p>' +
+          '<p><b>Beware Of Fraud And Scammer</b><br/>Never share OTP/password. Your safety and trust is our priority.</p>'
+        );
+      });
+
+      /* ---------- Menu List Modals ---------- */
+      document.querySelectorAll('[data-open-modal]').forEach(function (row) {
+        row.addEventListener('click', function () {
+          const type = row.getAttribute('data-open-modal');
+          if (type === 'gifts') {
+            openInfoModal('Gifts', '<p>No new gifts available right now.</p><p>Participate in daily promotions and VIP missions to unlock special gifts.</p>');
+          } else if (type === 'coupons') {
+            openInfoModal('My Top-Up Coupons', '<p>You currently have <b>0 Top-Up Coupons</b>.</p><p>Visit the Spin wheel daily for a chance to win extra deposit coupons!</p>');
+          } else if (type === 'stats') {
+            openInfoModal(
+              'Game statistics',
+              '<p><b>Current Balance:</b> ' + $('accountBalanceText').textContent + '</p>' +
+              '<p><b>Registered Phone:</b> +91 ' + (user && user.phone ? user.phone : '9999999999') + '</p>' +
+              '<p><b>Account Status:</b> Active</p>' +
+              '<p><b>VIP Level:</b> VIP1</p>'
+            );
+          }
+        });
+      });
+
+      /* Language toggle */
+      $('languageRow').addEventListener('click', function () {
+        const el = $('currentLangLabel');
+        const next = el.textContent.trim() === 'English' ? 'हिंदी' : 'English';
+        el.textContent = next;
+        showDarkToast('Language: ' + next);
+      });
+
+      /* ---------- Service Center 6 Items ---------- */
+      document.querySelectorAll('.service-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          const name = item.getAttribute('data-service');
+          if (name === 'Settings') {
+            openInfoModal(
+              'Settings',
+              '<p><b>Account:</b> ' + (user && user.phone ? '+91 ' + user.phone : 'Guest') + '</p>' +
+              '<p><b>Balance:</b> ' + $('accountBalanceText').textContent + '</p>' +
+              '<button type="button" class="modal-action-btn" id="settingsRefreshBtn">Refresh & Sync Data</button>'
+            );
+            setTimeout(function () {
+              const b = $('settingsRefreshBtn');
+              if (b) {
+                b.addEventListener('click', function () {
+                  renderBalance();
+                  initUidAndLogin();
+                  infoModalOverlay.classList.remove('open');
+                  showDarkToast('Settings Synced');
+                });
+              }
+            }, 10);
+          } else if (name === 'Feedback') {
+            openInfoModal(
+              'Feedback',
+              '<p>We value your feedback! Write your suggestion below:</p>' +
+              '<textarea id="feedbackBox" style="width:100%;height:80px;border-radius:8px;background:#1a265b;border:1px solid rgba(255,255,255,0.18);color:#fff;padding:9px;outline:none;" placeholder="Enter your feedback..."></textarea>' +
+              '<button type="button" class="modal-action-btn" id="sendFeedbackBtn">Submit Feedback</button>'
+            );
+            setTimeout(function () {
+              const b = $('sendFeedbackBtn');
+              if (b) {
+                b.addEventListener('click', function () {
+                  infoModalOverlay.classList.remove('open');
+                  showDarkToast('Feedback Sent');
+                });
+              }
+            }, 10);
+          } else if (name === 'Announcement') {
+            openInfoModal(
+              'Announcement',
+              '<p>• Daily 0.1% Safe interest is active.</p>' +
+              '<p>• Claim ₹300 welcome bonus on Home page.</p>' +
+              '<p>• Instant deposits via UPI-QR available with +3% bonus.</p>'
+            );
+          } else if (name === 'Customer Service') {
+            openInfoModal(
+              'Customer Service',
+              '<p><b>24/7 Online Support</b></p>' +
+              '<p>For any deposit, withdrawal or account issue, contact Satrang Customer Support directly in-app.</p>' +
+              '<button type="button" class="modal-action-btn" id="csRefreshBtn">Refresh Connection</button>'
+            );
+            setTimeout(function () {
+              const b = $('csRefreshBtn');
+              if (b) {
+                b.addEventListener('click', function () {
+                  infoModalOverlay.classList.remove('open');
+                  showDarkToast('Support Online');
+                });
+              }
+            }, 10);
+          } else if (name === "Beginner's Guide") {
+            openInfoModal(
+              "Beginner's Guide",
+              '<p><b>1.</b> Register / Login with phone number.</p>' +
+              '<p><b>2.</b> Claim ₹300 welcome bonus from Home.</p>' +
+              '<p><b>3.</b> Deposit funds via UPI-QR or add direct amount.</p>' +
+              '<p><b>4.</b> Play Mines / BigSmall and cash out winnings to your wallet.</p>' +
+              '<p><b>5.</b> Withdraw your earnings anytime from Withdraw section.</p>'
+            );
+          } else if (name === 'About us') {
+            openInfoModal(
+              'About us',
+              '<p><b>Satrang Games</b> is a next-generation gaming platform offering Mines, Lottery, Slots, Sports and Casino experiences with fast local wallet.</p>' +
+              '<p>Version: 1.0.0</p><p>© Satrang Games</p>'
+            );
+          }
+        });
+      });
+
+      /* ---------- Floating Support Mascot ---------- */
+      $('supportFloatBtn').addEventListener('click', function () {
+        openInfoModal(
+          'Customer Service',
+          '<p>Satrang Support is online 24/7.</p><p>Tap below to refresh support session.</p>' +
+          '<button type="button" class="modal-action-btn" id="floatSupportSyncBtn">Refresh Support</button>'
+        );
+        setTimeout(function () {
+          const b = $('floatSupportSyncBtn');
+          if (b) {
+            b.addEventListener('click', function () {
+              infoModalOverlay.classList.remove('open');
+              showDarkToast('Support Ready');
+            });
+          }
+        }, 10);
+      });
+
+      /* ---------- Log out ---------- */
+      $('logoutBtn').addEventListener('click', function () {
+        C.Auth.logout();
+        showDarkToast('Logged Out', 900);
+        setTimeout(function () {
+          navigateTo('index.html');
+        }, 650);
+      });
+
+      /* Sync balance whenever page becomes visible (after returning from deposit/mines) */
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) renderBalance();
+      });
+
+    })();
+  </script>
+</body>
+</html>

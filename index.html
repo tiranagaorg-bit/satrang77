@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Satrang - Register & Login</title>
+  <style>
+    :root {
+      --bg-outer: #070b1e;
+      --bg-main: #121a42;
+      --bg-top: #1b2559;
+      --input-bg: #242f68;
+      --input-border: rgba(255, 255, 255, 0.08);
+      --text-white: #ffffff;
+      --text-muted: #98a4d4;
+      --placeholder: #7683b8;
+      --accent: #2f9bff;
+      --accent-2: #1e7be0;
+      --icon-blue: #5ea9ff;
+      --disabled-btn: #4b536b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-outer);
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--text-white);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #1b2559 0%, #141c49 38%, #121a42 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    .top-header {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 14px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 27px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.5px;
+      user-select: none;
+    }
+
+    .brand-logo .logo-s {
+      background: linear-gradient(135deg, #5ee7ff 0%, #2f9bff 55%, #ffffff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 31px;
+      font-weight: 900;
+      position: relative;
+      padding-right: 2px;
+    }
+
+    .brand-logo .logo-rest {
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(47, 155, 255, 0.35);
+    }
+
+    .brand-logo .sparkle {
+      color: #ffd166;
+      font-size: 14px;
+      margin-left: -2px;
+      transform: translateY(-7px);
+      font-style: normal;
+    }
+
+    .logged-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 22px 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(47, 155, 255, 0.12);
+      border: 1px solid rgba(47, 155, 255, 0.35);
+      font-size: 13px;
+      color: #dbe7ff;
+    }
+
+    .logged-bar button {
+      background: #2f9bff;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .intro-block {
+      padding: 22px 22px 18px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .intro-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .intro-subtitle {
+      font-size: 13.5px;
+      color: #d7e0ff;
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .view.active {
+      display: flex;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 20px 10px;
+    }
+
+    .heading-icon {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--icon-blue);
+    }
+
+    .heading-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: #3ea2ff;
+      margin-bottom: 12px;
+    }
+
+    .heading-divider {
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(62, 162, 255, 0.15), #3ea2ff, rgba(62, 162, 255, 0.15));
+      border-radius: 2px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      padding: 8px 22px 0;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 0 12px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 15.5px;
+      font-weight: 600;
+      border-bottom: 2.5px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+
+    .auth-tab svg {
+      width: 26px;
+      height: 26px;
+      opacity: 0.75;
+    }
+
+    .auth-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .auth-tab.active svg {
+      opacity: 1;
+    }
+
+    .form-body {
+      padding: 22px 22px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #eef2ff;
+    }
+
+    .field-label svg {
+      width: 21px;
+      height: 21px;
+      color: var(--icon-blue);
+      flex-shrink: 0;
+    }
+
+    .input-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 50px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 11px;
+      padding: 0 44px 0 15px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .text-input::placeholder {
+      color: var(--placeholder);
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(47, 155, 255, 0.16);
+      background: #283575;
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .country-select-wrap {
+      position: relative;
+      width: 92px;
+      flex-shrink: 0;
+    }
+
+    .country-select {
+      width: 100%;
+      height: 50px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 11px;
+      color: #fff;
+      font-size: 15px;
+      padding: 0 28px 0 14px;
+      outline: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .country-select:focus {
+      border-color: var(--accent);
+    }
+
+    .country-arrow {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #b9c5f5;
+      width: 16px;
+      height: 16px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #9aa8df;
+      cursor: pointer;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eye-btn:hover {
+      color: #fff;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: -4px;
+    }
+
+    .remember-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13.5px;
+      color: #d6defc;
+    }
+
+    .remember-circle {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.5px solid #9aa8df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .remember-wrap.checked .remember-circle {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .remember-circle svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .remember-wrap.checked .remember-circle svg {
+      opacity: 1;
+    }
+
+    .forgot-link {
+      background: none;
+      border: none;
+      color: #4ba4ff;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 10px 14px 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 49px;
+      border-radius: 999px;
+      border: none;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      background: linear-gradient(90deg, #2f9bff, #1c76d8);
+      box-shadow: 0 6px 18px rgba(47, 155, 255, 0.32);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      background: var(--disabled-btn);
+      box-shadow: none;
+      cursor: not-allowed;
+      color: #b5bdd4;
+    }
+
+    .btn-outline {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      border: 1.4px solid #2f8fe6;
+      background: rgba(47, 155, 255, 0.06);
+      color: #3ea2ff;
+      font-size: 16.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(47, 155, 255, 0.15);
+    }
+
+    .switch-line {
+      text-align: center;
+      margin-top: 18px;
+      padding: 0 20px;
+      font-size: 14px;
+      color: #b8c4f0;
+    }
+
+    .switch-line button {
+      background: none;
+      border: none;
+      color: #3ea2ff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    .support-float {
+      position: fixed;
+      right: max(16px, calc(50% - 214px));
+      bottom: 24px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3ea8ff, #1565c0);
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+    }
+
+    .support-float:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <button class="back-btn" id="backBtn" type="button" aria-label="Back">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="brand-logo">
+        <span class="logo-s">S</span><span class="logo-rest">atrang</span><span class="sparkle">✦</span>
+      </div>
+    </header>
+
+    <!-- ===================================================
+         VIEW 1: REGISTER (Default)
+         =================================================== -->
+    <section id="registerView" class="view active">
+
+      <!-- Logged-in helper bar -->
+      <div id="loggedBar" class="logged-bar" style="display:none;">
+        <span id="loggedBarText">Logged in</span>
+        <button type="button" id="continueHomeBtn">Go to Home</button>
+      </div>
+
+      <div class="intro-block">
+        <h1 class="intro-title">Register</h1>
+        <p class="intro-subtitle">Please register by phone number or email</p>
+      </div>
+
+      <div class="section-heading">
+        <div class="heading-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <rect x="8" y="4" width="8" height="14" rx="1" fill="#182252"></rect>
+            <circle cx="12" cy="20" r="1" fill="#182252"></circle>
+          </svg>
+        </div>
+        <div class="heading-text">Register your phone</div>
+        <div class="heading-divider"></div>
+      </div>
+
+      <!-- onsubmit="return false" = koi page refresh nahi -->
+      <form id="registerForm" class="form-body" novalidate onsubmit="return false;">
+        <!-- Phone Number -->
+        <div class="field-group">
+          <label class="field-label" for="regPhone">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+              <rect x="8" y="4" width="8" height="14" rx="1" fill="#182252"></rect>
+              <circle cx="12" cy="20" r="1" fill="#182252"></circle>
+            </svg>
+            Phone number
+          </label>
+          <div class="phone-row">
+            <div class="country-select-wrap">
+              <select class="country-select" id="regCountryCode" aria-label="Country code">
+                <option value="+91" selected>+91</option>
+              </select>
+              <svg class="country-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="input-box" style="flex:1;">
+              <input
+                type="tel"
+                id="regPhone"
+                class="text-input"
+                placeholder="Please enter the phone number"
+                maxlength="10"
+                inputmode="numeric"
+                autocomplete="tel"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Set Password -->
+        <div class="field-group">
+          <label class="field-label" for="regPassword">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 8h-1V6a4 4 0 0 0-8 0h2a2 2 0 0 1 4 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-4 7a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/>
+            </svg>
+            Set password
+          </label>
+          <div class="input-box">
+            <input type="password" id="regPassword" class="text-input" placeholder="Set password" autocomplete="new-password" />
+            <button type="button" class="eye-btn" data-toggle-password="regPassword" aria-label="Show password">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C7 20 2.73 16.11 1 12c.74-1.76 1.93-3.36 3.42-4.62"></path>
+                <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.89 11 8a11.05 11.05 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="field-group">
+          <label class="field-label" for="regConfirmPassword">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 8h-1V6a4 4 0 0 0-8 0h2a2 2 0 0 1 4 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-4 7a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/>
+            </svg>
+            Confirm password
+          </label>
+          <div class="input-box">
+            <input type="password" id="regConfirmPassword" class="text-input" placeholder="Confirm password" autocomplete="new-password" />
+            <button type="button" class="eye-btn" data-toggle-password="regConfirmPassword" aria-label="Show password">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C7 20 2.73 16.11 1 12c.74-1.76 1.93-3.36 3.42-4.62"></path>
+                <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.89 11 8a11.05 11.05 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Invite Code -->
+        <div class="field-group">
+          <label class="field-label" for="regInviteCode">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 6h-3.17l-1.24-1.24A2 2 0 0 0 14.17 4H9.83a2 2 0 0 0-1.42.59L7.17 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-8 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm0-5.2a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z"/>
+            </svg>
+            Invite code
+          </label>
+          <div class="input-box">
+            <input type="text" id="regInviteCode" class="text-input" placeholder="Please enter the invitation code (optional)" />
+          </div>
+        </div>
+
+        <!-- Optional Email (for Email login) -->
+        <div class="field-group">
+          <label class="field-label" for="regEmail">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            Email (optional, for email login)
+          </label>
+          <div class="input-box">
+            <input type="email" id="regEmail" class="text-input" placeholder="you@example.com (optional)" autocomplete="email" />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="actions-stack">
+          <button type="submit" id="registerSubmitBtn" class="btn-primary">Register</button>
+        </div>
+      </form>
+
+      <div class="switch-line">
+        Already have an account?
+        <button type="button" id="goToLoginBtn">Log in</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         VIEW 2: LOGIN (Phone + Email tabs)
+         =================================================== -->
+    <section id="loginView" class="view">
+      <div class="intro-block">
+        <h1 class="intro-title">Log in</h1>
+        <p class="intro-subtitle">
+          Please log in with your phone number or email<br />
+          If you forget your password, please contact customer service
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabPhone" data-tab="phone">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <rect x="8" y="4" width="8" height="14" rx="1" fill="#182252"></rect>
+            <circle cx="12" cy="20" r="1" fill="#182252"></circle>
+          </svg>
+          Phone Number
+        </button>
+
+        <button type="button" class="auth-tab" id="tabEmail" data-tab="email">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          Email
+        </button>
+      </div>
+
+      <form id="loginForm" class="form-body" novalidate onsubmit="return false;">
+        <!-- Phone login block -->
+        <div id="loginPhoneBlock" class="field-group">
+          <label class="field-label" for="loginPhone">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+              <rect x="8" y="4" width="8" height="14" rx="1" fill="#182252"></rect>
+              <circle cx="12" cy="20" r="1" fill="#182252"></circle>
+            </svg>
+            Phone number
+          </label>
+          <div class="phone-row">
+            <div class="country-select-wrap">
+              <select class="country-select" id="loginCountryCode" aria-label="Country code">
+                <option value="+91" selected>+91</option>
+              </select>
+              <svg class="country-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="input-box" style="flex:1;">
+              <input type="tel" id="loginPhone" class="text-input" placeholder="Please enter the phone number" maxlength="10" inputmode="numeric" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Email login block -->
+        <div id="loginEmailBlock" class="field-group" style="display:none;">
+          <label class="field-label" for="loginEmail">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            Mail
+          </label>
+          <div class="input-box">
+            <input type="email" id="loginEmail" class="text-input" placeholder="please input your email" autocomplete="email" />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="field-group">
+          <label class="field-label" for="loginPassword">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 8h-1V6a4 4 0 0 0-8 0h2a2 2 0 0 1 4 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-4 7a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/>
+            </svg>
+            Password
+          </label>
+          <div class="input-box">
+            <input type="password" id="loginPassword" class="text-input" placeholder="Password" autocomplete="current-password" />
+            <button type="button" class="eye-btn" data-toggle-password="loginPassword" aria-label="Show password">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C7 20 2.73 16.11 1 12c.74-1.76 1.93-3.36 3.42-4.62"></path>
+                <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.89 11 8a11.05 11.05 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember & Forgot -->
+        <div class="meta-row">
+          <div class="remember-wrap" id="rememberWrap">
+            <div class="remember-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <span>Remember password</span>
+          </div>
+          <button type="button" class="forgot-link" id="forgotPasswordBtn">Forgot password?</button>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions-stack">
+          <button type="submit" id="loginSubmitBtn" class="btn-primary" disabled>Log in</button>
+          <button type="button" id="goToRegisterBtn" class="btn-outline">Register</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Floating support button -->
+    <button type="button" class="support-float" id="supportFloatBtn" aria-label="Customer Support">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" fill="#eaf4ff"/>
+        <circle cx="9.5" cy="11" r="1.5" fill="#1565c0"/>
+        <circle cx="14.5" cy="11" r="1.5" fill="#1565c0"/>
+        <path d="M8.5 15c1 1.1 2.2 1.6 3.5 1.6s2.5-.5 3.5-1.6" stroke="#1565c0" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       INLINED connect.js (same keys + same hash as external file)
+       Koi external file nahi -> Chrome me bhi 100% chalega
+       ========================================================= -->
+  <script>
+    (function (global) {
+      'use strict';
+
+      const KEYS = {
+        USERS: 'satrang_users_v1',
+        SESSION: 'satrang_session_v1',
+        TRANSACTIONS: 'satrang_transactions_v1',
+        BETS: 'satrang_bets_v1',
+        SETTINGS: 'satrang_settings_v1'
+      };
+
+      /* ---------- Safe Storage ---------- */
+      const memoryStore = {};
+      let storageAvailable = false;
+      try {
+        const testKey = '__satrang_test__';
+        localStorage.setItem(testKey, '1');
+        localStorage.removeItem(testKey);
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+      }
+
+      const SafeStorage = {
+        get: function (key) {
+          try { if (storageAvailable) return localStorage.getItem(key); } catch (e) {}
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        },
+        set: function (key, value) {
+          try { if (storageAvailable) { localStorage.setItem(key, value); return true; } } catch (e) {}
+          memoryStore[key] = String(value);
+          return true;
+        },
+        remove: function (key) {
+          try { if (storageAvailable) { localStorage.removeItem(key); return; } } catch (e) {}
+          delete memoryStore[key];
+        }
+      };
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = SafeStorage.get(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+
+      function writeJSON(key, value) {
+        try { return SafeStorage.set(key, JSON.stringify(value)); } catch (e) { return false; }
+      }
+
+      /* ---------- Password Hash (external connect.js ke same) ---------- */
+      function hashPassword(password) {
+        const salt = 'satrang_salt_2026';
+        const str = salt + '::' + password;
+        let h1 = 0xdeadbeef ^ str.length;
+        let h2 = 0x41c6ce57 ^ str.length;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+      }
+
+      /* ---------- Phone Normalize ---------- */
+      function normalizePhone(input) {
+        let digits = String(input || '').replace(/\D/g, '');
+        if (digits.length === 12 && digits.slice(0, 2) === '91') digits = digits.slice(2);
+        if (digits.length > 10) digits = digits.slice(-10);
+        return digits;
+      }
+
+      /* ---------- DB Init ---------- */
+      function initDB() {
+        try {
+          if (!SafeStorage.get(KEYS.USERS)) writeJSON(KEYS.USERS, []);
+          if (!SafeStorage.get(KEYS.TRANSACTIONS)) writeJSON(KEYS.TRANSACTIONS, []);
+          if (!SafeStorage.get(KEYS.BETS)) writeJSON(KEYS.BETS, []);
+          if (!SafeStorage.get(KEYS.SETTINGS)) {
+            writeJSON(KEYS.SETTINGS, { siteName: 'Satrang', currency: '₹', minBet: 10 });
+          }
+        } catch (e) {}
+      }
+
+      function sanitizeUser(u) {
+        return {
+          id: u.id,
+          phone: u.phone,
+          email: u.email || '',
+          inviteCode: u.inviteCode || '',
+          balance: Number(u.balance || 0),
+          createdAt: u.createdAt
+        };
+      }
+
+      /* ---------- Auth ---------- */
+      const Auth = {
+        register: function ({ phone, email, password, inviteCode }) {
+          return new Promise(function (resolve, reject) {
+            const cleanPhone = normalizePhone(phone);
+            const cleanEmail = String(email || '').trim().toLowerCase();
+
+            if (cleanPhone.length !== 10) {
+              return reject(new Error('Please enter a valid 10-digit phone number'));
+            }
+            if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+              return reject(new Error('Please enter a valid email address'));
+            }
+            if (!password || password.length < 6) {
+              return reject(new Error('Password must be at least 6 characters'));
+            }
+
+            const users = readJSON(KEYS.USERS, []);
+            if (users.find(function (u) { return u.phone === cleanPhone; })) {
+              return reject(new Error('This phone number is already registered'));
+            }
+            if (cleanEmail && users.find(function (u) { return u.email && u.email.toLowerCase() === cleanEmail; })) {
+              return reject(new Error('This email is already registered'));
+            }
+
+            const newUser = {
+              id: 'usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+              phone: cleanPhone,
+              email: cleanEmail,
+              passwordHash: hashPassword(password),
+              inviteCode: String(inviteCode || '').trim(),
+              balance: 0,
+              createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            writeJSON(KEYS.USERS, users);
+
+            writeJSON(KEYS.SESSION, {
+              userId: newUser.id,
+              remember: true,
+              loginAt: new Date().toISOString()
+            });
+
+            resolve({ success: true, user: sanitizeUser(newUser) });
+          });
+        },
+
+        login: function ({ method, identifier, password, remember }) {
+          return new Promise(function (resolve, reject) {
+            const users = readJSON(KEYS.USERS, []);
+            const cleanId = String(identifier || '').trim();
+
+            if (!cleanId || !password) {
+              return reject(new Error('Please fill all required fields'));
+            }
+
+            let user = null;
+            if (method === 'email') {
+              user = users.find(function (u) {
+                return u.email && u.email.toLowerCase() === cleanId.toLowerCase();
+              });
+            } else {
+              const p = normalizePhone(cleanId);
+              user = users.find(function (u) { return u.phone === p; });
+            }
+
+            if (!user) {
+              return reject(new Error('Account not found. Please register first.'));
+            }
+            if (user.passwordHash !== hashPassword(password)) {
+              return reject(new Error('Incorrect password'));
+            }
+
+            writeJSON(KEYS.SESSION, {
+              userId: user.id,
+              remember: !!remember,
+              loginAt: new Date().toISOString()
+            });
+
+            resolve({ success: true, user: sanitizeUser(user) });
+          });
+        },
+
+        logout: function () {
+          SafeStorage.remove(KEYS.SESSION);
+        },
+
+        getSession: function () {
+          return readJSON(KEYS.SESSION, null);
+        },
+
+        getCurrentUser: function () {
+          const session = readJSON(KEYS.SESSION, null);
+          if (!session || !session.userId) return null;
+          const users = readJSON(KEYS.USERS, []);
+          const user = users.find(function (u) { return u.id === session.userId; });
+          return user ? sanitizeUser(user) : null;
+        },
+
+        isLoggedIn: function () {
+          return !!Auth.getCurrentUser();
+        },
+
+        requireAuth: function (redirectTo) {
+          if (!Auth.isLoggedIn()) {
+            window.location.href = redirectTo || 'registration.html';
+            return false;
+          }
+          return true;
+        }
+      };
+
+      /* ---------- Wallet ---------- */
+      const Wallet = {
+        getBalance: function () {
+          const user = Auth.getCurrentUser();
+          return user ? Number(user.balance || 0) : 0;
+        },
+        updateBalance: function (newBalance) {
+          const session = Auth.getSession();
+          if (!session) return false;
+          const users = readJSON(KEYS.USERS, []);
+          const idx = users.findIndex(function (u) { return u.id === session.userId; });
+          if (idx === -1) return false;
+          users[idx].balance = Number(newBalance);
+          writeJSON(KEYS.USERS, users);
+          return true;
+        },
+        addTransaction: function (tx) {
+          const list = readJSON(KEYS.TRANSACTIONS, []);
+          const item = Object.assign({ id: 'tx_' + Date.now(), createdAt: new Date().toISOString() }, tx);
+          list.unshift(item);
+          writeJSON(KEYS.TRANSACTIONS, list);
+        },
+        getTransactions: function () {
+          const user = Auth.getCurrentUser();
+          if (!user) return [];
+          return readJSON(KEYS.TRANSACTIONS, []).filter(function (t) { return t.userId === user.id; });
+        }
+      };
+
+      /* ---------- Toast ---------- */
+      function showToast(message, type) {
+        type = type || 'info';
+        try {
+          let container = document.getElementById('satrang-toast-container');
+          if (!container) {
+            container = document.createElement('div');
+            container.id = 'satrang-toast-container';
+            container.style.cssText = 'position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;width:90%;max-width:380px;pointer-events:none;';
+            document.body.appendChild(container);
+          }
+
+          const toast = document.createElement('div');
+          const bg = type === 'error'
+            ? 'linear-gradient(135deg,#ff4d6d,#c9184a)'
+            : type === 'success'
+            ? 'linear-gradient(135deg,#22c55e,#15803d)'
+            : 'linear-gradient(135deg,#2563eb,#1d4ed8)';
+
+          toast.style.cssText = 'background:' + bg + ';color:#fff;padding:12px 16px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center;animation:toastIn .25s ease;pointer-events:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;';
+          toast.textContent = message;
+          container.appendChild(toast);
+
+          setTimeout(function () {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(-10px)';
+            toast.style.transition = 'all .25s ease';
+            setTimeout(function () { toast.remove(); }, 260);
+          }, 2800);
+        } catch (e) {
+          alert(message);
+        }
+      }
+
+      function formatCurrency(amount) {
+        const num = Number(amount || 0);
+        return '₹' + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      /* ---------- Export FIRST, then init ---------- */
+      global.Connect = {
+        Auth: Auth,
+        Wallet: Wallet,
+        showToast: showToast,
+        formatCurrency: formatCurrency,
+        KEYS: KEYS,
+        isStoragePersistent: function () { return storageAvailable; }
+      };
+
+      initDB();
+    })(window);
+  </script>
+
+  <!-- =========================================================
+       MAIN SCRIPT (Register + Login + All Interactions)
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const C = window.Connect;
+      if (!C) {
+        document.body.innerHTML =
+          '<div style="padding:30px;color:#fff;background:#121a42;min-height:100vh;font-family:sans-serif;text-align:center;">' +
+          '<h2 style="color:#ff6b81;">Script load error</h2>' +
+          '<p style="margin-top:10px;color:#cbd5ff;">Page refresh karke dobara try karo.</p>' +
+          '</div>';
+        return;
+      }
+
+      const $ = function (id) { return document.getElementById(id); };
+
+      /* ---------- Remember password storage ---------- */
+      const REMEMBER_KEY = 'satrang_remember_v1';
+      function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function safeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+      /* ---------- Elements ---------- */
+      const registerView = $('registerView');
+      const loginView = $('loginView');
+      const goToLoginBtn = $('goToLoginBtn');
+      const goToRegisterBtn = $('goToRegisterBtn');
+      const backBtn = $('backBtn');
+
+      const registerForm = $('registerForm');
+      const regPhone = $('regPhone');
+      const regPassword = $('regPassword');
+      const regConfirmPassword = $('regConfirmPassword');
+      const regInviteCode = $('regInviteCode');
+      const regEmail = $('regEmail');
+      const registerSubmitBtn = $('registerSubmitBtn');
+
+      const loginForm = $('loginForm');
+      const loginPhone = $('loginPhone');
+      const loginEmail = $('loginEmail');
+      const loginPassword = $('loginPassword');
+      const loginSubmitBtn = $('loginSubmitBtn');
+      const tabPhone = $('tabPhone');
+      const tabEmail = $('tabEmail');
+      const loginPhoneBlock = $('loginPhoneBlock');
+      const loginEmailBlock = $('loginEmailBlock');
+      const rememberWrap = $('rememberWrap');
+
+      const loggedBar = $('loggedBar');
+      const loggedBarText = $('loggedBarText');
+      const continueHomeBtn = $('continueHomeBtn');
+      const forgotPasswordBtn = $('forgotPasswordBtn');
+      const supportFloatBtn = $('supportFloatBtn');
+
+      let activeLoginTab = 'phone';
+      let registerBusy = false;
+      let loginBusy = false;
+
+      /* ---------- View Switching ---------- */
+      function showLoginView() {
+        registerView.classList.remove('active');
+        loginView.classList.add('active');
+        updateLoginButtonState();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+
+      function showRegisterView() {
+        loginView.classList.remove('active');
+        registerView.classList.add('active');
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+
+      goToLoginBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        showLoginView();
+      });
+
+      goToRegisterBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        showRegisterView();
+      });
+
+      backBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (loginView.classList.contains('active')) {
+          showRegisterView();
+        } else {
+          try {
+            if (window.history.length > 1) window.history.back();
+          } catch (err) {}
+        }
+      });
+
+      continueHomeBtn.addEventListener('click', function () {
+        window.location.href = 'home.html';
+      });
+
+      /* ---------- Password Visibility Toggle ---------- */
+      document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const targetId = btn.getAttribute('data-toggle-password');
+          const input = $(targetId);
+          if (!input) return;
+
+          if (input.type === 'password') {
+            input.type = 'text';
+            btn.innerHTML =
+              '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
+              '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>' +
+              '<circle cx="12" cy="12" r="3"></circle>' +
+              '</svg>';
+          } else {
+            input.type = 'password';
+            btn.innerHTML =
+              '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
+              '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C7 20 2.73 16.11 1 12c.74-1.76 1.93-3.36 3.42-4.62"></path>' +
+              '<path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.89 11 8a11.05 11.05 0 0 1-2.16 3.19"></path>' +
+              '<line x1="1" y1="1" x2="23" y2="23"></line>' +
+              '</svg>';
+          }
+        });
+      });
+
+      /* ---------- Numeric-only phone inputs ---------- */
+      [regPhone, loginPhone].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', function () {
+          el.value = el.value.replace(/\D/g, '').slice(0, 10);
+          if (el === loginPhone) updateLoginButtonState();
+        });
+      });
+
+      /* ---------- Register Submit ---------- */
+      registerForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (registerBusy) return;
+
+        const phone = regPhone.value.trim();
+        const email = regEmail.value.trim().toLowerCase();
+        const password = regPassword.value;
+        const confirm = regConfirmPassword.value;
+        const inviteCode = regInviteCode.value.trim();
+
+        if (phone.length !== 10) {
+          C.showToast('Please enter a valid 10-digit phone number', 'error');
+          regPhone.focus();
+          return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          C.showToast('Please enter a valid email address', 'error');
+          regEmail.focus();
+          return;
+        }
+        if (password.length < 6) {
+          C.showToast('Password must be at least 6 characters', 'error');
+          regPassword.focus();
+          return;
+        }
+        if (password !== confirm) {
+          C.showToast('Passwords do not match', 'error');
+          regConfirmPassword.focus();
+          return;
+        }
+
+        registerBusy = true;
+        registerSubmitBtn.disabled = true;
+
+        try {
+          await C.Auth.register({ phone: phone, email: email, password: password, inviteCode: inviteCode });
+          C.showToast('Registration successful! Redirecting to home...', 'success');
+          setTimeout(function () {
+            window.location.href = 'home.html';
+          }, 850);
+        } catch (err) {
+          registerBusy = false;
+          registerSubmitBtn.disabled = false;
+          const msg = (err && err.message) ? err.message : 'Registration failed';
+          C.showToast(msg, 'error');
+
+          if (/already registered/i.test(msg)) {
+            // Seedha login par le jao aur phone prefill kar do
+            setLoginTab('phone');
+            loginPhone.value = phone;
+            loginPassword.value = '';
+            updateLoginButtonState();
+            showLoginView();
+            setTimeout(function () { try { loginPassword.focus(); } catch (e2) {} }, 150);
+          }
+        }
+      });
+
+      /* ---------- Login Tabs ---------- */
+      function setLoginTab(tab) {
+        activeLoginTab = tab;
+        if (tab === 'phone') {
+          tabPhone.classList.add('active');
+          tabEmail.classList.remove('active');
+          loginPhoneBlock.style.display = 'flex';
+          loginEmailBlock.style.display = 'none';
+        } else {
+          tabEmail.classList.add('active');
+          tabPhone.classList.remove('active');
+          loginPhoneBlock.style.display = 'none';
+          loginEmailBlock.style.display = 'flex';
+        }
+        updateLoginButtonState();
+      }
+
+      tabPhone.addEventListener('click', function (e) {
+        e.preventDefault();
+        setLoginTab('phone');
+      });
+
+      tabEmail.addEventListener('click', function (e) {
+        e.preventDefault();
+        setLoginTab('email');
+      });
+
+      /* ---------- Remember password toggle ---------- */
+      rememberWrap.addEventListener('click', function () {
+        rememberWrap.classList.toggle('checked');
+      });
+
+      forgotPasswordBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        C.showToast('Please contact customer service to reset password', 'info');
+      });
+
+      supportFloatBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        C.showToast('Customer Service: Contact support', 'info');
+      });
+
+      /* ---------- Login Button State ---------- */
+      function updateLoginButtonState() {
+        if (!loginSubmitBtn) return;
+        const idVal = activeLoginTab === 'phone'
+          ? loginPhone.value.trim()
+          : loginEmail.value.trim();
+        const passVal = loginPassword.value.trim();
+        loginSubmitBtn.disabled = !(idVal && passVal) || loginBusy;
+      }
+
+      [loginPhone, loginEmail, loginPassword].forEach(function (el) {
+        el.addEventListener('input', updateLoginButtonState);
+      });
+
+      /* ---------- Login Submit ---------- */
+      loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (loginBusy) return;
+
+        const identifier = activeLoginTab === 'phone'
+          ? loginPhone.value.trim()
+          : loginEmail.value.trim();
+        const password = loginPassword.value;
+        const remember = rememberWrap.classList.contains('checked');
+
+        if (!identifier) {
+          C.showToast(activeLoginTab === 'phone' ? 'Please enter phone number' : 'Please enter email', 'error');
+          return;
+        }
+        if (activeLoginTab === 'phone' && identifier.replace(/\D/g, '').length !== 10) {
+          C.showToast('Please enter a valid 10-digit phone number', 'error');
+          loginPhone.focus();
+          return;
+        }
+        if (activeLoginTab === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)) {
+          C.showToast('Please enter a valid email address', 'error');
+          loginEmail.focus();
+          return;
+        }
+        if (!password) {
+          C.showToast('Please enter password', 'error');
+          loginPassword.focus();
+          return;
+        }
+
+        loginBusy = true;
+        loginSubmitBtn.disabled = true;
+
+        try {
+          await C.Auth.login({
+            method: activeLoginTab,
+            identifier: identifier,
+            password: password,
+            remember: remember
+          });
+
+          // Remember password save/clear
+          if (remember) {
+            safeSet(REMEMBER_KEY, JSON.stringify({
+              method: activeLoginTab,
+              identifier: identifier,
+              password: password
+            }));
+          } else {
+            safeDel(REMEMBER_KEY);
+          }
+
+          C.showToast('Login successful! Redirecting to home...', 'success');
+          setTimeout(function () {
+            window.location.href = 'home.html';
+          }, 750);
+        } catch (err) {
+          loginBusy = false;
+          loginSubmitBtn.disabled = false;
+          updateLoginButtonState();
+          C.showToast((err && err.message) ? err.message : 'Login failed', 'error');
+        }
+      });
+
+      /* ---------- Init: Remembered creds + Logged-in bar ---------- */
+      function initRemembered() {
+        try {
+          const raw = safeGet(REMEMBER_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (!data || !data.identifier) return;
+
+          if (data.method === 'email') {
+            setLoginTab('email');
+            loginEmail.value = data.identifier;
+          } else {
+            setLoginTab('phone');
+            loginPhone.value = String(data.identifier).replace(/\D/g, '').slice(0, 10);
+          }
+          loginPassword.value = data.password || '';
+          rememberWrap.classList.add('checked');
+          updateLoginButtonState();
+        } catch (e) {}
+      }
+
+      function initLoggedInBar() {
+        try {
+          const user = C.Auth.getCurrentUser();
+          if (user) {
+            loggedBar.style.display = 'flex';
+            loggedBarText.textContent = 'Logged in as +91 ' + user.phone;
+          } else {
+            loggedBar.style.display = 'none';
+          }
+        } catch (e) {}
+      }
+
+      setLoginTab('phone');
+      initRemembered();
+      initLoggedInBar();
+    })();
+  </script>
+</body>
+</html>

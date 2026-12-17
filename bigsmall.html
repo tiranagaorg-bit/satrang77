@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Satrang - WinGo (BigSmall)</title>
+  <style>
+    :root {
+      --bg-outer: #060b22;
+      --bg-page: #1c2762;
+      --bg-header: #1e2b68;
+      --bg-card: #22316e;
+      --bg-card-soft: #2a3c82;
+      --bg-dark: #182355;
+      --text-white: #ffffff;
+      --text-soft: #c7d4ff;
+      --text-muted: #8fa2de;
+      --accent-blue: #1ea2ff;
+      --accent-blue-2: #2f8fff;
+      --green-main: #22b14c;
+      --violet-main: #9b30ff;
+      --red-main: #e53935;
+      --orange-big: #d98a2b;
+      --blue-small: #4a9be8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-outer);
+      color: var(--text-white);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #1e2b68 0%, #1b265e 45%, #172055 100%);
+      position: relative;
+      padding-bottom: 36px;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.78);
+      overflow-x: hidden;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 56px;
+      background: linear-gradient(180deg, #22306e 0%, #1c2860 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .header-back-btn {
+      position: absolute;
+      left: 8px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 27px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-logo .logo-s {
+      background: linear-gradient(135deg, #5ee7ff 0%, #2f9bff 55%, #ffffff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 31px;
+      font-weight: 900;
+      padding-right: 2px;
+    }
+
+    .brand-logo .logo-rest {
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(47, 155, 255, 0.35);
+    }
+
+    .brand-logo .sparkle {
+      color: #ffd166;
+      font-size: 13px;
+      margin-left: -1px;
+      transform: translateY(-8px);
+      font-style: normal;
+    }
+
+    .header-right-icons {
+      position: absolute;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #b9cdf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* ================= WALLET CARD ================= */
+    .wallet-card-wrap {
+      padding: 12px 12px 0;
+    }
+
+    .wallet-card {
+      position: relative;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2b3f8f 0%, #26377c 55%, #20306d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 16px 16px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .wallet-card::before {
+      content: '';
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110, 170, 255, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .wallet-amount-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px auto 4px;
+    }
+
+    .wallet-amount-text {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .wallet-refresh-btn {
+      background: transparent;
+      border: none;
+      color: #b8d2ff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .wallet-label-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #c5d5ff;
+      margin-bottom: 14px;
+    }
+
+    .wallet-label-row svg {
+      width: 18px;
+      height: 18px;
+      color: #4aa8ff;
+    }
+
+    .wallet-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 0 6px;
+    }
+
+    .wallet-withdraw-btn {
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(180deg, #ef5350 0%, #d32f2f 100%);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(211, 47, 47, 0.45);
+    }
+
+    .wallet-deposit-btn {
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(180deg, #35c65d 0%, #239d45 100%);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(35, 157, 69, 0.45);
+    }
+
+    /* ================= NOTICE BAR ================= */
+    .notice-bar {
+      margin: 12px 12px 0;
+      padding: 6px 8px 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30, 44, 98, 0.6);
+      border-radius: 999px;
+    }
+
+    .notice-speaker {
+      color: #58a8ff;
+      flex-shrink: 0;
+      display: flex;
+    }
+
+    .notice-marquee {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .notice-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 16s linear infinite;
+      font-size: 12px;
+      color: #d6e2ff;
+    }
+
+    .notice-detail-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #2f9bff, #1d72e8);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ================= 4 PERIOD TABS ================= */
+    .period-tabs-wrap {
+      margin: 12px 12px 0;
+      background: #1d2c66;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .period-tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 8px 4px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: #9bb0e8;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .period-tab-btn.active {
+      background: linear-gradient(180deg, #31a8ff 0%, #1c84e8 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 162, 255, 0.45);
+    }
+
+    .period-clock-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #4289d8 0%, #23559e 72%, #153975 100%);
+      border: 2px solid rgba(160, 215, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    .period-tab-btn.active .period-clock-circle {
+      background: radial-gradient(circle, #63c3ff 0%, #297bd4 72%, #1652a0 100%);
+      border-color: #ffffff;
+    }
+
+    .period-tab-label {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    /* ================= DRAW INFO CARD ================= */
+    .draw-card {
+      position: relative;
+      margin: 12px 12px 0;
+      background: #324896;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .draw-left-pane {
+      padding: 11px 10px 11px 12px;
+      border-right: 1.5px dashed rgba(255, 255, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .how-to-play-pill {
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      width: 92%;
+    }
+
+    .draw-current-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #eaf2ff;
+      margin-top: 2px;
+    }
+
+    .draw-balls-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mini-result-ball {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+      border: 1.5px solid #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .draw-right-pane {
+      padding: 11px 10px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .time-remaining-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #eaf2ff;
+    }
+
+    .flip-timer-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .flip-digit-box {
+      width: 24px;
+      height: 29px;
+      border-radius: 5px;
+      background: #172254;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .flip-colon {
+      font-size: 17px;
+      font-weight: 800;
+      color: #dbe7ff;
+      margin: 0 1px;
+    }
+
+    .period-number-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+      margin-top: 2px;
+    }
+
+    /* ================= BETTING PANEL ================= */
+    .bet-panel {
+      margin: 12px 12px 0;
+      background: #22316e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .color-buttons-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .color-btn {
+      height: 42px;
+      border-radius: 8px;
+      border: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .color-btn:active {
+      transform: scale(0.96);
+      filter: brightness(1.08);
+    }
+
+    .btn-green { background: linear-gradient(180deg, #2bbf5a 0%, #1c9644 100%); }
+    .btn-violet { background: linear-gradient(180deg, #a640ff 0%, #7f1fd6 100%); }
+    .btn-red { background: linear-gradient(180deg, #e64340 0%, #c62828 100%); }
+
+    /* 0-9 Number Balls Grid */
+    .numbers-grid {
+      background: #1a275e;
+      border-radius: 11px;
+      padding: 12px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px 8px;
+      justify-items: center;
+    }
+
+    .number-ball {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .number-ball:active {
+      transform: scale(0.92);
+    }
+
+    .number-ball .inner-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Ball color styles matching screenshot */
+    .ball-green {
+      background: radial-gradient(circle at 30% 30%, #63e28d 0%, #23a64f 65%, #146b31 100%);
+      border: 2px solid #a8f7c0;
+    }
+    .ball-green .inner-circle { color: #1b8f43; }
+
+    .ball-red {
+      background: radial-gradient(circle at 30% 30%, #ff7a75 0%, #e53935 65%, #8e1818 100%);
+      border: 2px solid #ffb5b2;
+    }
+    .ball-red .inner-circle { color: #d32f2f; }
+
+    .ball-violet-green {
+      background: conic-gradient(from 30deg, #9b30ff 0deg 180deg, #28b856 180deg 360deg);
+      border: 2px solid #e5c7ff;
+    }
+    .ball-violet-green .inner-circle { color: #9b30ff; }
+
+    .ball-violet-red {
+      background: conic-gradient(from 30deg, #9b30ff 0deg 180deg, #e53935 180deg 360deg);
+      border: 2px solid #f5c7ff;
+    }
+    .ball-violet-red .inner-circle { color: #9b30ff; }
+
+    /* Multiplier Row */
+    .multiplier-row {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .mult-pill {
+      height: 30px;
+      border-radius: 7px;
+      background: #1b2861;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #c7d6ff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mult-pill.random-pill {
+      border-color: rgba(240, 90, 106, 0.55);
+      color: #e56575;
+    }
+
+    .mult-pill.active {
+      background: linear-gradient(180deg, #2bbf5a 0%, #1c9644 100%);
+      border-color: #8ff0ae;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(43, 191, 90, 0.4);
+    }
+
+    /* Big / Small Split Pill */
+    .big-small-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 40px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .big-btn {
+      border: none;
+      background: linear-gradient(180deg, #e0962c 0%, #c47a15 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .small-btn {
+      border: none;
+      background: linear-gradient(180deg, #52a6f5 0%, #3484d6 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .big-btn:active, .small-btn:active {
+      filter: brightness(1.08);
+    }
+
+    /* ================= SUB TABS (History / Chart / Strategy) ================= */
+    .sub-tabs-row {
+      margin: 12px 12px 0;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-tabs-row::-webkit-scrollbar { display: none; }
+
+    .sub-tab-btn {
+      flex: 1 0 30%;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #1c2962;
+      color: #8fa2de;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sub-tab-btn.active {
+      background: linear-gradient(180deg, #31a8ff 0%, #1c84e8 100%);
+      color: #ffffff;
+      border-color: #8fd2ff;
+      box-shadow: 0 3px 10px rgba(30, 162, 255, 0.35);
+    }
+
+    /* ================= GAME HISTORY TABLE ================= */
+    .history-card {
+      margin: 10px 12px 0;
+      background: #22316e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .history-head-row {
+      display: grid;
+      grid-template-columns: 1.65fr 0.85fr 0.9fr 0.65fr;
+      padding: 11px 10px;
+      background: #2b3d86;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #dbe6ff;
+      text-align: center;
+    }
+
+    .history-row {
+      display: grid;
+      grid-template-columns: 1.65fr 0.85fr 0.9fr 0.65fr;
+      align-items: center;
+      padding: 11px 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+      color: #e4edff;
+      text-align: center;
+    }
+
+    .history-period {
+      font-size: 12.5px;
+      color: #d6e2ff;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .history-num {
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .num-red { color: #e53935; }
+    .num-green { color: #22c55e; }
+    .history-bigsmall {
+      font-size: 12.5px;
+      color: #d6e2ff;
+    }
+
+    .history-color-dots {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .c-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .c-dot.green { background: #22c55e; }
+    .c-dot.red { background: #e53935; }
+    .c-dot.violet { background: #e040fb; }
+
+    .pagination-row {
+      margin: 12px 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding-bottom: 8px;
+    }
+
+    .page-arrow-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 7px;
+      border: none;
+      background: #293b84;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-arrow-btn.next {
+      background: linear-gradient(180deg, #2f9bff, #1c76d8);
+    }
+
+    .page-arrow-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .page-count-text {
+      font-size: 13.5px;
+      color: #b9caf5;
+    }
+
+    /* ================= HOW TO PLAY MODAL (Screenshots 1 & 2) ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 28, 0.8);
+      backdrop-filter: blur(2px);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .howto-modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: #1d1f2b;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: popIn 0.2s ease;
+    }
+
+    .howto-head {
+      background: linear-gradient(180deg, #4fb0ff 0%, #3896f0 100%);
+      padding: 13px 14px;
+      text-align: center;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .howto-body {
+      padding: 15px 15px 10px;
+      color: #e6ecff;
+      font-size: 13.5px;
+      line-height: 1.5;
+      max-height: 350px;
+      overflow-y: auto;
+      user-select: text;
+    }
+
+    .howto-body p {
+      margin-bottom: 11px;
+    }
+
+    .howto-close-wrap {
+      padding: 8px 0 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .howto-close-btn {
+      width: 170px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #52afff, #2d8ff0);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= BET SLIP BOTTOM SHEET (Screenshots 9 & 10) ================= */
+    .bet-sheet-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 22, 0.55);
+      z-index: 260;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bet-sheet-overlay.open {
+      display: flex;
+    }
+
+    .bet-sheet-panel {
+      width: 100%;
+      max-width: 460px;
+      background: #243372;
+      border-radius: 18px 18px 0 0;
+      overflow: hidden;
+      box-shadow: 0 -12px 38px rgba(0, 0, 0, 0.8);
+      animation: slideUp 0.22s ease;
+    }
+
+    .sheet-header-ribbon {
+      position: relative;
+      padding: 12px 14px 26px;
+      text-align: center;
+      background: linear-gradient(180deg, #4aa8ff 0%, #2d85e8 100%);
+    }
+
+    .sheet-header-ribbon.ribbon-orange {
+      background: linear-gradient(180deg, #e59b35 0%, #c97b14 100%);
+    }
+
+    .sheet-header-ribbon.ribbon-green {
+      background: linear-gradient(180deg, #2bbf5a 0%, #1b9042 100%);
+    }
+
+    .sheet-header-ribbon.ribbon-violet {
+      background: linear-gradient(180deg, #9b30ff 0%, #7518d4 100%);
+    }
+
+    .sheet-header-ribbon.ribbon-red {
+      background: linear-gradient(180deg, #e64340 0%, #c62828 100%);
+    }
+
+    .sheet-header-ribbon::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -16px;
+      transform: translateX(-50%);
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 16px solid inherit;
+      border-top-color: inherit;
+    }
+
+    .sheet-period-label {
+      font-size: 13.5px;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .sheet-select-pill {
+      width: 86%;
+      margin: 0 auto;
+      height: 32px;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #16214e;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-body {
+      padding: 20px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #243372;
+    }
+
+    .sheet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sheet-row-label {
+      font-size: 15.5px;
+      color: #eef3ff;
+      font-weight: 500;
+    }
+
+    .bal-quick-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .bal-quick-pill {
+      min-width: 44px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: none;
+      background: #31468f;
+      color: #dce7ff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bal-quick-pill.active {
+      background: #4aa8ff;
+      color: #fff;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: none;
+      background: #4aa8ff;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-input {
+      width: 82px;
+      height: 32px;
+      border-radius: 6px;
+      background: #1b2861;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .sheet-mult-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      padding-left: 72px;
+    }
+
+    .sheet-mult-pill {
+      height: 30px;
+      border-radius: 7px;
+      border: none;
+      background: #31468f;
+      color: #cfdcff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-mult-pill.active {
+      background: #4aa8ff;
+      color: #ffffff;
+    }
+
+    .agree-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #d6e2ff;
+      cursor: pointer;
+    }
+
+    .agree-check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4aa8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .agree-row .rules-link {
+      color: #f05a6a;
+      font-weight: 600;
+    }
+
+    .sheet-bottom-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .sheet-cancel-btn {
+      height: 48px;
+      border: none;
+      background: #2a3d85;
+      color: #dce6ff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sheet-confirm-btn {
+      height: 48px;
+      border: none;
+      background: #4aa8ff;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-confirm-btn.orange { background: #e59b35; }
+    .sheet-confirm-btn.green { background: #22b14c; }
+    .sheet-confirm-btn.violet { background: #9b30ff; }
+    .sheet-confirm-btn.red { background: #e53935; }
+
+    /* ================= LAST 5 SECONDS COUNTDOWN OVERLAY (Screenshot 11) ================= */
+    .countdown5-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 320;
+      background: rgba(8, 12, 32, 0.62);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .countdown5-overlay.open {
+      display: flex;
+    }
+
+    .countdown5-digits-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .countdown5-box {
+      width: 118px;
+      height: 210px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #2c428f 0%, #1e2f70 100%);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 128px;
+      font-weight: 900;
+      color: #58b4ff;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      animation: countPulse 0.45s ease;
+    }
+
+    /* ================= RESULT ANNOUNCE POPUP ================= */
+    .result-popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 340;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 10, 26, 0.6);
+      padding: 18px;
+    }
+
+    .result-popup-overlay.open {
+      display: flex;
+    }
+
+    .result-popup-box {
+      width: 100%;
+      max-width: 300px;
+      background: #243473;
+      border-radius: 16px;
+      border: 2px solid #58b4ff;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      animation: popIn 0.22s ease;
+    }
+
+    .result-popup-box h3 {
+      font-size: 17px;
+      color: #ffe082;
+      margin-bottom: 10px;
+    }
+
+    .result-big-ball {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 24px rgba(47, 155, 255, 0.55);
+    }
+
+    .result-summary-line {
+      font-size: 14px;
+      color: #dce6ff;
+      margin-bottom: 8px;
+    }
+
+    .result-win-line {
+      font-size: 16px;
+      font-weight: 800;
+      color: #35d07f;
+      margin-bottom: 12px;
+    }
+
+    .result-close-btn {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #2f9bff, #1c76d8);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Floating right lightning & support icons */
+    .float-lightning {
+      position: fixed;
+      right: max(12px, calc(50% - 212px));
+      bottom: 82px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe082 0%, #ff9800 70%, #e65100 100%);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 88;
+    }
+
+    .float-lightning .badge-num {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4aa8ff;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #fff;
+    }
+
+    .support-float {
+      position: fixed;
+      right: max(12px, calc(50% - 212px));
+      bottom: 24px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3ea8ff, #1565c0);
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 85;
+    }
+
+    #satrang-toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 90%;
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes countPulse {
+      0% { transform: scale(1.25); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="top-header">
+      <button type="button" class="header-back-btn" id="backHomeBtn" aria-label="Back">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="brand-logo">
+        <span class="logo-s">S</span><span class="logo-rest">atrang</span><span class="sparkle">✦</span>
+      </div>
+
+      <div class="header-right-icons">
+        <button type="button" class="icon-circle-btn" id="customerServiceTopBtn" aria-label="Customer Service">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 13a8 8 0 0 1 16 0"></path>
+            <rect x="2" y="13" width="4" height="6" rx="1.5"></rect>
+            <rect x="18" y="13" width="4" height="6" rx="1.5"></rect>
+            <path d="M18 19a3 3 0 0 1-3 3h-3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-circle-btn" id="musicToggleTopBtn" aria-label="Sound">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"></circle>
+            <path d="M12 3v5"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= WALLET BALANCE CARD ================= -->
+    <div class="wallet-card-wrap">
+      <div class="wallet-card">
+        <div class="wallet-amount-row">
+          <div class="wallet-amount-text" id="walletBalanceText">₹0.00</div>
+          <button type="button" class="wallet-refresh-btn" id="refreshBalBtn" aria-label="Refresh Balance">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 1-15.5 6.2"></path>
+              <polyline points="3 21 3 15 9 15"></polyline>
+              <path d="M3 12a9 9 0 0 1 15.5-6.2"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="wallet-label-row">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 7H5a2 2 0 0 1 0-4h14v2h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 0 2 2h15v0z"/>
+          </svg>
+          <span>Wallet balance</span>
+        </div>
+
+        <div class="wallet-btn-row">
+          <button type="button" class="wallet-withdraw-btn" id="withdrawTopBtn">Withdraw</button>
+          <button type="button" class="wallet-deposit-btn" id="depositTopBtn">Deposit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= NOTICE BAR ================= -->
+    <div class="notice-bar">
+      <div class="notice-speaker">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12z"/>
+        </svg>
+      </div>
+      <div class="notice-marquee">
+        <div class="notice-track">
+          Please be sure to always use our official website for playing the games with the following link, SatrangGames.Com
+        </div>
+      </div>
+      <button type="button" class="notice-detail-btn" id="noticeDetailBtn">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="#ffca28">
+          <path d="M12 2c1 4-3 6-3 10a3 3 0 0 0 6 0c0-2-1-3-1-5 2 2 4 4 4 7a6 6 0 1 1-12 0c0-5 4-8 6-12z"/>
+        </svg>
+        Detail
+      </button>
+    </div>
+
+    <!-- ================= 4 PERIOD TABS ================= -->
+    <div class="period-tabs-wrap" id="periodTabsWrap">
+      <button type="button" class="period-tab-btn" data-mode="30sec">
+        <div class="period-clock-circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cfe6ff" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+        </div>
+        <span class="period-tab-label">WinGo<br/>30sec</span>
+      </button>
+
+      <button type="button" class="period-tab-btn" data-mode="1min">
+        <div class="period-clock-circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cfe6ff" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+        </div>
+        <span class="period-tab-label">WinGo<br/>1Min</span>
+      </button>
+
+      <button type="button" class="period-tab-btn active" data-mode="3min">
+        <div class="period-clock-circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+        </div>
+        <span class="period-tab-label">WinGo<br/>3Min</span>
+      </button>
+
+      <button type="button" class="period-tab-btn" data-mode="5min">
+        <div class="period-clock-circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cfe6ff" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+        </div>
+        <span class="period-tab-label">WinGo<br/>5Min</span>
+      </button>
+    </div>
+
+    <!-- ================= DRAW INFO CARD ================= -->
+    <div class="draw-card">
+      <div class="draw-left-pane">
+        <button type="button" class="how-to-play-pill" id="howToPlayBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14h-2v-2h2v2zm2.07-4.75l-.9.92C12.45 13.9 12 14.5 12 16h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+          </svg>
+          How to play
+        </button>
+
+        <div class="draw-current-title" id="currentModeTitle">WinGo 3 Min</div>
+
+        <div class="draw-balls-row" id="last5ResultsBalls"></div>
+      </div>
+
+      <div class="draw-right-pane">
+        <div class="time-remaining-label">Time remaining</div>
+
+        <div class="flip-timer-row">
+          <div class="flip-digit-box" id="timerMinTens">0</div>
+          <div class="flip-digit-box" id="timerMinOnes">2</div>
+          <div class="flip-colon">:</div>
+          <div class="flip-digit-box" id="timerSecTens">5</div>
+          <div class="flip-digit-box" id="timerSecOnes">9</div>
+        </div>
+
+        <div class="period-number-text" id="currentPeriodText">20261217100020260</div>
+      </div>
+    </div>
+
+    <!-- ================= BETTING PANEL ================= -->
+    <div class="bet-panel">
+      <!-- Color Row -->
+      <div class="color-buttons-row">
+        <button type="button" class="color-btn btn-green" data-bet-color="green">Green</button>
+        <button type="button" class="color-btn btn-violet" data-bet-color="violet">Violet</button>
+        <button type="button" class="color-btn btn-red" data-bet-color="red">Red</button>
+      </div>
+
+      <!-- 0-9 Number Balls Grid -->
+      <div class="numbers-grid" id="numbersGrid">
+        <div class="number-ball ball-violet-red" data-bet-number="0"><div class="inner-circle">0</div></div>
+        <div class="number-ball ball-green" data-bet-number="1"><div class="inner-circle">1</div></div>
+        <div class="number-ball ball-red" data-bet-number="2"><div class="inner-circle">2</div></div>
+        <div class="number-ball ball-green" data-bet-number="3"><div class="inner-circle">3</div></div>
+        <div class="number-ball ball-red" data-bet-number="4"><div class="inner-circle">4</div></div>
+        <div class="number-ball ball-violet-green" data-bet-number="5"><div class="inner-circle">5</div></div>
+        <div class="number-ball ball-red" data-bet-number="6"><div class="inner-circle">6</div></div>
+        <div class="number-ball ball-green" data-bet-number="7"><div class="inner-circle">7</div></div>
+        <div class="number-ball ball-red" data-bet-number="8"><div class="inner-circle">8</div></div>
+        <div class="number-ball ball-green" data-bet-number="9"><div class="inner-circle">9</div></div>
+      </div>
+
+      <!-- Multiplier Row -->
+      <div class="multiplier-row" id="multiplierRow">
+        <div class="mult-pill random-pill" data-mult="random">Random</div>
+        <div class="mult-pill active" data-mult="1">X1</div>
+        <div class="mult-pill" data-mult="5">X5</div>
+        <div class="mult-pill" data-mult="10">X10</div>
+        <div class="mult-pill" data-mult="20">X20</div>
+        <div class="mult-pill" data-mult="50">X50</div>
+        <div class="mult-pill" data-mult="100">X100</div>
+      </div>
+
+      <!-- Big / Small Row -->
+      <div class="big-small-row">
+        <button type="button" class="big-btn" id="bigBtn">Big</button>
+        <button type="button" class="small-btn" id="smallBtn">Small</button>
+      </div>
+    </div>
+
+    <!-- ================= SUB TABS ================= -->
+    <div class="sub-tabs-row">
+      <button type="button" class="sub-tab-btn active" data-subtab="history">Game history</button>
+      <button type="button" class="sub-tab-btn" data-subtab="chart">Chart</button>
+      <button type="button" class="sub-tab-btn" data-subtab="strategy">Follow Strategy</button>
+    </div>
+
+    <!-- ================= HISTORY / CHART / STRATEGY PANEL ================= -->
+    <div class="history-card" id="historyPanel">
+      <div class="history-head-row">
+        <span style="text-align:left;padding-left:4px;">Period</span>
+        <span>Number</span>
+        <span>Big Small</span>
+        <span>Color</span>
+      </div>
+      <div id="historyRowsWrap"></div>
+    </div>
+
+    <div class="history-card" id="chartPanel" style="display:none;padding:14px;">
+      <div style="font-size:14.5px;font-weight:700;margin-bottom:10px;color:#fff;">Trend Chart (Last 20)</div>
+      <div id="chartBarsWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
+    <div class="history-card" id="strategyPanel" style="display:none;padding:14px;">
+      <div style="font-size:14.5px;font-weight:700;margin-bottom:8px;color:#fff;">Follow Strategy</div>
+      <p style="font-size:13px;color:#c7d4ff;line-height:1.5;margin-bottom:10px;">
+        Follow the previous result or switch pattern to automatically predict your next Big/Small selection.
+      </p>
+      <div style="font-size:13px;color:#ffe082;">Current Streak: <b id="streakText">—</b></div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-row" id="paginationRow">
+      <button type="button" class="page-arrow-btn" id="prevPageBtn">‹</button>
+      <span class="page-count-text" id="pageCountText">1/50</span>
+      <button type="button" class="page-arrow-btn next" id="nextPageBtn">›</button>
+    </div>
+
+    <!-- Floating Lightning & Support Mascot -->
+    <button type="button" class="float-lightning" id="floatLightningBtn" aria-label="Orders">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#1a265e">
+        <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/>
+      </svg>
+      <span class="badge-num" id="pendingBetsCount">0</span>
+    </button>
+
+    <button type="button" class="support-float" id="supportFloatBtn" aria-label="Support">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" fill="#eaf4ff"/>
+        <circle cx="9.5" cy="11" r="1.5" fill="#1565c0"/>
+        <circle cx="14.5" cy="11" r="1.5" fill="#1565c0"/>
+        <path d="M8.5 15c1 1.1 2.2 1.6 3.5 1.6s2.5-.5 3.5-1.6" stroke="#1565c0" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ================= HOW TO PLAY MODAL ================= -->
+  <div class="modal-overlay" id="howToPlayOverlay">
+    <div class="howto-modal-box">
+      <div class="howto-head" id="howtoHeadTitle">· Wingo3Min ·</div>
+      <div class="howto-body" id="howtoBodyText">
+        <p>3 minutes 1 issue, 2 minutes and 55 seconds to order, 5 seconds waiting for the draw. It opens all day. The total number of trade is 480 issues.</p>
+        <p>If you spend 100 to trade, after deducting 2 service fee, your contract amount is 98:</p>
+        <p>1. Select green: if the result shows 1,3,7,9 you will get (98*2) 196;If the result shows 5, you will get (98*1.5) 147</p>
+        <p>2. Select red: if the result shows 2,4,6,8 you will get (98*2) 196;If the result shows 0, you will get (98*1.5) 147</p>
+        <p>3. Select violet:if the result shows 0 or 5, you will get (98*4.5) 441</p>
+        <p>4. Select number:if the result is the same as the number you selected, you will get (98*9) 882</p>
+        <p>5. Select big: if the result shows 5,6,7,8,9 you will get (98 * 2) 196</p>
+        <p>6. Select small: if the result shows 0,1,2,3,4 you will get (98 * 2) 196</p>
+      </div>
+      <div class="howto-close-wrap">
+        <button type="button" class="howto-close-btn" id="howtoCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BET SLIP BOTTOM SHEET ================= -->
+  <div class="bet-sheet-overlay" id="betSheetOverlay">
+    <div class="bet-sheet-panel">
+      <div class="sheet-header-ribbon" id="sheetHeaderRibbon">
+        <div class="sheet-period-label" id="sheetModeName">WinGo 3Min</div>
+        <div class="sheet-select-pill" id="sheetSelectPill">Select Big</div>
+      </div>
+
+      <div class="sheet-body">
+        <!-- Balance quick select -->
+        <div class="sheet-row">
+          <span class="sheet-row-label">Balance</span>
+          <div class="bal-quick-pills" id="sheetBalQuickPills">
+            <button type="button" class="bal-quick-pill active" data-qbal="1">1</button>
+            <button type="button" class="bal-quick-pill" data-qbal="10">10</button>
+            <button type="button" class="bal-quick-pill" data-qbal="100">100</button>
+            <button type="button" class="bal-quick-pill" data-qbal="1000">1000</button>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="sheet-row">
+          <span class="sheet-row-label">Quantity</span>
+          <div class="qty-controls">
+            <button type="button" class="qty-step-btn" id="sheetQtyMinus">−</button>
+            <input type="text" class="qty-input" id="sheetQtyInput" value="1" inputmode="numeric" />
+            <button type="button" class="qty-step-btn" id="sheetQtyPlus">+</button>
+          </div>
+        </div>
+
+        <!-- Multiplier pills -->
+        <div class="sheet-mult-row" id="sheetMultRow">
+          <button type="button" class="sheet-mult-pill active" data-sm="1">X1</button>
+          <button type="button" class="sheet-mult-pill" data-sm="5">X5</button>
+          <button type="button" class="sheet-mult-pill" data-sm="10">X10</button>
+          <button type="button" class="sheet-mult-pill" data-sm="20">X20</button>
+          <button type="button" class="sheet-mult-pill" data-sm="50">X50</button>
+          <button type="button" class="sheet-mult-pill" data-sm="100">X100</button>
+        </div>
+
+        <!-- Agree -->
+        <div class="agree-row" id="agreeRulesRow">
+          <div class="agree-check-circle" id="agreeCheckCircle">✓</div>
+          <span>I agree <span class="rules-link">《Pre-sale rules》</span></span>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="sheet-bottom-bar">
+        <button type="button" class="sheet-cancel-btn" id="sheetCancelBtn">Cancel</button>
+        <button type="button" class="sheet-confirm-btn" id="sheetConfirmBtn">Total amount ₹1.00</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LAST 5 SECONDS COUNTDOWN OVERLAY ================= -->
+  <div class="countdown5-overlay" id="countdown5Overlay">
+    <div class="countdown5-digits-wrap">
+      <div class="countdown5-box" id="countBoxA">0</div>
+      <div class="countdown5-box" id="countBoxB">3</div>
+    </div>
+  </div>
+
+  <!-- ================= RESULT ANNOUNCE POPUP ================= -->
+  <div class="result-popup-overlay" id="resultPopupOverlay">
+    <div class="result-popup-box">
+      <h3 id="resultPopupTitle">Result Announced</h3>
+      <div class="result-big-ball" id="resultBigBall">5</div>
+      <div class="result-summary-line" id="resultSummaryLine">Number: 5 • Big • Green / Violet</div>
+      <div class="result-win-line" id="resultWinLine">No bets on this round</div>
+      <button type="button" class="result-close-btn" id="resultCloseBtn">Continue</button>
+    </div>
+  </div>
+
+  <!-- ================= CONNECT.JS + SAFE FALLBACK ================= -->
+  <script src="connect.js"></script>
+  <script>
+    (function (global) {
+      if (global.Connect) return;
+      const KEYS = {
+        USERS: 'satrang_users_v1',
+        SESSION: 'satrang_session_v1',
+        TRANSACTIONS: 'satrang_transactions_v1'
+      };
+      const mem = {};
+      function getRaw(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
+      function setRaw(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = String(v); } }
+      function readJSON(k, fb) { try { const r = getRaw(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function writeJSON(k, v) { try { setRaw(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+      const Auth = {
+        getSession: () => readJSON(KEYS.SESSION, null),
+        getCurrentUser: function () {
+          const s = readJSON(KEYS.SESSION, null);
+          if (!s || !s.userId) return null;
+          const users = readJSON(KEYS.USERS, []);
+          const u = users.find(x => x.id === s.userId);
+          return u ? { id: u.id, phone: u.phone, email: u.email || '', balance: Number(u.balance || 0) } : null;
+        },
+        ensureGuestSession: function () {
+          let u = Auth.getCurrentUser();
+          if (u) return u;
+          const users = readJSON(KEYS.USERS, []);
+          let guest = users.find(x => x.phone === '9999999999');
+          if (!guest) {
+            guest = { id: 'usr_guest', phone: '9999999999', email: '', balance: 0, createdAt: new Date().toISOString() };
+            users.push(guest);
+            writeJSON(KEYS.USERS, users);
+          }
+          writeJSON(KEYS.SESSION, { userId: guest.id, remember: true, loginAt: new Date().toISOString() });
+          return { id: guest.id, phone: guest.phone, email: '', balance: Number(guest.balance || 0) };
+        },
+        isLoggedIn: function () { return !!Auth.getCurrentUser(); },
+        logout: function () { try { localStorage.removeItem(KEYS.SESSION); } catch (e) { delete mem[KEYS.SESSION]; } }
+      };
+
+      const Wallet = {
+        getBalance: function () { const u = Auth.getCurrentUser(); return u ? Number(u.balance || 0) : 0; },
+        updateBalance: function (newBal) {
+          const s = Auth.getSession(); if (!s) return false;
+          const users = readJSON(KEYS.USERS, []);
+          const i = users.findIndex(x => x.id === s.userId);
+          if (i === -1) return false;
+          users[i].balance = Number(newBal);
+          writeJSON(KEYS.USERS, users);
+          return true;
+        },
+        addTransaction: function (tx) {
+          const list = readJSON(KEYS.TRANSACTIONS, []);
+          list.unshift(Object.assign({ id: 'tx_' + Date.now(), createdAt: new Date().toISOString() }, tx));
+          writeJSON(KEYS.TRANSACTIONS, list);
+        }
+      };
+
+      function showToast(message, type) {
+        type = type || 'info';
+        let c = document.getElementById('satrang-toast-container');
+        if (!c) {
+          c = document.createElement('div');
+          c.id = 'satrang-toast-container';
+          document.body.appendChild(c);
+        }
+        const t = document.createElement('div');
+        const bg = type === 'error' ? 'linear-gradient(135deg,#ff4d6d,#c9184a)' : type === 'success' ? 'linear-gradient(135deg,#22c55e,#15803d)' : 'linear-gradient(135deg,#2563eb,#1d4ed8)';
+        t.style.cssText = 'background:' + bg + ';color:#fff;padding:11px 15px;border-radius:11px;font-size:13px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.4);text-align:center;';
+        t.textContent = message;
+        c.appendChild(t);
+        setTimeout(() => t.remove(), 2300);
+      }
+
+      function formatCurrency(a) {
+        if (a === Infinity || a >= 999999999999) return '₹∞';
+        return '₹' + Number(a || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      global.Connect = { Auth, Wallet, showToast, formatCurrency, KEYS };
+    })(window);
+  </script>
+
+  <!-- ================= BIGSMALL / WINGO GAME ENGINE ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const C = window.Connect;
+      const $ = id => document.getElementById(id);
+
+      let user = C.Auth.getCurrentUser();
+      if (!user && C.Auth.ensureGuestSession) {
+        user = C.Auth.ensureGuestSession();
+      }
+
+      const INFINITE_VALUE = 999999999999;
+
+      /* ---------- Audio Engine (Web Audio API) ---------- */
+      let soundEnabled = true;
+      try {
+        if (localStorage.getItem('satrang_bingosound_v1') === '0') soundEnabled = false;
+      } catch (e) {}
+
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!audioCtx) {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          } catch (e) {}
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          try { audioCtx.resume(); } catch (e) {}
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type, volume, delay) {
+        if (!soundEnabled) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(volume || 0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      const SoundFX = {
+        click: () => playTone(520, 0.05, 'triangle', 0.08),
+        countdownTick: (num) => {
+          const map = { 5: 440, 4: 494, 3: 554, 2: 622, 1: 740 };
+          playTone(map[num] || 600, 0.14, 'square', 0.12, 0);
+        },
+        drawReveal: () => {
+          playTone(523, 0.09, 'triangle', 0.13, 0);
+          playTone(659, 0.09, 'triangle', 0.13, 0.07);
+          playTone(784, 0.12, 'triangle', 0.14, 0.14);
+        },
+        win: () => {
+          playTone(659, 0.1, 'sine', 0.15, 0);
+          playTone(784, 0.1, 'sine', 0.15, 0.08);
+          playTone(1046, 0.2, 'sine', 0.16, 0.16);
+        },
+        lose: () => {
+          playTone(220, 0.22, 'sawtooth', 0.12, 0);
+        }
+      };
+
+      /* ---------- Mode Configurations ---------- */
+      const MODES = {
+        '30sec': { key: '30sec', label: 'WinGo 30sec', short: 'WinGo 30sec', durationMs: 30000, periodPrefix: '1000', howtoTitle: '· Wingo30sec ·', howtoDesc: '30 seconds 1 issue, 25 seconds to order, 5 seconds waiting for the draw. It opens all day.' },
+        '1min':  { key: '1min',  label: 'WinGo 1 Min', short: 'WinGo 1Min',  durationMs: 60000, periodPrefix: '1000', howtoTitle: '· Wingo1Min ·',  howtoDesc: '1 minute 1 issue, 55 seconds to order, 5 seconds waiting for the draw. It opens all day. The total number of trade is 1440 issues.' },
+        '3min':  { key: '3min',  label: 'WinGo 3 Min', short: 'WinGo 3Min',  durationMs: 180000, periodPrefix: '1000', howtoTitle: '· Wingo3Min ·', howtoDesc: '3 minutes 1 issue, 2 minutes and 55 seconds to order, 5 seconds waiting for the draw. It opens all day. The total number of trade is 480 issues.' },
+        '5min':  { key: '5min',  label: 'WinGo 5 Min', short: 'WinGo 5Min',  durationMs: 300000, periodPrefix: '1000', howtoTitle: '· Wingo5Min ·', howtoDesc: '5 minutes 1 issue, 4 minutes and 55 seconds to order, 5 seconds waiting for the draw. It opens all day. The total number of trade is 288 issues.' }
+      };
+
+      let activeModeKey = '3min';
+      let currentMultiplier = 1;
+      let currentPeriodIndex = 0;
+      let currentPeriodNumber = '';
+      let lastCountdownSec = -1;
+      let countdownVisible = false;
+      let historyPage = 0;
+      let activeSubTab = 'history';
+
+      /* Pending bets keyed by mode -> { periodNumber: [bets] } */
+      const BETS_KEY = 'satrang_wingo_bets_v1';
+
+      function loadPendingBetsMap() {
+        try {
+          const obj = JSON.parse(localStorage.getItem(BETS_KEY) || '{}');
+          return (obj && typeof obj === 'object') ? obj : {};
+        } catch (e) { return {}; }
+      }
+
+      function savePendingBetsMap(map) {
+        try { localStorage.setItem(BETS_KEY, JSON.stringify(map)); } catch (e) {}
+      }
+
+      function getBetsForPeriod(modeKey, periodNum) {
+        const map = loadPendingBetsMap();
+        if (!map[modeKey] || !map[modeKey][periodNum]) return [];
+        return map[modeKey][periodNum];
+      }
+
+      function addBetForPeriod(modeKey, periodNum, betObj) {
+        const map = loadPendingBetsMap();
+        if (!map[modeKey]) map[modeKey] = {};
+        if (!map[modeKey][periodNum]) map[modeKey][periodNum] = [];
+        map[modeKey][periodNum].push(betObj);
+        savePendingBetsMap(map);
+        updatePendingCountBadge();
+      }
+
+      function clearBetsForPeriod(modeKey, periodNum) {
+        const map = loadPendingBetsMap();
+        if (map[modeKey] && map[modeKey][periodNum]) {
+          delete map[modeKey][periodNum];
+          savePendingBetsMap(map);
+        }
+        updatePendingCountBadge();
+      }
+
+      function countAllPendingBets() {
+        const map = loadPendingBetsMap();
+        let n = 0;
+        Object.keys(map).forEach(m => {
+          Object.keys(map[m] || {}).forEach(p => {
+            const list = map[m][p];
+            if (Array.isArray(list) && list.length) n++;
+          });
+        });
+        return n;
+      }
+
+      function updatePendingCountBadge() {
+        $('pendingBetsCount').textContent = String(Math.min(99, countAllPendingBets()));
+      }
+
+      /* ---------- Deterministic Draw Number per Period ---------- */
+      function getResultForPeriod(modeKey, periodNum) {
+        // Hash string to 0-9 deterministic
+        const str = String(modeKey) + ':' + String(periodNum);
+        let hash = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        const num = Math.abs(hash) % 10;
+        return num;
+      }
+
+      function getNumberColorMeta(num) {
+        if (num === 0) return { textColor: '#9b30ff', small: true, big: false, dots: ['red', 'violet'], name: 'Violet / Red', ballClass: 'ball-violet-red' };
+        if (num === 5) return { textColor: '#9b30ff', small: false, big: true, dots: ['green', 'violet'], name: 'Green / Violet', ballClass: 'ball-violet-green' };
+        if ([1, 3, 7, 9].includes(num)) return { textColor: '#22c55e', small: num <= 4, big: num >= 5, dots: ['green'], name: 'Green', ballClass: 'ball-green' };
+        return { textColor: '#e53935', small: num <= 4, big: num >= 5, dots: ['red'], name: 'Red', ballClass: 'ball-red' };
+      }
+
+      function getBallGradientStyle(num) {
+        if (num === 0) return 'background:conic-gradient(from 30deg,#9b30ff 0deg 180deg,#e53935 180deg 360deg);border:2px solid #f5c7ff;';
+        if (num === 5) return 'background:conic-gradient(from 30deg,#9b30ff 0deg 180deg,#28b856 180deg 360deg);border:2px solid #e5c7ff;';
+        if ([1, 3, 7, 9].includes(num)) return 'background:radial-gradient(circle at 30% 30%,#63e28d 0%,#23a64f 65%,#146b31 100%);border:2px solid #a8f7c0;';
+        return 'background:radial-gradient(circle at 30% 30%,#ff7a75 0%,#e53935 65%,#8e1818 100%);border:2px solid #ffb5b2;';
+      }
+
+      /* ---------- Period Number Generation ---------- */
+      function getPeriodNumberFor(modeKey, periodIdx) {
+        const cfg = MODES[modeKey];
+        // Date stamp from current date
+        const d = new Date();
+        const p = n => String(n).padStart(2, '0');
+        const datePart = '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+        const modPrefix = cfg.periodPrefix;
+        const idxStr = String(periodIdx).padStart(5, '0');
+        return datePart + modPrefix + idxStr;
+      }
+
+      function getCurrentPeriodInfo(modeKey) {
+        const cfg = MODES[modeKey];
+        const dur = cfg.durationMs;
+        // Align to midnight so period indices are sequential per day
+        const now = new Date();
+        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const elapsed = Date.now() - midnight;
+        const idx = Math.floor(elapsed / dur);
+        const remainingMs = dur - (elapsed % dur);
+        return {
+          modeKey,
+          periodIdx: idx,
+          periodNumber: getPeriodNumberFor(modeKey, idx),
+          remainingMs,
+          durationMs: dur
+        };
+      }
+
+      /* ---------- Generate Backward History for Mode ---------- */
+      function getHistoryForMode(modeKey, count) {
+        const cur = getCurrentPeriodInfo(modeKey);
+        const list = [];
+        for (let i = 1; i <= count; i++) {
+          const idx = cur.periodIdx - i;
+          if (idx < 0) break;
+          const periodNum = getPeriodNumberFor(modeKey, idx);
+          const num = getResultForPeriod(modeKey, periodNum);
+          const meta = getNumberColorMeta(num);
+          list.push({
+            period: periodNum,
+            number: num,
+            meta
+          });
+        }
+        return list;
+      }
+
+      /* ---------- Render Last 5 Balls in Draw Card ---------- */
+      function renderLast5Balls(modeKey) {
+        const cur = getCurrentPeriodInfo(modeKey);
+        const wrap = $('last5ResultsBalls');
+        wrap.innerHTML = '';
+        for (let i = 5; i >= 1; i--) {
+          const idx = cur.periodIdx - i;
+          if (idx < 0) continue;
+          const periodNum = getPeriodNumberFor(modeKey, idx);
+          const num = getResultForPeriod(modeKey, periodNum);
+          const meta = getNumberColorMeta(num);
+          const el = document.createElement('span');
+          el.className = 'mini-result-ball';
+          el.style.cssText = getBallGradientStyle(num) + ';color:#fff;';
+          el.textContent = String(num);
+          wrap.appendChild(el);
+        }
+      }
+
+      /* ---------- Render History Table ---------- */
+      const ROWS_PER_PAGE = 10;
+      function renderHistoryTable() {
+        const wrap = $('historyRowsWrap');
+        const all = getHistoryForMode(activeModeKey, 500);
+        const totalPages = Math.max(1, Math.ceil(all.length / ROWS_PER_PAGE));
+        if (historyPage >= totalPages) historyPage = 0;
+        const slice = all.slice(historyPage * ROWS_PER_PAGE, (historyPage + 1) * ROWS_PER_PAGE);
+
+        wrap.innerHTML = '';
+        slice.forEach(function (item) {
+          const row = document.createElement('div');
+          row.className = 'history-row';
+
+          const dotsHTML = item.meta.dots.map(d => '<span class="c-dot ' + d + '"></span>').join('');
+          const bigSmallText = item.number >= 5 ? 'Big' : 'Small';
+
+          row.innerHTML =
+            '<span class="history-period">' + item.period + '</span>' +
+            '<span class="history-num" style="color:' + item.meta.textColor + ';">' + item.number + '</span>' +
+            '<span class="history-bigsmall">' + bigSmallText + '</span>' +
+            '<span class="history-color-dots">' + dotsHTML + '</span>';
+          wrap.appendChild(row);
+        });
+
+        $('pageCountText').textContent = (historyPage + 1) + '/' + totalPages;
+        $('prevPageBtn').disabled = historyPage <= 0;
+        $('nextPageBtn').disabled = historyPage >= totalPages - 1;
+      }
+
+      /* ---------- Render Chart & Strategy Panels ---------- */
+      function renderChartPanel() {
+        const list = getHistoryForMode(activeModeKey, 20);
+        const wrap = $('chartBarsWrap');
+        wrap.innerHTML = '';
+        list.forEach(function (item) {
+          const row = document.createElement('div');
+          row.style.cssText = 'display:grid;grid-template-columns:1.4fr repeat(5,1fr);align-items:center;gap:6px;font-size:12.5px;color:#dbe6ff;';
+          // Simple mini indicator
+          const bs = item.number >= 5 ? 'B' : 'S';
+          row.innerHTML =
+            '<span style="font-size:11.5px;color:#a9b9e8;">' + item.period.slice(-6) + '</span>' +
+            '<span style="font-weight:800;color:' + item.meta.textColor + ';">' + item.number + '</span>' +
+            '<span style="color:' + (bs === 'B' ? '#e59b35' : '#58b4ff') + ';font-weight:700;">' + bs + '</span>' +
+            '<span></span><span></span><span></span>';
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderStrategyPanel() {
+        const list = getHistoryForMode(activeModeKey, 10);
+        let streakType = '';
+        let streakLen = 0;
+        list.forEach(function (item) {
+          const t = item.number >= 5 ? 'Big' : 'Small';
+          if (t === streakType) streakLen++;
+          else {
+            streakType = t;
+            streakLen = 1;
+          }
+        });
+        $('streakText').textContent = streakLen + ' ' + streakType + ' in a row';
+      }
+
+      function switchSubTab(tab) {
+        activeSubTab = tab;
+        document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-subtab') === tab));
+        $('historyPanel').style.display = tab === 'history' ? 'block' : 'none';
+        $('chartPanel').style.display = tab === 'chart' ? 'block' : 'none';
+        $('strategyPanel').style.display = tab === 'strategy' ? 'block' : 'none';
+        $('paginationRow').style.display = tab === 'history' ? 'flex' : 'none';
+
+        if (tab === 'history') renderHistoryTable();
+        else if (tab === 'chart') renderChartPanel();
+        else renderStrategyPanel();
+      }
+
+      document.querySelectorAll('.sub-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          SoundFX.click();
+          switchSubTab(btn.getAttribute('data-subtab'));
+        });
+      });
+
+      /* ---------- Wallet Rendering ---------- */
+      function renderBalance() {
+        $('walletBalanceText').textContent = C.formatCurrency(C.Wallet.getBalance());
+      }
+      renderBalance();
+
+      $('refreshBalBtn').addEventListener('click', function () {
+        renderBalance();
+        C.showToast('Balance refreshed', 'info');
+      });
+
+      /* ---------- Top Navigation ---------- */
+      function navigateTo(url) {
+        if (!url) return;
+        try { window.location.href = url; } catch (e) {}
+        setTimeout(function () {
+          try {
+            if (window.top && window.top !== window) {
+              window.top.location.href = url;
+            } else {
+              window.location.assign(url);
+            }
+          } catch (e) {
+            try { window.open(url, '_self'); } catch (e2) {}
+          }
+        }, 80);
+      }
+
+      $('backHomeBtn').addEventListener('click', () => navigateTo('home.html'));
+      $('withdrawTopBtn').addEventListener('click', () => navigateTo('withdraw.html'));
+      $('depositTopBtn').addEventListener('click', () => navigateTo('deposit.html'));
+      $('noticeDetailBtn').addEventListener('click', () => navigateTo('activity.html'));
+      $('customerServiceTopBtn').addEventListener('click', () => C.showToast('Customer Service: 24/7 Online', 'info'));
+      $('supportFloatBtn').addEventListener('click', () => C.showToast('Customer Service: 24/7 Online', 'info'));
+      $('floatLightningBtn').addEventListener('click', () => {
+        const n = countAllPendingBets();
+        C.showToast('Pending bets: ' + n, 'info');
+      });
+
+      $('musicToggleTopBtn').addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem('satrang_bingosound_v1', soundEnabled ? '1' : '0'); } catch (e) {}
+        if (soundEnabled) SoundFX.click();
+        C.showToast(soundEnabled ? 'Sound ON' : 'Sound OFF', 'info');
+      });
+
+      /* ---------- Mode Tab Switching ---------- */
+      function setMode(modeKey) {
+        activeModeKey = modeKey;
+        historyPage = 0;
+        lastCountdownSec = -1;
+        document.querySelectorAll('.period-tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === modeKey);
+        });
+        $('currentModeTitle').textContent = MODES[modeKey].label;
+        renderLast5Balls(modeKey);
+        if (activeSubTab === 'history') renderHistoryTable();
+        else if (activeSubTab === 'chart') renderChartPanel();
+        else renderStrategyPanel();
+        updateClockUI();
+      }
+
+      document.querySelectorAll('.period-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          SoundFX.click();
+          setMode(btn.getAttribute('data-mode'));
+        });
+      });
+
+      /* ---------- How to Play Modal (Exact Screenshot Text) ---------- */
+      $('howToPlayBtn').addEventListener('click', function () {
+        SoundFX.click();
+        const cfg = MODES[activeModeKey];
+        $('howtoHeadTitle').textContent = cfg.howtoTitle;
+        $('howtoBodyText').innerHTML =
+          '<p>' + cfg.howtoDesc + '</p>' +
+          '<p>If you spend 100 to trade, after deducting 2 service fee, your contract amount is 98:</p>' +
+          '<p>1. Select green: if the result shows 1,3,7,9 you will get (98*2) 196;If the result shows 5, you will get (98*1.5) 147</p>' +
+          '<p>2. Select red: if the result shows 2,4,6,8 you will get (98*2) 196;If the result shows 0, you will get (98*1.5) 147</p>' +
+          '<p>3. Select violet:if the result shows 0 or 5, you will get (98*4.5) 441</p>' +
+          '<p>4. Select number:if the result is the same as the number you selected, you will get (98*9) 882</p>' +
+          '<p>5. Select big: if the result shows 5,6,7,8,9 you will get (98 * 2) 196</p>' +
+          '<p>6. Select small: if the result shows 0,1,2,3,4 you will get (98 * 2) 196</p>';
+        $('howToPlayOverlay').classList.add('open');
+      });
+
+      $('howtoCloseBtn').addEventListener('click', function () {
+        $('howToPlayOverlay').classList.remove('open');
+      });
+
+      $('howToPlayOverlay').addEventListener('click', function (e) {
+        if (e.target === $('howToPlayOverlay')) $('howToPlayOverlay').classList.remove('open');
+      });
+
+      /* ---------- Multiplier Selection Row ---------- */
+      document.querySelectorAll('#multiplierRow .mult-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          SoundFX.click();
+          const m = pill.getAttribute('data-mult');
+          if (m === 'random') {
+            const choices = [1, 5, 10, 20, 50, 100];
+            currentMultiplier = choices[Math.floor(Math.random() * choices.length)];
+          } else {
+            currentMultiplier = Number(m) || 1;
+          }
+          document.querySelectorAll('#multiplierRow .mult-pill').forEach(p => {
+            if (p.getAttribute('data-mult') !== 'random') {
+              p.classList.toggle('active', Number(p.getAttribute('data-mult')) === currentMultiplier);
+            }
+          });
+        });
+      });
+
+      /* ---------- Bet Slip Bottom Sheet ---------- */
+      const betSheetOverlay = $('betSheetOverlay');
+      let pendingSelection = null; // { type: 'big'|'small'|'green'|'violet'|'red'|'number', number: 0..9 }
+
+      function getSelectionTitle(sel) {
+        if (sel.type === 'big') return 'Select Big';
+        if (sel.type === 'small') return 'Select Small';
+        if (sel.type === 'green') return 'Select Green';
+        if (sel.type === 'violet') return 'Select Violet';
+        if (sel.type === 'red') return 'Select Red';
+        if (sel.type === 'number') return 'Select Number ' + sel.number;
+        return 'Select Option';
+      }
+
+      function getSelectionRibbonClass(sel) {
+        if (sel.type === 'big') return 'ribbon-orange';
+        if (sel.type === 'small') return '';
+        if (sel.type === 'green') return 'ribbon-green';
+        if (sel.type === 'violet') return 'ribbon-violet';
+        if (sel.type === 'red') return 'ribbon-red';
+        if (sel.type === 'number') {
+          const meta = getNumberColorMeta(sel.number);
+          if ([1, 3, 7, 9].includes(sel.number)) return 'ribbon-green';
+          if ([2, 4, 6, 8].includes(sel.number)) return 'ribbon-red';
+          return 'ribbon-violet';
+        }
+        return '';
+      }
+
+      function getConfirmBtnColorClass(sel) {
+        if (sel.type === 'big') return 'orange';
+        if (sel.type === 'small') return '';
+        if (sel.type === 'green') return 'green';
+        if (sel.type === 'violet') return 'violet';
+        if (sel.type === 'red') return 'red';
+        if (sel.type === 'number') {
+          if ([1, 3, 7, 9].includes(sel.number)) return 'green';
+          if ([2, 4, 6, 8].includes(sel.number)) return 'red';
+          return 'violet';
+        }
+        return '';
+      }
+
+      function openBetSheet(sel) {
+        const cfg = MODES[activeModeKey];
+        pendingSelection = sel;
+
+        const ribbon = $('sheetHeaderRibbon');
+        ribbon.className = 'sheet-header-ribbon ' + getSelectionRibbonClass(sel);
+
+        $('sheetModeName').textContent = cfg.label;
+        $('sheetSelectPill').textContent = getSelectionTitle(sel);
+
+        // Sync initial quantity & multiplier
+        const qtyInput = $('sheetQtyInput');
+        const baseQty = Number(qtyInput.value || 1) || 1;
+        const total = Math.max(1, baseQty * currentMultiplier);
+        qtyInput.value = String(total);
+
+        document.querySelectorAll('#sheetMultRow .sheet-mult-pill').forEach(p => {
+          p.classList.toggle('active', Number(p.getAttribute('data-sm')) === 1);
+        });
+        document.querySelectorAll('#sheetBalQuickPills .bal-quick-pill').forEach(p => {
+          p.classList.toggle('active', Number(p.getAttribute('data-qbal')) === 1);
+        });
+
+        updateSheetTotalButton();
+        betSheetOverlay.classList.add('open');
+      }
+
+      function closeBetSheet() {
+        betSheetOverlay.classList.remove('open');
+        pendingSelection = null;
+      }
+
+      function updateSheetTotalButton() {
+        const qty = Math.max(1, Math.floor(Number($('sheetQtyInput').value || 1) || 1));
+        const btn = $('sheetConfirmBtn');
+        btn.className = 'sheet-confirm-btn ' + (pendingSelection ? getConfirmBtnColorClass(pendingSelection) : '');
+        btn.textContent = 'Total amount ₹' + qty.toFixed(2);
+      }
+
+      /* Open sheet on all bet triggers */
+      $('bigBtn').addEventListener('click', function () { SoundFX.click(); openBetSheet({ type: 'big' }); });
+      $('smallBtn').addEventListener('click', function () { SoundFX.click(); openBetSheet({ type: 'small' }); });
+
+      document.querySelectorAll('[data-bet-color]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          SoundFX.click();
+          openBetSheet({ type: btn.getAttribute('data-bet-color') });
+        });
+      });
+
+      document.querySelectorAll('[data-bet-number]').forEach(function (ball) {
+        ball.addEventListener('click', function () {
+          SoundFX.click();
+          openBetSheet({ type: 'number', number: Number(ball.getAttribute('data-bet-number')) });
+        });
+      });
+
+      /* Sheet Quantity & Balance Quick pills */
+      $('sheetQtyMinus').addEventListener('click', function () {
+        SoundFX.click();
+        const cur = Math.max(1, Math.floor(Number($('sheetQtyInput').value || 1) || 1));
+        $('sheetQtyInput').value = String(Math.max(1, cur - 1));
+        updateSheetTotalButton();
+      });
+
+      $('sheetQtyPlus').addEventListener('click', function () {
+        SoundFX.click();
+        const cur = Math.max(1, Math.floor(Number($('sheetQtyInput').value || 1) || 1));
+        $('sheetQtyInput').value = String(cur + 1);
+        updateSheetTotalButton();
+      });
+
+      $('sheetQtyInput').addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '');
+        updateSheetTotalButton();
+      });
+
+      document.querySelectorAll('#sheetBalQuickPills .bal-quick-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          SoundFX.click();
+          document.querySelectorAll('#sheetBalQuickPills .bal-quick-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const val = Number(pill.getAttribute('data-qbal')) || 1;
+          $('sheetQtyInput').value = String(val);
+          updateSheetTotalButton();
+        });
+      });
+
+      document.querySelectorAll('#sheetMultRow .sheet-mult-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          SoundFX.click();
+          document.querySelectorAll('#sheetMultRow .sheet-mult-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const mult = Number(pill.getAttribute('data-sm')) || 1;
+          currentMultiplier = mult;
+          // Update main row too
+          document.querySelectorAll('#multiplierRow .mult-pill').forEach(p => {
+            if (p.getAttribute('data-mult') !== 'random') {
+              p.classList.toggle('active', Number(p.getAttribute('data-mult')) === mult);
+            }
+          });
+          const base = Math.max(1, Number($('sheetQtyInput').value || 1) || 1);
+          // Scale quantity if user changes sheet multiplier
+          updateSheetTotalButton();
+        });
+      });
+
+      $('sheetCancelBtn').addEventListener('click', function () {
+        closeBetSheet();
+      });
+
+      /* Confirm Bet Placement */
+      $('sheetConfirmBtn').addEventListener('click', function () {
+        if (!pendingSelection) return;
+
+        const curInfo = getCurrentPeriodInfo(activeModeKey);
+        // Block in last 5 seconds
+        if (curInfo.remainingMs <= 5000) {
+          closeBetSheet();
+          C.showToast('Betting closed for this issue (drawing in 5s)', 'error');
+          return;
+        }
+
+        const qty = Math.max(1, Math.floor(Number($('sheetQtyInput').value || 1) || 1));
+        const bal = C.Wallet.getBalance();
+        if (!(bal >= INFINITE_VALUE) && qty > bal) {
+          C.showToast('Insufficient balance!', 'error');
+          return;
+        }
+
+        // Deduct balance
+        const newBal = (bal >= INFINITE_VALUE) ? INFINITE_VALUE : Math.round((bal - qty) * 100) / 100;
+        C.Wallet.updateBalance(newBal);
+
+        if (C.Wallet.addTransaction) {
+          C.Wallet.addTransaction({
+            userId: user ? user.id : '',
+            type: 'bet',
+            title: 'WinGo ' + pendingSelection.type.toUpperCase() + ' ₹' + qty,
+            amount: -qty
+          });
+        }
+
+        addBetForPeriod(activeModeKey, curInfo.periodNumber, {
+          type: pendingSelection.type,
+          number: pendingSelection.number,
+          amount: qty,
+          period: curInfo.periodNumber,
+          mode: activeModeKey
+        });
+
+        renderBalance();
+        SoundFX.click();
+        closeBetSheet();
+        C.showToast('Bet placed ₹' + qty + ' on ' + getSelectionTitle(pendingSelection), 'success');
+      });
+
+      /* ---------- Countdown 5-4-3-2-1 & Draw Settlement ---------- */
+      const countdown5Overlay = $('countdown5Overlay');
+      const countBoxA = $('countBoxA');
+      const countBoxB = $('countBoxB');
+
+      function showCountdownDigit(sec) {
+        // Screenshot 11 shows two big boxes e.g. "0" and "3" (tens & ones of remaining sec) or single/double
+        const s = Math.max(1, Math.min(5, sec));
+        const str = '0' + s;
+        countBoxA.textContent = str[0];
+        countBoxB.textContent = str[1];
+        // Re-trigger pop animation
+        countBoxA.style.animation = 'none';
+        countBoxB.style.animation = 'none';
+        void countBoxA.offsetWidth;
+        countBoxA.style.animation = 'countPulse 0.35s ease';
+        countBoxB.style.animation = 'countPulse 0.35s ease';
+        SoundFX.countdownTick(s);
+      }
+
+      function settleBetsForResult(modeKey, periodNumber, resultNum) {
+        const bets = getBetsForPeriod(modeKey, periodNumber);
+        if (!bets || !bets.length) {
+          clearBetsForPeriod(modeKey, periodNumber);
+          return { hadBets: false, totalWin: 0 };
+        }
+
+        const meta = getNumberColorMeta(resultNum);
+        const isBig = resultNum >= 5;
+        const isSmall = resultNum <= 4;
+        const isGreen = [1, 3, 5, 7, 9].includes(resultNum);
+        const isRed = [0, 2, 4, 6, 8].includes(resultNum);
+        const isViolet = (resultNum === 0 || resultNum === 5);
+
+        let totalWin = 0;
+
+        bets.forEach(function (b) {
+          const amt = Number(b.amount || 0);
+          let mult = 0;
+
+          if (b.type === 'big' && isBig) mult = 1.96;
+          else if (b.type === 'small' && isSmall) mult = 1.96;
+          else if (b.type === 'green' && isGreen) {
+            mult = (resultNum === 5) ? 1.47 : 1.96;
+          } else if (b.type === 'red' && isRed) {
+            mult = (resultNum === 0) ? 1.47 : 1.96;
+          } else if (b.type === 'violet' && isViolet) {
+            mult = 4.41;
+          } else if (b.type === 'number' && Number(b.number) === resultNum) {
+            mult = 8.82;
+          }
+
+          if (mult > 0) {
+            totalWin += Math.round(amt * mult * 100) / 100;
+          }
+        });
+
+        if (totalWin > 0) {
+          const bal = C.Wallet.getBalance();
+          const newBal = (bal >= INFINITE_VALUE) ? INFINITE_VALUE : Math.round((bal + totalWin) * 100) / 100;
+          C.Wallet.updateBalance(newBal);
+          if (C.Wallet.addTransaction) {
+            C.Wallet.addTransaction({
+              userId: user ? user.id : '',
+              type: 'win',
+              title: 'WinGo Win (Period ' + periodNumber.slice(-5) + ')',
+              amount: totalWin
+            });
+          }
+          renderBalance();
+        }
+
+        clearBetsForPeriod(modeKey, periodNumber);
+        return { hadBets: true, totalWin };
+      }
+
+      function showResultAnnouncementPopup(resultNum, totalWin, hadBets) {
+        const meta = getNumberColorMeta(resultNum);
+        const bigSmall = resultNum >= 5 ? 'Big' : 'Small';
+
+        const ballEl = $('resultBigBall');
+        ballEl.textContent = String(resultNum);
+        ballEl.style.cssText = getBallGradientStyle(resultNum) + ';color:#ffffff;font-size:38px;font-weight:900;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;';
+
+        $('resultPopupTitle').textContent = 'Result Announced';
+        $('resultSummaryLine').textContent = 'Number: ' + resultNum + ' • ' + bigSmall + ' • ' + meta.name;
+
+        const winLine = $('resultWinLine');
+        if (hadBets) {
+          if (totalWin > 0) {
+            winLine.textContent = '🎉 You Won ₹' + totalWin.toFixed(2) + '!';
+            winLine.style.color = '#35d07f';
+            SoundFX.win();
+          } else {
+            winLine.textContent = 'Better luck next time!';
+            winLine.style.color = '#ff6b81';
+            SoundFX.lose();
+          }
+        } else {
+          winLine.textContent = 'No bets on this round';
+          winLine.style.color = '#a9b9e8';
+          SoundFX.drawReveal();
+        }
+
+        $('resultPopupOverlay').classList.add('open');
+      }
+
+      $('resultCloseBtn').addEventListener('click', function () {
+        $('resultPopupOverlay').classList.remove('open');
+      });
+
+      /* ---------- Main Clock Loop ---------- */
+      let previousPeriodIndex = -1;
+
+      function updateClockUI() {
+        const info = getCurrentPeriodInfo(activeModeKey);
+        const totalSec = Math.max(0, Math.ceil(info.remainingMs / 1000));
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+
+        const mStr = String(mins).padStart(2, '0');
+        const sStr = String(secs).padStart(2, '0');
+
+        $('timerMinTens').textContent = mStr[0];
+        $('timerMinOnes').textContent = mStr[1];
+        $('timerSecTens').textContent = sStr[0];
+        $('timerSecOnes').textContent = sStr[1];
+        $('currentPeriodText').textContent = info.periodNumber;
+
+        // Detect period rollover
+        if (previousPeriodIndex !== -1 && info.periodIdx !== previousPeriodIndex) {
+          const oldIdx = previousPeriodIndex;
+          const oldPeriodNum = getPeriodNumberFor(activeModeKey, oldIdx);
+          const resultNum = getResultForPeriod(activeModeKey, oldPeriodNum);
+          const settled = settleBetsForResult(activeModeKey, oldPeriodNum, resultNum);
+
+          // Hide countdown overlay
+          countdown5Overlay.classList.remove('open');
+          countdownVisible = false;
+          lastCountdownSec = -1;
+
+          // Refresh UI history & last 5 balls
+          renderLast5Balls(activeModeKey);
+          if (activeSubTab === 'history') renderHistoryTable();
+          else if (activeSubTab === 'chart') renderChartPanel();
+          else renderStrategyPanel();
+
+          // Show result popup
+          showResultAnnouncementPopup(resultNum, settled.totalWin, settled.hadBets);
+        }
+        previousPeriodIndex = info.periodIdx;
+
+        // Last 5 seconds countdown (5, 4, 3, 2, 1)
+        if (info.remainingMs <= 5000 && info.remainingMs > 0) {
+          const secLeft = Math.max(1, Math.ceil(info.remainingMs / 1000));
+          countdown5Overlay.classList.add('open');
+          if (secLeft !== lastCountdownSec) {
+            lastCountdownSec = secLeft;
+            showCountdownDigit(secLeft);
+          }
+        } else {
+          if (countdownVisible) {
+            countdown5Overlay.classList.remove('open');
+            countdownVisible = false;
+          }
+          lastCountdownSec = -1;
+        }
+      }
+
+      /* ---------- Pagination Buttons ---------- */
+      $('prevPageBtn').addEventListener('click', function () {
+        if (historyPage > 0) {
+          historyPage--;
+          SoundFX.click();
+          renderHistoryTable();
+        }
+      });
+
+      $('nextPageBtn').addEventListener('click', function () {
+        const all = getHistoryForMode(activeModeKey, 500);
+        const totalPages = Math.max(1, Math.ceil(all.length / ROWS_PER_PAGE));
+        if (historyPage < totalPages - 1) {
+          historyPage++;
+          SoundFX.click();
+          renderHistoryTable();
+        }
+      });
+
+      /* ---------- Initialize ---------- */
+      function initWingo() {
+        setMode('3min');
+        renderHistoryTable();
+        updateClockUI();
+        updatePendingCountBadge();
+
+        setInterval(updateClockUI, 200);
+      }
+
+      initWingo();
+
+    })();
+  </script>
+</body>
+</html>
